@@ -1059,6 +1059,7 @@ html.lab-no-diary #diaryCard,html.lab-no-diary .dNav [data-v=diary]{display:none
 .repEmpty i{display:block;font-style:normal;font-size:44px;margin-bottom:6px}
 html.lab-no-web #webBtn,html.lab-no-web #webCard,html.lab-no-web .dNav [data-v=web]{display:none!important}
 html.lab-no-web #plCard{grid-column:1/-1}
+#g2Card,.dNav [data-v=g2048]{display:none!important}
 html.lab-no-games #gameCard,html.lab-no-games #rpsCard,html.lab-no-games #g2Card,html.lab-no-games #pengCard,html.lab-no-games .dNav .game,html.lab-no-games .dNav p[data-i18n=dFun]{display:none!important}
 html.lab-no-tools #playerCard,html.lab-no-tools #clockCard,html.lab-no-tools .dNav [data-v^=tool-],html.lab-no-tools .dNav p[data-i18n=tTools]{display:none!important}
 html.lab-no-tools .duo:has(#playerCard){display:none}
@@ -1235,7 +1236,6 @@ html.lab-no-tools .duo:has(#playerCard){display:none}
   </div>
   <button class="gameCard tkC glass" id="talkCard"><span class="ic"><span class="emo">💬</span></span><em class="tkCardBadge" id="tkCardBadge" hidden></em><b data-i18n="tkT">해피톡</b><span id="tkCardSub" data-i18n="tkCardSub">멤버와 채팅하고 파일을 주고받아요</span></button>
   <button class="gameCard clC glass" id="clnCard"><span class="ic"><span class="emo">🧹</span></span><em class="new">NEW</em><b data-i18n="clnT">폰 클리너</b><span data-i18n="clnSub">필요 없는 파일 정리 · 광고 없음</span></button>
-  <button class="gameCard ytC glass" id="ytmCard"><span class="ic"><span class="emo">🎵</span></span><em class="new">NEW</em><b data-i18n="ytmT">유튜브 뮤직</b><span id="ytmSub" data-i18n="ytmSub">유튜브 뮤직을 앱 안에서 듣고 곡 찾기</span></button>
   <button class="gameCard dyC glass" id="diaryCard"><span class="ic"><span class="emo" id="dyCardEmo">📔</span></span><em class="new">NEW</em><b data-i18n="dyT">음악 일기</b><span id="dySub" data-i18n="dyCardSub">오늘 하루와 노래를 기록해요</span></button>
   <button class="gameCard labC glass" id="labCard" hidden><span class="ic"><span class="emo">🧪</span></span><b data-i18n="labT">실험실</b><span data-i18n="labCardSub">기능 켜고 끄기</span></button>
 
@@ -2751,7 +2751,7 @@ $('obLang').onchange=()=>{$('langSel').value=$('obLang').value;$('langSel').onch
 function obStart(){$('obLang').innerHTML=$('langSel').innerHTML;$('obLang').value=lang;$('obNick').value=nick||'';obIdx=0;$('ob').hidden=false;obRender()}
 
 /* ---------- 업데이트 (화면은 설치 없이 바로, 휴대폰 쪽 변경만 APK) ---------- */
-const WEB_VERSION='5.9.11';const REPO='youngchoulchoi-cpu/happymusic';
+const WEB_VERSION='5.9.12';const REPO='youngchoulchoi-cpu/happymusic';
 const vcmp=(a,b)=>{const x=String(a).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0),y=String(b).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0);
   for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0?-1:1}return 0};
 const appVer=()=>{try{return AND&&typeof AND.appVersion==='function'?AND.appVersion():'-'}catch(e){return '-'}};
@@ -2969,10 +2969,6 @@ $('updCheckBtn').onclick=()=>checkUpdate(true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&AND&&typeof AND.saveWeb==='function'&&LS.get('updAuto',true)&&!obVisible()&&Date.now()-(+LS.get('updLast',0)||0)>60e3)checkUpdate(false)});
 /* 4.4.2 업데이트 후 바뀐 내용 보여주기 */
 const WEB_NOTES=[["🎵","음악 플레이 위젯: 홈 화면에서 곡 제목 보고 이전·재생/일시정지·다음 (앱 5.12)","Music player widget: see the song and control playback from your home screen (app 5.12)"],["🗂️","폰 클리너 확장: 파일 관리자(복사·이동·ZIP·검색·용량 분석), 앱 관리자(크기·캐시·마지막 사용순, 한꺼번에 삭제, APK 추출), 사진 정리(비슷한·흐린·어두운 사진, 월별 넘기며 정리), 사진·영상 압축, 홈 위젯, 상태바 표시 (앱 5.11) · 실험실은 설정으로 옮겼어요","Cleaner add-ons: file manager, app manager, photo cleanup, media compression, home widget, status bar display (app 5.11) · Labs moved to Settings"],["🧹","폰 클리너: 임시 파일·썸네일·빈 폴더·APK·메신저 사진·중복·큰 파일 정리, 앱 캐시 지우기, 휴지통(되살리기), 기기 정보 — 광고 없음, 전부 무료 (앱 5.10)","Phone Cleaner: junk, duplicates, large files, app caches, trash, device info — no ads, all free (app 5.10)"],["💬","고객지원 챗봇: 설정 → 고객지원에서 사용법·문제 해결을 바로 물어보기, 관리자에게 해피톡으로 문의","Support chatbot: Settings → Support, plus contact the admin on HappyTalk"],["🛡️","캡처·녹화 방지: 설정에서 켜고 끄기 (앱 5.9.1)","Block screenshots & screen recording: toggle in Settings (app 5.9.1)"],["🧊","펭귄 대작전 3D: 입체 전장 · 3D 펭귄·바다 친구들 · 그림자와 빙산 풍경","Penguin Defense 3D: 3D battlefield, characters and scenery"],["🐧","펭귄 대작전 1000 스테이지 · 진행 저장(이어하기) · 10단계마다 보스 · 오래 버티면 펭귄 공격력 상승","Penguin Defense: 1000 stages, saved progress (continue), boss every 10 stages"],["🔤","글씨체 선택: 시스템 / 해피뮤직 / 폰 글씨체 (삼성 글꼴 스타일·설치한 글씨체 앱·파일) — 설정에서","Font choice: system, HappyMusic, or your phone font — in Settings"],["🔊","펭귄 대작전 업그레이드: 배경음악·효과음, 크리티컬·넉백 연출, 상어 왕 보스","Penguin Defense upgrade: music & sound effects, crits, knockback, Shark King boss"],["🐧","새 미니게임: 펭귄 대작전 (펭귄 군단으로 이글루 지키기 · 5개 스테이지)","New mini-game: Penguin Defense (5 stages)"],
- ["🎵","유튜브 뮤직 연동: 앱 안에서 열기 · 앱으로 열기 · 검색 · 재생 화면에서 지금 듣는 곡 찾기","YouTube Music: open in-app or in its app, search, find the playing song"],
- ["📚","영어 한 입: 매일 단어 카드 · 잊을 때쯤 복습 · 퀴즈 · 발음 듣기","English Bites: daily word cards, spaced review, quizzes, pronunciation"],
- ["🎁","오늘의 해피: 내가 정한 시간대에 출석 체크 · 오늘의 미션 · 오늘의 운세","Daily Happy: check in at your chosen time, missions, fortune"],
- ["🔢","2048 퍼즐 게임 (최고 기록 저장)","2048 puzzle (best score)"],
  ["🔄","업데이트 확인을 더 자주, 더 확실하게 (내려받기 실패 시 업데이트 창 표시)","More reliable update checks"],
  ["🔋","해피톡: 앱을 닫아도 알림 받기 (배터리 절약형 알림 대기 모드, 앱 5.7)","HappyTalk: alerts even when the app is closed (battery-saving, app 5.7)"],
  ["🔔","해피톡 새 메시지 알림: 전용 알림음 + 휴대폰 알림 (앱 5.6), 앱 안에서는 알림 배너","HappyTalk alerts: its own chime + phone notifications (app 5.6) and in-app banners"],
@@ -2980,8 +2976,7 @@ const WEB_NOTES=[["🎵","음악 플레이 위젯: 홈 화면에서 곡 제목 �
  ["📔","음악 일기: 오늘 기분과 그날의 노래를 함께 기록 · 달력·검색·연속 기록·비밀번호 잠금 (홈 카드)","Music diary: mood + song of the day, calendar, search, streaks and PIN lock (Home card)"],
  ["📊","음악 리포트: 오늘·이번 주 감상 시간, 요일별 그래프, 많이 들은 곡·아티스트, 연속 감상일 (홈 카드)","Music report: listening time, weekly chart, top songs and artists, streaks (Home card)"],
  ["🔖","긴 오디오 이어 듣기 · 취침 타이머 부드럽게 끄기 (실험실에서 켜고 끄기)","Resume long audio · gentle sleep timer fade (toggle in Labs)"],
- ["🎞️","해피플레이어: 강의 영상용 플레이어 (0.5~4배속, A↔B 구간 반복, 책갈피 메모, 이어보기·진도율, SMI·SRT 자막, 화면 캡처)","HappyPlayer: lecture video player (0.5–4x, A-B repeat, bookmarks, resume & progress, SMI/SRT subtitles, capture)"],
- ["🧪","실험실: 해피플레이어 · 브라우저 · 미니 게임 · 도구를 스위치로 켜고 끄기. 해피플레이어를 켜면 홈에 카드가 생겨요 (홈 › 실험실, 설정 › 실험실)","Labs: switch HappyPlayer, browser, mini games and tools on or off (Settings › Labs)"],
+ ["🧪","실험실: 브라우저 · 미니 게임 · 도구 등을 스위치로 켜고 끄기 (설정 › 실험실)","Labs: switch the browser, mini games, tools and more on or off (Settings › Labs)"],
  ["🛠️","설정 › 업데이트: 업데이트가 잘 안 되는 기기를 위한 '업데이트 도우미' 앱 받기와 업데이트 방식 선택 (해피뮤직 자체 업데이트는 그대로)","Settings › Update: get the Update helper app and choose the update method (built-in updates still work)"],
  ["🎬","도구 추가: 보안 동영상 플레이어 · 만능 뷰어 (영상·PDF·한글·PPT·엑셀)","New tool: secure video player & document viewer"],
  ["⏰","도구 추가: 디지털 시계 (알람·타이머·시각 음성 안내·빗소리)","New tool: digital clock with alarms and timer"],
@@ -3763,14 +3758,15 @@ agentUI();
 /* ---------- 실험실: 기능을 켜고 끈다 ---------- */
 const LAB_DEF={ytm:true,happy:true,english:true,star:false,talk:true,diary:true,report:true,resume:true,fade:true,web:true,games:true,tools:true};
 const LAB=Object.assign({},LAB_DEF,LS.get('labs',{}));
-const LAB_ROWS=[['ytm','🎵','labYtm','labYtmD'],['happy','🎁','labHappy','labHappyD'],['english','📚','labEng','labEngD'],['talk','💬','labTalk','labTalkD'],['star','🎞️','labStar','labStarD'],['diary','📔','labDiary','labDiaryD'],['report','📊','labRep','labRepD'],['resume','🔖','labRes','labResD'],['fade','🌙','labFade','labFadeD'],['web','🌐','labWeb','labWebD'],['games','🎮','labGames','labGamesD'],['tools','🧰','labTools','labToolsD']];
-function labOn(k){return LAB[k]!==false}
+const LAB_ROWS=[['talk','💬','labTalk','labTalkD'],['diary','📔','labDiary','labDiaryD'],['report','📊','labRep','labRepD'],['resume','🔖','labRes','labResD'],['fade','🌙','labFade','labFadeD'],['web','🌐','labWeb','labWebD'],['games','🎮','labGames','labGamesD'],['tools','🧰','labTools','labToolsD']];
+const LAB_GONE=['ytm','star','english','happy'];
+function labOn(k){return !LAB_GONE.includes(k)&&LAB[k]!==false}
 window.__labOn=labOn;
 function applyLabs(){const r=document.documentElement;for(const k of Object.keys(LAB_DEF))r.classList.toggle('lab-no-'+k,!labOn(k))}
 function labUI(){
   $('labList').innerHTML=LAB_ROWS.map(([k,ic,tk,dk])=>`<label class="labRow"><span class="labIc">${ic}</span><div><b>${esc(t(tk))}</b><span>${esc(t(dk))}</span></div><input type="checkbox" role="switch" class="sw" data-lab="${k}" aria-label="${esc(t(tk))}"${labOn(k)?' checked':''}></label>`).join('');
   $('labStarGo').hidden=!labOn('star');labSubUI()}
-function labSubUI(){const ks=Object.keys(LAB_DEF);$('labSub').textContent=t('labCnt',{n:ks.filter(labOn).length,m:ks.length})}
+function labSubUI(){const ks=LAB_ROWS.map(r=>r[0]);$('labSub').textContent=t('labCnt',{n:ks.filter(labOn).length,m:ks.length})}
 function setLab(k,v){LAB[k]=v;LS.set('labs',LAB);applyLabs();
   if(!v){
     if(k==='star'&&ST.on)closeStar();
@@ -4393,7 +4389,7 @@ function ytmRender(){const q=ytmNowQ(),rec=LS.get('ytmRecent',[]),inApp=typeof w
   ${rec.length?`<h4 class="repH">${esc(t('ytmRecent'))}</h4><div class="tkChips">${rec.map(r=>`<button type="button" data-ytmq="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:''}
   <p class="tkNote">${esc(t('ytmNote'))}</p>`}
 function openYtm(){if(!labOn('ytm'))return;ytmRender();openSheet('ytmSheet')}
-$('ytmCard').onclick=openYtm;
+
 $('ytmBtn').onclick=e=>{e.stopPropagation();const q=ytmNowQ();if(q)ytmGo(q);else openYtm()};
 $('ytmBody').addEventListener('click',e=>{const b=e.target.closest('[data-ytm],[data-ytmq]');if(!b)return;
   if(b.dataset.ytmq){ytmGo(b.dataset.ytmq);return}ytmGo('',b.dataset.ytm==='app')});
@@ -4918,9 +4914,7 @@ const SUP_KB=[
  {id:'resume',k:['이어','이어듣기','이어보기','위치','resume','continue'],q:['이어 듣기','Resume where I left off'],
   a:['긴 음악(오디오북 등)은 듣던 위치를 기억해서 다음에 이어서 재생해요. 실험실에서 [이어 듣기]를 켜고 끌 수 있어요.','Long audio remembers where you stopped. Turn [Resume] on/off in Labs.'],act:['labs']},
  {id:'labs',k:['실험실','토글','기능끄기','기능켜기','카드','홈','숨기','labs','toggle','hide'],q:['기능 켜고 끄기 (실험실)','Turn features on/off (Labs)'],
-  a:['설정 → 실험실에서 해피플레이어·영어·게임·해피톡 등 기능을 하나씩 켜고 끌 수 있어요. 끄면 홈 카드도 숨겨져요.','In Settings → Labs you can turn each feature (HappyPlayer, English, games, HappyTalk…) on or off. Turning one off hides its Home card.'],act:['labs']},
- {id:'video',k:['동영상','영상','해피플레이어','비디오','mp4','video','player'],q:['동영상 보기 (해피플레이어)','Watch videos (HappyPlayer)'],
-  a:['실험실에서 [해피플레이어]를 켜면 홈에 카드가 생겨요. 카드를 눌러 폰의 동영상 파일을 고르면 재생돼요. 이어보기·배속·전체화면을 지원해요.','Turn on [HappyPlayer] in Labs to get a Home card, then pick a video file from your phone. Supports resume, speed and full screen.'],act:['labs']},
+  a:['설정 → 실험실에서 해피톡·일기·게임 등 기능을 하나씩 켜고 끌 수 있어요. 끄면 홈 카드도 숨겨져요.','In Settings → Labs you can turn each feature (HappyTalk, diary, games…) on or off. Turning one off hides its Home card.'],act:['labs']},
  {id:'talk',k:['해피톡','채팅','톡','가입','로그인','회원','계정','초대','talk','chat','login','sign','invite','account'],q:['해피톡 가입·로그인·초대','HappyTalk sign-up & invites'],
   a:['해피톡은 홈의 해피톡 카드로 열어요.\n· 처음엔 이메일로 가입해요. 맨 처음 가입한 사람이 관리자가 돼요.\n· 다른 사람은 초대 코드나 [해피앱으로 초대] 링크로 들어와요.\n· 관리자나 초대 권한이 있는 사람만 초대할 수 있어요.',
      'Open HappyTalk from its Home card.\n· Sign up with email. The first member becomes the admin.\n· Others join with an invite code or the [Invite to HappyApp] link.\n· Only the admin (or members allowed) can invite.'],act:['talk']},
@@ -4931,15 +4925,9 @@ const SUP_KB=[
   a:['채팅방 입력창 옆 클립 버튼으로 사진·파일을 보내요. 한 번에 보낼 수 있는 크기는 관리자가 정해요 (기본 20MB, 관리자는 50MB).','Use the clip button next to the message box. The size limit is set by the admin (20MB by default, 50MB for admins).'],act:['talk']},
  {id:'diary',k:['일기','다이어리','잠금','비밀번호','pin','diary'],q:['음악 일기 · 잠금','Music diary & lock'],
   a:['홈의 음악 일기에서 오늘 기분과 들은 곡을 기록해요. 일기 안에서 PIN 잠금을 걸 수 있어요. PIN을 잊으면 풀 수 없으니 꼭 기억해 주세요.','Record your mood and songs in Music Diary on Home. You can set a PIN lock inside. A forgotten PIN can’t be recovered.']},
- {id:'happy',k:['출석','오늘의해피','미션','운세','시간대','check in','mission','fortune'],q:['오늘의 해피 · 출석 시간대','Daily Happy & check-in time'],
-  a:['오늘의 해피에서 출석 시간대(예: 오전 6~8시)를 골라요. 그 2시간 안에만 출석할 수 있어요. 시간대를 바꾸면 다음 날부터 적용돼요. 미션은 앱을 쓰면 자동으로 완료돼요.','Pick a check-in window (e.g. 6–8 AM) in Daily Happy. You can only check in during those 2 hours. Changes apply from the next day. Missions complete automatically.']},
- {id:'eng',k:['영어','단어','퀴즈','발음','english','word','quiz'],q:['영어 한 입','English Bites'],
-  a:['홈의 영어 한 입에서 매일 새 단어 카드를 보고, 잊을 때쯤 복습과 퀴즈가 나와요. 스피커 버튼으로 발음을 들을 수 있어요.','English Bites on Home shows new word cards daily, then review and quizzes at the right time. Tap the speaker to hear pronunciation.']},
- {id:'game',k:['게임','펭귄','2048','스테이지','저장','game','penguin','stage'],q:['게임 (펭귄 대작전 · 2048)','Games (Penguin Defense, 2048)'],
-  a:['홈의 게임 카드로 열어요.\n· 펭귄 대작전: 3D, 1000 스테이지, 클리어 기록 자동 저장 → 메뉴의 [이어하기]로 계속해요. 폰을 가로로 돌리면 더 잘 보여요.\n· 2048: 최고 점수가 저장돼요.\n· 실험실의 [게임]을 끄면 숨겨져요.',
-     'Open from the Home game cards.\n· Penguin Defense: 3D, 1000 stages, progress saved → use [Continue]. Landscape works best.\n· 2048: best score is saved.\n· Hide them with [Games] in Labs.']},
- {id:'ytm',k:['유튜브','youtube','ytmusic'],q:['유튜브 뮤직','YouTube Music'],
-  a:['홈의 유튜브 뮤직 카드로 앱 안에서 열거나 유튜브 뮤직 앱으로 열 수 있어요. 로그인은 유튜브 화면에서 직접 해요.','Use the YouTube Music card to open it in-app or in its app. Sign in on the YouTube page itself.']},
+ {id:'game',k:['게임','펭귄','스테이지','저장','game','penguin','stage'],q:['게임 (펭귄 대작전)','Games (Penguin Defense)'],
+  a:['홈의 게임 카드로 열어요.\n· 펭귄 대작전: 3D, 1000 스테이지, 클리어 기록 자동 저장 → 메뉴의 [이어하기]로 계속해요. 폰을 가로로 돌리면 더 잘 보여요.\n· 실험실의 [게임]을 끄면 숨겨져요.',
+     'Open from the Home game cards.\n· Penguin Defense: 3D, 1000 stages, progress saved → use [Continue]. Landscape works best.\n· Hide them with [Games] in Labs.']},
  {id:'font',k:['글씨체','폰트','글꼴','글자','font','typeface'],q:['글씨체 바꾸기','Change font'],
   a:['설정 → 글씨체에서 [시스템] · [해피뮤직] · [폰 글씨체]를 골라요. 폰 글씨체는 삼성 글꼴 스타일이나 설치된 글씨체 앱, 글씨체 파일(TTF·OTF)을 쓸 수 있어요 (앱 5.9 이상).','Settings → Font: [System], [HappyMusic] or [Phone font]. Phone font can use Samsung font styles, installed font apps or a TTF/OTF file (app 5.9+).'],act:['settings']},
  {id:'secure',k:['캡처','캡쳐','녹화','스크린샷','screenshot','record','capture'],q:['캡처·녹화 방지','Block screenshots'],
