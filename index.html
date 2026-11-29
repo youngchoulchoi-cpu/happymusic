@@ -281,7 +281,7 @@ html.chk .splash{display:flex}
 .splash p{margin:0;color:var(--mute);font-size:15px;min-height:1.5em}
 .splash .ubar{width:min(240px,60vw);margin:4px 0 0}
 /* toast */
-.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);opacity:0;transition:.3s;z-index:70;border-radius:20px;padding:12px 10px 12px 18px;display:flex;gap:12px;align-items:center;font-size:14px;max-width:calc(100vw - 32px);pointer-events:none;background:var(--toast);color:var(--toastInk)}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);opacity:0;transition:.3s;z-index:9999;border-radius:20px;padding:12px 10px 12px 18px;display:flex;gap:12px;align-items:center;font-size:14px;max-width:calc(100vw - 32px);pointer-events:none;background:var(--toast);color:var(--toastInk)}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{color:var(--blue);font-weight:700;padding:6px 10px;min-height:36px;flex:none;white-space:nowrap}
 .toast{width:max-content;box-sizing:border-box}#tMsg{word-break:keep-all;line-height:1.45}
@@ -1814,7 +1814,7 @@ supMiss:X13('죄송해요, 질문을 잘 이해하지 못했어요. 다른 말�
 supRel:X13('이것도 찾으셨나요?','Related'),supHelp:X13('도움이 됐나요?','Was this helpful?'),supThx:X13('고마워요! 😊','Thanks! 😊'),supSorry:X13('도움이 못 돼서 죄송해요. 관리자에게 물어보세요.','Sorry about that. You can ask the admin.'),
 supA_settings:X13('설정 열기','Open Settings'),supA_update:X13('업데이트 확인','Check for updates'),supA_labs:X13('실험실 열기','Open Labs'),supA_talk:X13('해피톡 열기','Open HappyTalk'),supA_admin:X13('관리자에게 문의','Ask the admin'),
 supNoTalk:X13('해피톡이 꺼져 있어요. 실험실에서 켜 주세요','HappyTalk is off. Turn it on in Labs'),supLogin:X13('해피톡에 로그인하면 관리자에게 문의할 수 있어요','Sign in to HappyTalk to contact the admin'),
-supIsAdmin:X13('지금 관리자 계정이에요','You are the admin'),supNoAdmin:X13('관리자를 찾지 못했어요','Couldn’t find the admin'),supPre:X13('[고객지원 문의] ','[Support] ')});
+supIsAdmin:X13('관리자 계정이에요. 회원들의 문의는 해피톡 대화 목록에 [고객지원 문의]로 들어와요','You are the admin. Member questions arrive in your HappyTalk chats as [Support]'),supNoAdmin:X13('관리자를 찾지 못했어요','Couldn’t find the admin'),supPre:X13('[고객지원 문의] ','[Support] ')});
 Object.assign(I18N.T,{secT:X13('캡처·녹화 방지','Block screenshots & recording'),secD:X13('켜면 해피뮤직 화면을 스크린샷·화면 녹화로 저장할 수 없어요 (최근 앱 화면도 가려짐)','When on, HappyMusic screens can’t be captured or recorded (also hidden in Recent apps)'),secOld:X13('앱을 5.9.1로 업데이트하면 쓸 수 있어요','Update the app to 5.9.1 to use this'),secOn:X13('캡처·녹화 방지를 켰어요','Screenshot & recording blocked'),secOff:X13('캡처·녹화 방지를 껐어요','Screenshot & recording allowed')});
 Object.assign(I18N.T,{fontL:X13('글씨체','Font'),fSystem:X13('시스템','System'),fHappy:X13('해피뮤직','HappyMusic'),fPhone:X13('폰 글씨체','Phone font'),
 fHintSys:X13('기기 기본 글씨체를 써요','Uses the device default font'),fHintHappy:X13('해피뮤직 전용 글씨체 (처음 한 번 인터넷에서 받아와요)','HappyMusic font (downloaded once)'),
@@ -2751,7 +2751,7 @@ $('obLang').onchange=()=>{$('langSel').value=$('obLang').value;$('langSel').onch
 function obStart(){$('obLang').innerHTML=$('langSel').innerHTML;$('obLang').value=lang;$('obNick').value=nick||'';obIdx=0;$('ob').hidden=false;obRender()}
 
 /* ---------- 업데이트 (화면은 설치 없이 바로, 휴대폰 쪽 변경만 APK) ---------- */
-const WEB_VERSION='5.9.9';const REPO='youngchoulchoi-cpu/happymusic';
+const WEB_VERSION='5.9.10';const REPO='youngchoulchoi-cpu/happymusic';
 const vcmp=(a,b)=>{const x=String(a).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0),y=String(b).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0);
   for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0?-1:1}return 0};
 const appVer=()=>{try{return AND&&typeof AND.appVersion==='function'?AND.appVersion():'-'}catch(e){return '-'}};
@@ -4981,7 +4981,7 @@ async function supAdmin(){
   const T=window.__tk;if(!T||!labOn('talk')){toast(t('supNoTalk'));return}
   const tk=T.TK;
   if(!tk.ses||!tk.me){closeSup();setTimeout(()=>T.openTalk(),60);toast(t('supLogin'));return}
-  if(tk.me.role==='admin'){toast(t('supIsAdmin'));return}
+  if(tk.me.role==='admin'){closeSup();setTimeout(()=>{T.openTalk();toast(t('supIsAdmin'))},60);return}
   const ad=Object.values(tk.people||{}).find(p=>p.role==='admin'&&p.status==='active');
   if(!ad){closeSup();setTimeout(()=>T.openTalk(),60);toast(t('supNoAdmin'));return}
   closeSup();T.openTalk();try{await T.tkOpenDm(ad.id);const inp=$('tkIn');if(inp&&SUP.last){inp.value=t('supPre')+SUP.last;inp.dispatchEvent(new Event('input',{bubbles:true}))}}catch(e){}
