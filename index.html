@@ -2751,7 +2751,7 @@ $('obLang').onchange=()=>{$('langSel').value=$('obLang').value;$('langSel').onch
 function obStart(){$('obLang').innerHTML=$('langSel').innerHTML;$('obLang').value=lang;$('obNick').value=nick||'';obIdx=0;$('ob').hidden=false;obRender()}
 
 /* ---------- 업데이트 (화면은 설치 없이 바로, 휴대폰 쪽 변경만 APK) ---------- */
-const WEB_VERSION='5.9.12';const REPO='youngchoulchoi-cpu/happymusic';
+const WEB_VERSION='5.9.13';const REPO='youngchoulchoi-cpu/happymusic';
 const vcmp=(a,b)=>{const x=String(a).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0),y=String(b).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0);
   for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0?-1:1}return 0};
 const appVer=()=>{try{return AND&&typeof AND.appVersion==='function'?AND.appVersion():'-'}catch(e){return '-'}};
@@ -2973,8 +2973,6 @@ const WEB_NOTES=[["🎵","음악 플레이 위젯: 홈 화면에서 곡 제목 �
  ["🔋","해피톡: 앱을 닫아도 알림 받기 (배터리 절약형 알림 대기 모드, 앱 5.7)","HappyTalk: alerts even when the app is closed (battery-saving, app 5.7)"],
  ["🔔","해피톡 새 메시지 알림: 전용 알림음 + 휴대폰 알림 (앱 5.6), 앱 안에서는 알림 배너","HappyTalk alerts: its own chime + phone notifications (app 5.6) and in-app banners"],
  ["💬","해피톡: 관리자·멤버 계정, 1:1·전체 채팅, 사진·음악·문서 주고받기, 초대 코드로 해피앱 초대 (홈 카드)","HappyTalk: admin/member accounts, chats, file sharing and invite codes (Home card)"],
- ["📔","음악 일기: 오늘 기분과 그날의 노래를 함께 기록 · 달력·검색·연속 기록·비밀번호 잠금 (홈 카드)","Music diary: mood + song of the day, calendar, search, streaks and PIN lock (Home card)"],
- ["📊","음악 리포트: 오늘·이번 주 감상 시간, 요일별 그래프, 많이 들은 곡·아티스트, 연속 감상일 (홈 카드)","Music report: listening time, weekly chart, top songs and artists, streaks (Home card)"],
  ["🔖","긴 오디오 이어 듣기 · 취침 타이머 부드럽게 끄기 (실험실에서 켜고 끄기)","Resume long audio · gentle sleep timer fade (toggle in Labs)"],
  ["🧪","실험실: 브라우저 · 미니 게임 · 도구 등을 스위치로 켜고 끄기 (설정 › 실험실)","Labs: switch the browser, mini games, tools and more on or off (Settings › Labs)"],
  ["🛠️","설정 › 업데이트: 업데이트가 잘 안 되는 기기를 위한 '업데이트 도우미' 앱 받기와 업데이트 방식 선택 (해피뮤직 자체 업데이트는 그대로)","Settings › Update: get the Update helper app and choose the update method (built-in updates still work)"],
@@ -3758,8 +3756,8 @@ agentUI();
 /* ---------- 실험실: 기능을 켜고 끈다 ---------- */
 const LAB_DEF={ytm:true,happy:true,english:true,star:false,talk:true,diary:true,report:true,resume:true,fade:true,web:true,games:true,tools:true};
 const LAB=Object.assign({},LAB_DEF,LS.get('labs',{}));
-const LAB_ROWS=[['talk','💬','labTalk','labTalkD'],['diary','📔','labDiary','labDiaryD'],['report','📊','labRep','labRepD'],['resume','🔖','labRes','labResD'],['fade','🌙','labFade','labFadeD'],['web','🌐','labWeb','labWebD'],['games','🎮','labGames','labGamesD'],['tools','🧰','labTools','labToolsD']];
-const LAB_GONE=['ytm','star','english','happy'];
+const LAB_ROWS=[['talk','💬','labTalk','labTalkD'],['resume','🔖','labRes','labResD'],['fade','🌙','labFade','labFadeD'],['web','🌐','labWeb','labWebD'],['games','🎮','labGames','labGamesD'],['tools','🧰','labTools','labToolsD']];
+const LAB_GONE=['ytm','star','english','happy','diary','report'];
 function labOn(k){return !LAB_GONE.includes(k)&&LAB[k]!==false}
 window.__labOn=labOn;
 function applyLabs(){const r=document.documentElement;for(const k of Object.keys(LAB_DEF))r.classList.toggle('lab-no-'+k,!labOn(k))}
@@ -4914,7 +4912,7 @@ const SUP_KB=[
  {id:'resume',k:['이어','이어듣기','이어보기','위치','resume','continue'],q:['이어 듣기','Resume where I left off'],
   a:['긴 음악(오디오북 등)은 듣던 위치를 기억해서 다음에 이어서 재생해요. 실험실에서 [이어 듣기]를 켜고 끌 수 있어요.','Long audio remembers where you stopped. Turn [Resume] on/off in Labs.'],act:['labs']},
  {id:'labs',k:['실험실','토글','기능끄기','기능켜기','카드','홈','숨기','labs','toggle','hide'],q:['기능 켜고 끄기 (실험실)','Turn features on/off (Labs)'],
-  a:['설정 → 실험실에서 해피톡·일기·게임 등 기능을 하나씩 켜고 끌 수 있어요. 끄면 홈 카드도 숨겨져요.','In Settings → Labs you can turn each feature (HappyTalk, diary, games…) on or off. Turning one off hides its Home card.'],act:['labs']},
+  a:['설정 → 실험실에서 해피톡·게임·인터넷 등 기능을 하나씩 켜고 끌 수 있어요. 끄면 홈 카드도 숨겨져요.','In Settings → Labs you can turn each feature (HappyTalk, games, browser…) on or off. Turning one off hides its Home card.'],act:['labs']},
  {id:'talk',k:['해피톡','채팅','톡','가입','로그인','회원','계정','초대','talk','chat','login','sign','invite','account'],q:['해피톡 가입·로그인·초대','HappyTalk sign-up & invites'],
   a:['해피톡은 홈의 해피톡 카드로 열어요.\n· 처음엔 이메일로 가입해요. 맨 처음 가입한 사람이 관리자가 돼요.\n· 다른 사람은 초대 코드나 [해피앱으로 초대] 링크로 들어와요.\n· 관리자나 초대 권한이 있는 사람만 초대할 수 있어요.',
      'Open HappyTalk from its Home card.\n· Sign up with email. The first member becomes the admin.\n· Others join with an invite code or the [Invite to HappyApp] link.\n· Only the admin (or members allowed) can invite.'],act:['talk']},
@@ -4923,8 +4921,6 @@ const SUP_KB=[
      'Check:\n· Notifications are allowed for HappyMusic in phone settings.\n· Turn on [Standby mode] in HappyTalk → Me to get messages while the app is closed (checks every 30s–5min to save battery).\n· Restricted battery mode may delay alerts.'],act:['talk']},
  {id:'file',k:['파일보내','사진','첨부','용량','파일전송','send file','photo','attach','size'],q:['해피톡 파일 보내기','Sending files in HappyTalk'],
   a:['채팅방 입력창 옆 클립 버튼으로 사진·파일을 보내요. 한 번에 보낼 수 있는 크기는 관리자가 정해요 (기본 20MB, 관리자는 50MB).','Use the clip button next to the message box. The size limit is set by the admin (20MB by default, 50MB for admins).'],act:['talk']},
- {id:'diary',k:['일기','다이어리','잠금','비밀번호','pin','diary'],q:['음악 일기 · 잠금','Music diary & lock'],
-  a:['홈의 음악 일기에서 오늘 기분과 들은 곡을 기록해요. 일기 안에서 PIN 잠금을 걸 수 있어요. PIN을 잊으면 풀 수 없으니 꼭 기억해 주세요.','Record your mood and songs in Music Diary on Home. You can set a PIN lock inside. A forgotten PIN can’t be recovered.']},
  {id:'game',k:['게임','펭귄','스테이지','저장','game','penguin','stage'],q:['게임 (펭귄 대작전)','Games (Penguin Defense)'],
   a:['홈의 게임 카드로 열어요.\n· 펭귄 대작전: 3D, 1000 스테이지, 클리어 기록 자동 저장 → 메뉴의 [이어하기]로 계속해요. 폰을 가로로 돌리면 더 잘 보여요.\n· 실험실의 [게임]을 끄면 숨겨져요.',
      'Open from the Home game cards.\n· Penguin Defense: 3D, 1000 stages, progress saved → use [Continue]. Landscape works best.\n· Hide them with [Games] in Labs.']},
