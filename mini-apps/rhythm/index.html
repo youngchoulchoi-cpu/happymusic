@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="color-scheme" content="dark"><title>리듬 탭</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#07060d;color:#fff;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overscroll-behavior:none}
+button{font-family:inherit}.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:999;background:rgba(30,26,50,.95);color:#fff;padding:12px 18px;border-radius:16px;font-size:14px;font-weight:700;transition:.25s;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+#game{position:fixed;inset:0;z-index:80;background:radial-gradient(120% 80% at 50% 0%,#2a2350 0%,#120f22 55%,#07060d 100%);color:#fff;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 0 env(safe-area-inset-bottom,0px);touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+#game[hidden]{display:none}
+.gTop{display:flex;align-items:center;gap:12px;padding:0 14px 8px;max-width:720px;width:100%;margin:0 auto;box-sizing:border-box}
+.gTop .gx{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.gTop .gx svg{width:20px;height:20px;fill:currentColor}
+.gSong{flex:1;min-width:0;display:flex;flex-direction:column}
+.gSong b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gSong span{font-size:12px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gScore{font:800 22px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.gProg{height:3px;margin:0 14px 6px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;max-width:692px;width:calc(100% - 28px);align-self:center}
+.gProg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8fa8ff,#ff8fb1)}
+.gStage{position:relative;flex:1;min-height:0;max-width:560px;width:100%;margin:0 auto}
+#gCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gMenu{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(7,6,13,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto}
+.gMenu[hidden]{display:none}
+.gCard{width:min(380px,100%);border-radius:30px;padding:24px 20px 20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);text-align:center;box-sizing:border-box}
+.gCard h2{margin:4px 0 4px;font-size:26px;font-weight:900;letter-spacing:-.01em}
+.gCard .gEmoji{font-size:44px;line-height:1}
+.gCard p{margin:6px 0;font-size:14px;opacity:.75;line-height:1.5;word-break:keep-all}
+.gCard label{display:block;text-align:left;font-size:12px;font-weight:700;opacity:.65;margin:16px 4px 6px}
+.gCard select{width:100%;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;padding:0 12px;font-size:15px}
+.gCard select option{color:#111}
+.gSeg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;border-radius:16px;background:rgba(255,255,255,.07)}
+.gSeg button{height:40px;border:0;border-radius:12px;background:transparent;color:#fff;font-size:14px;font-weight:700;opacity:.65}
+.gSeg button.on{background:rgba(255,255,255,.92);color:#16132a;opacity:1}
+.gSync{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gSync button{width:44px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px;font-weight:700}
+.gSync output{flex:1;font:700 15px ui-monospace,Menlo,monospace}
+.gBest{margin-top:14px!important;font-weight:700;opacity:.9!important}
+.gGo{margin-top:18px;width:100%;height:54px;border:0;border-radius:18px;font-size:17px;font-weight:800;color:#fff;background:linear-gradient(90deg,#6f7dff,#c86bff 55%,#ff6f9f);box-shadow:0 14px 30px -12px rgba(200,107,255,.7)}
+.gGo:disabled{opacity:.5}
+.gGhost{margin-top:8px;width:100%;height:46px;border:0;border-radius:16px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;font-weight:700}
+.gGrade{font-size:88px;font-weight:900;line-height:1;margin:4px 0 2px;background:linear-gradient(180deg,#fff,#c9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:gIn .6s cubic-bezier(.2,.9,.3,1.3)}
+.gGrade.S{background-image:linear-gradient(180deg,#fff3b0,#ffb347)}
+@keyframes gIn{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.gStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.gStats div{padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.07)}
+.gStats b{display:block;font:800 18px ui-monospace,Menlo,monospace}
+.gStats span{font-size:11px;opacity:.65}
+.gJ{display:flex;justify-content:center;gap:12px;margin-top:10px;font:700 12px ui-monospace,Menlo,monospace;flex-wrap:wrap}
+.gJ .p{color:#ffe27a}.gJ .g{color:#8fe3ff}.gJ .d{color:#b4ffa8}.gJ .m{color:#ff8f9f}
+.gNewBest{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:99px;background:#ff4d6d;color:#fff;font-size:12px;font-weight:800;animation:gIn .6s .2s both}
+.gCount{position:absolute;inset:0;display:grid;place-items:center;font-size:96px;font-weight:900;pointer-events:none;text-shadow:0 10px 40px rgba(160,140,255,.7)}
+.gCount[hidden]{display:none}
+.gCount.pop{animation:gIn .5s cubic-bezier(.2,.9,.3,1.3)}
+@media(prefers-reduced-motion:reduce){.gameCard .bars i,.gGrade,.gNewBest,.gCount.pop{animation:none}}
+.gAddRow{display:flex;gap:8px;margin-top:8px}.gAddRow .gGhost{flex:1;margin:0}.gAddRow .gDelB{flex:none;width:52px}
+</style></head><body>
+<div id="game" role="dialog" aria-label="리듬 탭" data-i18n-aria="gameT">
+  <div class="gTop">
+    <button class="gx" id="gX" aria-label="닫기" data-i18n-aria="close"><svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button>
+    <div class="gSong"><b id="gTitle"></b><span id="gArtist"></span></div>
+    <div class="gScore" id="gScoreV">0</div>
+  </div>
+  <div class="gProg"><i id="gProgI"></i></div>
+  <div class="gStage">
+    <canvas id="gCv"></canvas>
+    <div class="gCount" id="gCount" hidden></div>
+    <div class="gMenu" id="gMenu">
+      <div class="gCard" id="gStart">
+        <div class="gEmoji">🎮</div>
+        <h2 data-i18n="gameT">리듬 탭</h2>
+        <p data-i18n="gHow">노트가 선에 닿는 순간 그 줄을 탭하세요</p>
+        <p id="gEmpty" hidden data-i18n="gEmpty">보관함에 곡을 먼저 추가해 주세요</p>
+        <label for="gSel" data-i18n="gPick">곡 선택</label>
+        <select id="gSel"></select>
+        <div class="gAddRow"><button type="button" class="gGhost" id="gAdd" data-i18n="gAddMusic">내 음악 파일 추가</button><button type="button" class="gGhost gDelB" id="gDelB" aria-label="" data-i18n-aria="gDel" hidden>🗑</button></div><input type="file" id="gFile" accept="audio/*" multiple hidden>
+        <label data-i18n="gDiffL">난이도</label>
+        <div class="gSeg" id="gDiff"><button type="button" data-d="easy" data-i18n="gEasy">쉬움</button><button type="button" data-d="normal" data-i18n="gNormal">보통</button><button type="button" data-d="hard" data-i18n="gHard">어려움</button></div>
+        <label data-i18n="gSync">싱크 조절 (노트가 소리보다 빠르면 +)</label>
+        <div class="gSync"><button type="button" id="gSyncM" aria-label="-10ms">−</button><output id="gSyncV">0 ms</output><button type="button" id="gSyncP" aria-label="+10ms">+</button></div>
+        <p class="gBest" id="gBestL"></p>
+        <button class="gGo" id="gGo" type="button" data-i18n="gStartB">시작</button>
+      </div>
+      <div class="gCard" id="gLoad" hidden>
+        <div class="gEmoji">🎧</div>
+        <h2 data-i18n="gAnalyzing">곡 분석 중…</h2>
+        <p data-i18n="gAnalyzingD">박자를 찾아 노트를 만들고 있어요</p>
+      </div>
+      <div class="gCard" id="gResult" hidden>
+        <div class="gGrade" id="gGrade">A</div>
+        <div class="gScore" id="gRScore" style="font-size:30px">0</div>
+        <span class="gNewBest" id="gRNew" hidden data-i18n="gNew">새 최고 기록!</span>
+        <p id="gRPrev"></p>
+        <div class="gStats">
+          <div><b id="gRAcc">0%</b><span data-i18n="gAcc">정확도</span></div>
+          <div><b id="gRCombo">0</b><span data-i18n="gMaxCombo">최대 콤보</span></div>
+          <div><b id="gRDiff"></b><span data-i18n="gDiffL">난이도</span></div>
+        </div>
+        <div class="gJ" id="gRJ"></div>
+        <button class="gGo" id="gRetry" type="button" data-i18n="gRetry">다시 하기</button>
+        <button class="gGhost" id="gMenuB" type="button" data-i18n="gOther">다른 곡 / 난이도</button>
+        <button class="gGhost" id="gExit" type="button" data-i18n="gExit">나가기</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{'use strict';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('mg_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mg_'+k,JSON.stringify(v))}catch(e){}}};
+const LANGS=[["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh", "简体中文"], ["zh-TW", "繁體中文"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["pt", "Português"], ["ru", "Русский"], ["vi", "Tiếng Việt"], ["th", "ไทย"], ["id", "Bahasa Indonesia"], ["hi", "हिन्दी"]];const T={"close": ["닫기", "Close", "Close", "Close", "Close", "Close", "Close", "Close", "Close", "Close", "Close", "Close", "Close", "Close"], "gAcc": ["정확도", "Accuracy", "精度", "准确率", "準確率", "Precisión", "Précision", "Genauigkeit", "Precisão", "Точность", "Độ chính xác", "ความแม่นยำ", "Akurasi", "सटीकता"], "gAnalyzing": ["곡 분석 중…", "Analyzing song…", "曲を解析中…", "正在分析歌曲…", "正在分析歌曲…", "Analizando…", "Analyse…", "Analysiere…", "Analisando…", "Анализ песни…", "Đang phân tích…", "กำลังวิเคราะห์…", "Menganalisis…", "गाना विश्लेषण हो रहा है…"], "gAnalyzingD": ["박자를 찾아 노트를 만들고 있어요", "Finding the beat and building notes", "ビートを見つけてノートを作成中", "正在寻找节拍并生成音符", "正在尋找節拍並產生音符", "Buscando el ritmo y creando notas", "Détection du rythme et création des notes", "Takt wird erkannt, Noten werden erstellt", "Encontrando o ritmo e criando notas", "Ищем ритм и создаём ноты", "Đang tìm nhịp và tạo nốt", "กำลังหาจังหวะและสร้างโน้ต", "Mencari ketukan dan membuat not", "ताल ढूँढकर नोट बना रहे हैं"], "gBest": ["최고 기록 {n}", "Best {n}", "ベスト {n}", "最高 {n}", "最高 {n}", "Récord {n}", "Record {n}", "Bestwert {n}", "Recorde {n}", "Рекорд {n}", "Kỷ lục {n}", "สถิติ {n}", "Terbaik {n}", "सर्वश्रेष्ठ {n}"], "gCombo": ["콤보", "Combo", "コンボ", "连击", "連擊", "Combo", "Combo", "Combo", "Combo", "Комбо", "Combo", "คอมโบ", "Kombo", "कॉम्बो"], "gDiffL": ["난이도", "Difficulty", "難易度", "难度", "難度", "Dificultad", "Difficulté", "Schwierigkeit", "Dificuldade", "Сложность", "Độ khó", "ความยาก", "Kesulitan", "कठिनाई"], "gEasy": ["쉬움", "Easy", "かんたん", "简单", "簡單", "Fácil", "Facile", "Leicht", "Fácil", "Легко", "Dễ", "ง่าย", "Mudah", "आसान"], "gEmpty": ["보관함에 곡을 먼저 추가해 주세요", "Add some songs to your library first", "先にライブラリに曲を追加してください", "请先在曲库中添加歌曲", "請先在音樂庫中新增歌曲", "Primero añade canciones a tu biblioteca", "Ajoutez d'abord des titres à votre bibliothèque", "Füge zuerst Songs zur Mediathek hinzu", "Adicione músicas à biblioteca primeiro", "Сначала добавьте песни в медиатеку", "Hãy thêm bài hát vào thư viện trước", "เพิ่มเพลงในคลังก่อน", "Tambahkan lagu ke koleksi dulu", "पहले लाइब्रेरी में गाने जोड़ें"], "gExit": ["나가기", "Exit", "終了", "退出", "退出", "Salir", "Quitter", "Beenden", "Sair", "Выйти", "Thoát", "ออก", "Keluar", "बाहर निकलें"], "gFail": ["이 곡은 분석할 수 없어요. 다른 곡을 골라 주세요", "Couldn't analyze this song. Try another", "この曲は解析できません。別の曲を選んでください", "无法分析这首歌，请换一首", "無法分析這首歌，請換一首", "No se pudo analizar. Prueba otra", "Analyse impossible. Essayez un autre titre", "Analyse fehlgeschlagen. Anderen Song wählen", "Não foi possível analisar. Tente outra", "Не удалось проанализировать. Выберите другую", "Không phân tích được. Hãy chọn bài khác", "วิเคราะห์ไม่ได้ ลองเพลงอื่น", "Tidak bisa dianalisis. Coba lagu lain", "विश्लेषण नहीं हो सका, दूसरा गाना चुनें"], "gHard": ["어려움", "Hard", "むずかしい", "困难", "困難", "Difícil", "Difficile", "Schwer", "Difícil", "Сложно", "Khó", "ยาก", "Sulit", "कठिन"], "gHow": ["노트가 선에 닿는 순간 그 줄을 탭하세요", "Tap a lane the moment its note hits the line", "ノートがラインに重なった瞬間にタップ", "音符碰到判定线时点击该轨道", "音符碰到判定線時點擊該軌道", "Toca el carril cuando la nota llegue a la línea", "Touchez la colonne quand la note atteint la ligne", "Tippe die Spur, wenn die Note die Linie erreicht", "Toque a faixa quando a nota tocar a linha", "Нажмите на дорожку, когда нота коснётся линии", "Chạm làn khi nốt chạm vạch", "แตะเลนเมื่อโน้ตถึงเส้น", "Ketuk jalur saat not menyentuh garis", "नोट रेखा पर पहुँचते ही उस लेन पर टैप करें"], "gMaxCombo": ["최대 콤보", "Max combo", "最大コンボ", "最大连击", "最大連擊", "Combo máx.", "Combo max", "Max. Combo", "Combo máx.", "Макс. комбо", "Combo tối đa", "คอมโบสูงสุด", "Kombo maks", "अधिकतम कॉम्बो"], "gNew": ["새 최고 기록!", "New best!", "自己ベスト更新！", "新纪录！", "新紀錄！", "¡Nuevo récord!", "Nouveau record !", "Neuer Rekord!", "Novo recorde!", "Новый рекорд!", "Kỷ lục mới!", "สถิติใหม่!", "Rekor baru!", "नया रिकॉर्ड!"], "gNormal": ["보통", "Normal", "ふつう", "普通", "普通", "Normal", "Normal", "Normal", "Normal", "Средне", "Thường", "ปกติ", "Normal", "सामान्य"], "gOther": ["다른 곡 / 난이도", "Change song / difficulty", "曲・難易度を変更", "换歌曲 / 难度", "換歌曲 / 難度", "Cambiar canción / dificultad", "Changer de titre / difficulté", "Song / Schwierigkeit ändern", "Trocar música / dificuldade", "Другая песня / сложность", "Đổi bài / độ khó", "เปลี่ยนเพลง / ความยาก", "Ganti lagu / kesulitan", "गाना / कठिनाई बदलें"], "gPick": ["곡 선택", "Song", "曲", "歌曲", "歌曲", "Canción", "Titre", "Song", "Música", "Песня", "Bài hát", "เพลง", "Lagu", "गाना"], "gRetry": ["다시 하기", "Play again", "もう一度", "再玩一次", "再玩一次", "Otra vez", "Rejouer", "Nochmal", "Jogar de novo", "Ещё раз", "Chơi lại", "เล่นอีกครั้ง", "Main lagi", "फिर से खेलें"], "gStartB": ["시작", "Start", "スタート", "开始", "開始", "Empezar", "Jouer", "Start", "Começar", "Старт", "Bắt đầu", "เริ่ม", "Mulai", "शुरू करें"], "gSync": ["싱크 조절 (노트가 소리보다 빠르면 +)", "Sync (use + if notes arrive before the sound)", "タイミング調整（ノートが早ければ＋）", "同步调整（音符比声音早就按 +）", "同步調整（音符比聲音早就按 +）", "Sincronía (+ si las notas llegan antes que el sonido)", "Synchro (+ si les notes arrivent avant le son)", "Sync (+ wenn Noten vor dem Ton kommen)", "Sincronia (+ se as notas chegam antes do som)", "Синхронизация (+ если ноты опережают звук)", "Đồng bộ (+ nếu nốt đến trước âm thanh)", "ปรับซิงก์ (+ ถ้าโน้ตมาก่อนเสียง)", "Sinkron (+ jika not datang sebelum suara)", "सिंक (+ अगर नोट आवाज़ से पहले आएँ)"], "gameT": ["리듬 탭", "Rhythm Tap", "リズムタップ", "节奏点击", "節奏點擊", "Rhythm Tap", "Rhythm Tap", "Rhythm Tap", "Rhythm Tap", "Ритм-тап", "Rhythm Tap", "Rhythm Tap", "Rhythm Tap", "रिदम टैप"], "gAddMusic": ["내 음악 파일 추가", "Add my music files", "Add my music files", "Add my music files", "Add my music files", "Add my music files", "Add my music files", "Add my music files", "Add my music files", "Add my music files", "Add my music files", "Add my music files", "Add my music files", "Add my music files"], "gAdded": ["곡 {n}개를 추가했어요", "Added {n} songs", "Added {n} songs", "Added {n} songs", "Added {n} songs", "Added {n} songs", "Added {n} songs", "Added {n} songs", "Added {n} songs", "Added {n} songs", "Added {n} songs", "Added {n} songs", "Added {n} songs", "Added {n} songs"], "gDelSong": ["이 곡을 목록에서 지울까요?", "Remove this song from the list?", "Remove this song from the list?", "Remove this song from the list?", "Remove this song from the list?", "Remove this song from the list?", "Remove this song from the list?", "Remove this song from the list?", "Remove this song from the list?", "Remove this song from the list?", "Remove this song from the list?", "Remove this song from the list?", "Remove this song from the list?", "Remove this song from the list?"], "gDel": ["선택한 곡 지우기", "Remove selected song", "Remove selected song", "Remove selected song", "Remove selected song", "Remove selected song", "Remove selected song", "Remove selected song", "Remove selected song", "Remove selected song", "Remove selected song", "Remove selected song", "Remove selected song", "Remove selected song"]};
+const lang=(()=>{const n=(navigator.language||'ko').toLowerCase();if(/^zh-(tw|hk|hant)/.test(n))return 'zh-TW';const p=n.split('-')[0];return LANGS.some(l=>l[0]===p)?p:(LANGS.some(l=>l[0]===n)?n:'en')})();
+const LI=Math.max(0,LANGS.findIndex(l=>l[0]===lang));document.documentElement.lang=lang;
+function t(k,v){const a=T[k];let s=a?(a[LI]??a[1]??a[0]):k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
+function applyLang(){for(const e of document.querySelectorAll('[data-i18n]'))e.textContent=t(e.dataset.i18n);for(const e of document.querySelectorAll('[data-i18n-aria]'))e.setAttribute('aria-label',t(e.dataset.i18nAria))}
+let tT;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2600)}
+const App=window.App||null;function appExit(){try{if(App&&App.exit){App.exit();return true}}catch(e){}return false}
+
+
+const audio={paused:true,pause(){}};let cur=null;
+const SR=22050,mf=m=>440*2**((m-69)/12);
+function render(s){
+  const beat=60/s.bpm,bars=s.prog.length*2*s.rep,N=Math.ceil((bars*4*beat+1.5)*SR),d=new Float32Array(N);
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/1073741823.5-1;
+  const tone=(t0,f,len,amp,type,dec)=>{const a=Math.floor(t0*SR),L=Math.floor(len*SR);for(let i=0;i<L&&a+i<N;i++){const t=i/SR,ph=2*Math.PI*f*t;const v=type==='saw'?(Math.sin(ph)+Math.sin(2*ph)/2+Math.sin(3*ph)/3)*.6:type==='tri'?Math.asin(Math.sin(ph))*.64:Math.sin(ph);d[a+i]+=v*Math.min(1,t*200)*Math.exp(-t*dec)*amp}};
+  const kick=t0=>{const a=Math.floor(t0*SR),L=Math.floor(.25*SR);let ph=0;for(let i=0;i<L&&a+i<N;i++){const t=i/SR;ph+=2*Math.PI*(48+120*Math.exp(-t*30))/SR;d[a+i]+=Math.sin(ph)*Math.exp(-t*12)*.55}};
+  const hat=t0=>{const a=Math.floor(t0*SR),L=Math.floor(.06*SR);for(let i=0;i<L&&a+i<N;i++)d[a+i]+=rnd()*Math.exp(-i/SR*70)*.07};
+  let bar=0;
+  for(let r=0;r<s.rep;r++)for(const [root,maj] of s.prog)for(let b=0;b<2;b++,bar++){
+    const t=bar*4*beat,ch=[root,root+(maj?4:3),root+7,root+12];
+    for(let k=0;k<8;k++)tone(t+k*beat/2,mf(ch[s.pat[k]]+12),beat*1.3,.15,s.wave,s.dec);
+    tone(t,mf(root-12),beat*4,.24,'sine',1.1);
+    for(let k=0;k<4;k++){if(s.drums&&(bar>=2||r>0))kick(t+k*beat);hat(t+k*beat+beat/2)}
+  }
+  let m=0;for(let i=0;i<N;i++)m=Math.max(m,Math.abs(d[i]));
+  const g=.85/(m||1),fo=Math.floor(1.5*SR),buf=new ArrayBuffer(44+N*2),v=new DataView(buf);
+  const w=(o,str)=>{for(let i=0;i<str.length;i++)v.setUint8(o+i,str.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+N*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,N*2,true);
+  for(let i=0;i<N;i++){const f=i>N-fo?(N-i)/fo:1;v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]*g*f))*32767,true)}
+  return buf;
+}
+const specLen=s=>s.prog.length*2*s.rep*4*60/s.bpm+1.5;
+const DEMOS=[
+  {id:'demo1',title:'새벽 산책',artist:'Turntable',album:'데모 세션',added:3,spec:{bpm:84,prog:[[57,0],[53,1],[48,1],[55,1]],pat:[0,1,2,3,2,1,2,1],wave:'tri',dec:3,drums:false,rep:3}},
+  {id:'demo2',title:'네온 드라이브',artist:'Turntable',album:'데모 세션',added:2,spec:{bpm:112,prog:[[50,0],[46,1],[53,1],[48,1]],pat:[0,2,1,3,0,2,1,2],wave:'saw',dec:6,drums:true,rep:3}},
+  {id:'demo3',title:'여름 오후',artist:'Lumen',album:'여름 소품',added:1,spec:{bpm:96,prog:[[48,1],[57,0],[53,1],[55,1]],pat:[0,1,2,1,3,2,1,2],wave:'sine',dec:4,drums:true,rep:3}}
+];
+
+let tracks=DEMOS.map(d=>({...d,dur:specLen(d.spec),kind:'demo'}));
+const byId=id=>tracks.find(x=>x.id===id);
+const srcCache={};
+async function ensureSrc(tr){if(srcCache[tr.id])return srcCache[tr.id];
+  const b=tr.blob||new Blob([render(tr.spec)],{type:'audio/wav'});return srcCache[tr.id]=URL.createObjectURL(b)}
+/* 내 음악: IndexedDB에 보관 */
+function db(){return new Promise((ok,no)=>{const r=indexedDB.open('rhythm',1);r.onupgradeneeded=()=>r.result.createObjectStore('songs',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function dbAll(){const d=await db();return new Promise(ok=>{const q=d.transaction('songs').objectStore('songs').getAll();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])})}
+async function dbPut(o){const d=await db();return new Promise(ok=>{const x=d.transaction('songs','readwrite');x.objectStore('songs').put(o);x.oncomplete=()=>ok(true);x.onerror=()=>ok(false)})}
+async function dbDel(id){const d=await db();return new Promise(ok=>{const x=d.transaction('songs','readwrite');x.objectStore('songs').delete(id);x.oncomplete=()=>ok(true);x.onerror=()=>ok(false)})}
+/* ---------- 미니 게임: 리듬 탭 (곡을 분석해 박자에 맞춰 노트 생성) ---------- */
+const G={on:false,state:'menu',diff:LS.get('gDiff','normal'),sync:+LS.get('gSync',0)||0,a:new Audio(),notes:[],tr:null,
+  fx:[],laneFlash:[0,0,0,0],judge:null,score:0,combo:0,maxCombo:0,cnt:{p:0,g:0,d:0,m:0},raf:0,t0:0,at:0,pt:0,dur:0,tok:0,shown:0};
+G.a.preload='auto';
+const G_DIFF={easy:{gap:.42,fall:1.65,chord:0},normal:{gap:.26,fall:1.3,chord:.06},hard:{gap:.16,fall:1.02,chord:.14}};
+const G_COL=['#8fa8ff','#ff8fb1','#ffd36e','#7de3c3'];
+const G_WIN={p:.055,g:.1,d:.15};
+const G_LEN=95;
+function gameOn(){return G.on}
+function gBestKey(tr,d){return (tr?tr.id:'-')+'|'+d}
+function gBest(tr,d){return (LS.get('gBest',{})||{})[gBestKey(tr,d)]||0}
+function gSongs(){return tracks.filter(x=>!x.voice)}
+function gFill(){const sel=$('gSel'),list=gSongs();sel.innerHTML='';
+  for(const x of list){const o=document.createElement('option');o.value=x.id;o.textContent=x.title+(x.artist?' — '+x.artist:'');sel.append(o)}
+  const pick=(G.tr&&byId(G.tr.id))?G.tr.id:(cur&&list.some(x=>x.id===cur)?cur:(list[0]&&list[0].id));if(pick)sel.value=pick;
+  $('gGo').disabled=!list.length;$('gEmpty').hidden=!!list.length;gMenuInfo()}
+function gMenuInfo(){const tr=byId($('gSel').value);for(const b of $('gDiff').children)b.classList.toggle('on',b.dataset.d===G.diff);
+  $('gSyncV').textContent=(G.sync>0?'+':'')+G.sync+' ms';const b=gBest(tr,G.diff);$('gBestL').textContent=b?t('gBest',{n:b.toLocaleString()}):'';
+  if(tr){$('gTitle').textContent=tr.title;$('gArtist').textContent=tr.artist||''}}
+function openGame(){if(!audio.paused)audio.pause();G.on=true;$('game').hidden=false;G.state='menu';gShow('gStart');gFill();gResize();gDraw(0);
+  try{history.pushState&&0}catch(e){}}
+function exitGame(){G.tok++;cancelAnimationFrame(G.raf);G.a.pause();G.a.removeAttribute('src');try{G.a.load()}catch(e){}G.on=false;G.state='menu';$('game').hidden=true;$('gCount').hidden=true}
+function gameBack(){if(G.state==='play'||G.state==='load'){gAbort();return}if(G.state==='result'){G.state='menu';gShow('gStart');gMenuInfo();return}exitGame()}
+function gAbort(){G.tok++;cancelAnimationFrame(G.raf);G.a.pause();$('gCount').hidden=true;G.state='menu';gShow('gStart');gMenuInfo();gDraw(0)}
+function gShow(id){$('gMenu').hidden=!id;for(const c of $('gMenu').children)c.hidden=c.id!==id}
+
+async function gFullBuffer(tr){
+  if(tr.kind==='demo')return render(tr.spec);
+  if(tr.blob)return await tr.blob.arrayBuffer();
+  if(tr.uri&&!tr.src){const r=await fetch('/c?u='+encodeURIComponent(tr.uri));if(!r.ok)throw 0;return await r.arrayBuffer()}
+  return await (await fetch(await ensureSrc(tr))).arrayBuffer();
+}
+/* 에너지 변화량(onset)으로 박자 찾기 → 노트 */
+function gChart(buf,diff){
+  const D=G_DIFF[diff],sr=buf.sampleRate,len=Math.min(buf.length,Math.floor(Math.min(buf.duration,G_LEN)*sr)),hop=Math.max(64,Math.round(sr*.0116)),N=Math.floor(len/hop);
+  const chs=[];for(let c=0;c<Math.min(2,buf.numberOfChannels);c++)chs.push(buf.getChannelData(c));
+  const eL=new Float32Array(N),eH=new Float32Array(N);let lp=0;
+  for(let i=0;i<N;i++){let sl=0,sh=0;for(let j=i*hop,e=j+hop;j<e;j++){let x=0;for(const c of chs)x+=c[j];x/=chs.length;lp+=.08*(x-lp);const h=x-lp;sl+=lp*lp;sh+=h*h}eL[i]=Math.log(1e-7+sl);eH[i]=Math.log(1e-7+sh)}
+  const fl=new Float32Array(N),hiR=new Float32Array(N);
+  for(let i=1;i<N;i++){const a=Math.max(0,eL[i]-eL[i-1]),b=Math.max(0,eH[i]-eH[i-1]);fl[i]=a*1.15+b;hiR[i]=b/(a+b+1e-6)}
+  const W=Math.round(.35/(hop/sr)),cand=[];let s=0;
+  for(let i=0;i<N;i++){s=0;let n=0;for(let k=Math.max(1,i-W);k<Math.min(N,i+W);k++){s+=fl[k];n++}const m=s/n;
+    if(fl[i]>m*1.6+.18&&fl[i]>=fl[i-1]&&fl[i]>=(fl[i+1]||0))cand.push({t:i*hop/sr,s:fl[i],h:hiR[i]})}
+  cand.sort((a,b)=>b.s-a.s);const picked=[];
+  for(const c of cand){if(c.t<1.2)continue;if(picked.some(p=>Math.abs(p.t-c.t)<D.gap))continue;picked.push(c)}
+  picked.sort((a,b)=>a.t-b.t);
+  const ss=picked.map(p=>p.s).sort((a,b)=>a-b),strong=ss[Math.floor(ss.length*(1-D.chord))]||Infinity;
+  let seed=(N*2654435761)>>>0;const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+  const notes=[];let prev=-1,prev2=-1;
+  for(const p of picked){let l=Math.min(3,Math.floor(p.h*4.2));if(l===prev&&rnd()<.55)l=(l+1+Math.floor(rnd()*3))%4;if(l===prev&&l===prev2)l=(l+2)%4;
+    notes.push({t:p.t,l,j:0});prev2=prev;prev=l;
+    if(D.chord&&p.s>=strong){const l2=(l+1+Math.floor(rnd()*3))%4;notes.push({t:p.t,l:l2,j:0})}}
+  return {notes,dur:len/sr};
+}
+async function gStart(){
+  const tr=byId($('gSel').value);if(!tr)return;G.tr=tr;LS.set('gDiff',G.diff);const tok=++G.tok;G.state='load';
+  $('gTitle').textContent=tr.title;$('gArtist').textContent=tr.artist||'';gShow('gLoad');
+  try{
+    const ab=await gFullBuffer(tr);if(tok!==G.tok)return;
+    const ac=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,22050);
+    const buf=await ac.decodeAudioData(ab.slice?ab.slice(0):ab);if(tok!==G.tok)return;
+    const c=gChart(buf,G.diff);if(c.notes.length<8)throw 0;
+    G.notes=c.notes;G.dur=c.dur;
+    G.a.src=await ensureSrc(tr);G.a.currentTime=0;
+  }catch(e){if(tok!==G.tok)return;G.state='menu';gShow('gStart');gMenuInfo();toast(t('gFail'));return}
+  G.score=0;G.combo=0;G.maxCombo=0;G.cnt={p:0,g:0,d:0,m:0};G.fx=[];G.judge=null;G.laneFlash=[0,0,0,0];G.shown=0;$('gScoreV').textContent='0';
+  gShow(null);G.state='play';G.started=false;G.t0=performance.now();G.at=0;G.pt=0;
+  const cd=$('gCount');cd.hidden=false;let n=3;const tick=()=>{if(tok!==G.tok)return;if(n>0){cd.textContent=n;cd.classList.remove('pop');void cd.offsetWidth;cd.classList.add('pop');n--;setTimeout(tick,700)}else cd.hidden=true};tick();
+  setTimeout(()=>{if(tok!==G.tok)return;G.a.play().then(()=>{G.started=true}).catch(()=>{G.started=true})},2100);
+  cancelAnimationFrame(G.raf);const loop=()=>{if(tok!==G.tok)return;gFrame();G.raf=requestAnimationFrame(loop)};G.raf=requestAnimationFrame(loop);
+}
+function gClock(){const now=performance.now();
+  if(!G.started||G.a.paused&&G.a.currentTime===0)return (now-G.t0)/1000-2.1-G.sync/1000;
+  const ct=G.a.currentTime;if(ct!==G.at){G.at=ct;G.pt=now}
+  const est=G.a.paused?ct:G.at+Math.min(.25,(now-G.pt)/1000);return est-G.sync/1000}
+function gJudge(n,k){n.j=k;G.cnt[k]++;
+  if(k==='m'){G.combo=0}else{G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo)}
+  const base=1e6/G.notes.length;G.score=Math.round(G.cnt.p*base+G.cnt.g*base*.7+G.cnt.d*base*.3);$('gScoreV').textContent=G.score.toLocaleString();
+  G.judge={k,at:performance.now()};
+  if(k!=='m'){const r=gLaneRect(n.l);for(let i=0;i<(k==='p'?14:8);i++)G.fx.push({x:r.x+r.w/2,y:r.hy,vx:(Math.random()-.5)*360,vy:-Math.random()*420-80,c:G_COL[n.l],life:1})}}
+function gHit(l){if(G.state!=='play')return;G.laneFlash[l]=1;const c=gClock();let best=null;
+  for(const n of G.notes){if(n.j||n.l!==l)continue;const d=Math.abs(n.t-c);if(d<=G_WIN.d&&(!best||d<Math.abs(best.t-c)))best=n;if(n.t-c>G_WIN.d)break}
+  if(best){const d=Math.abs(best.t-c);gJudge(best,d<=G_WIN.p?'p':d<=G_WIN.g?'g':'d')}}
+let gW=0,gH=0,gDpr=1;
+function gResize(){const cv=$('gCv'),r=cv.getBoundingClientRect();gDpr=Math.min(2.5,devicePixelRatio||1);gW=r.width;gH=r.height;cv.width=Math.max(1,Math.round(gW*gDpr));cv.height=Math.max(1,Math.round(gH*gDpr))}
+function gLaneRect(l){const pad=Math.max(10,gW*.04),w=(gW-pad*2)/4;return {x:pad+l*w,w,hy:gH-Math.max(96,gH*.16)}}
+function gFrame(){const c=gClock();
+  for(const n of G.notes){if(n.j)continue;if(n.t<c-G_WIN.d)gJudge(n,'m');else break}
+  if(G.started&&(G.a.ended||c>G.dur+.6||(G.a.paused&&G.a.currentTime>0&&c>G.dur-.2)))return gEnd();
+  $('gProgI').style.width=Math.max(0,Math.min(100,c/G.dur*100))+'%';gDraw(c)}
+function gRound(x,y,w,h,r){x=Math.round(x);const q=$('gCv').getContext('2d');q.beginPath();q.moveTo(x+r,y);q.arcTo(x+w,y,x+w,y+h,r);q.arcTo(x+w,y+h,x,y+h,r);q.arcTo(x,y+h,x,y,r);q.arcTo(x,y,x+w,y,r);q.closePath()}
+function gDraw(c){const cv=$('gCv'),q=cv.getContext('2d');q.setTransform(gDpr,0,0,gDpr,0,0);q.clearRect(0,0,gW,gH);if(!gW)return;
+  const fall=G_DIFF[G.diff].fall,top=0;
+  for(let l=0;l<4;l++){const r=gLaneRect(l);
+    const g=q.createLinearGradient(0,top,0,r.hy);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.06)');q.fillStyle=g;q.fillRect(r.x+2,top,r.w-4,gH);
+    if(G.laneFlash[l]>0){const f=q.createLinearGradient(0,r.hy-gH*.45,0,gH);f.addColorStop(0,'rgba(0,0,0,0)');f.addColorStop(1,G_COL[l]+'66');q.globalAlpha=G.laneFlash[l];q.fillStyle=f;q.fillRect(r.x+2,r.hy-gH*.45,r.w-4,gH);q.globalAlpha=1;G.laneFlash[l]=Math.max(0,G.laneFlash[l]-.08)}
+    q.strokeStyle='rgba(255,255,255,.07)';q.lineWidth=1;q.beginPath();q.moveTo(r.x+.5,0);q.lineTo(r.x+.5,gH);q.stroke()}
+  const r0=gLaneRect(0),hy=r0.hy;
+  q.strokeStyle='rgba(255,255,255,.9)';q.lineWidth=3;q.shadowColor='#b9a6ff';q.shadowBlur=18;q.beginPath();q.moveTo(r0.x,hy);q.lineTo(gLaneRect(3).x+r0.w,hy);q.stroke();q.shadowBlur=0;
+  for(let l=0;l<4;l++){const r=gLaneRect(l);q.fillStyle='rgba(255,255,255,.07)';gRound(r.x+8,hy+14,r.w-16,gH-hy-26,18);q.fill();
+    q.fillStyle=G_COL[l];q.globalAlpha=.35+G.laneFlash[l]*.65;q.beginPath();q.arc(r.x+r.w/2,hy+14+(gH-hy-26)/2,Math.min(14,r.w*.14),0,7);q.fill();q.globalAlpha=1}
+  const nh=Math.max(16,gH*.026);
+  for(const n of G.notes){if(n.j)continue;const dt=n.t-c;if(dt>fall*1.05)break;if(dt<-G_WIN.d)continue;
+    const y=hy-dt/fall*hy,r=gLaneRect(n.l);q.fillStyle=G_COL[n.l];q.shadowColor=G_COL[n.l];q.shadowBlur=16;gRound(r.x+6,y-nh/2,r.w-12,nh,nh/2);q.fill();q.shadowBlur=0;
+    q.fillStyle='rgba(255,255,255,.65)';gRound(r.x+12,y-nh/2+3,r.w-24,nh*.32,nh*.16);q.fill()}
+  const dtp=1/60;for(const p of G.fx){p.x+=p.vx*dtp;p.y+=p.vy*dtp;p.vy+=900*dtp;p.life-=.03;q.globalAlpha=Math.max(0,p.life);q.fillStyle=p.c;q.beginPath();q.arc(p.x,p.y,3.2,0,7);q.fill()}
+  q.globalAlpha=1;G.fx=G.fx.filter(p=>p.life>0);
+  if(G.judge){const a=(performance.now()-G.judge.at)/600;if(a<1){const L={p:['PERFECT','#ffe27a'],g:['GREAT','#8fe3ff'],d:['GOOD','#b4ffa8'],m:['MISS','#ff8f9f']}[G.judge.k];
+    q.globalAlpha=1-a;q.fillStyle=L[1];q.textAlign='center';q.font=`900 ${Math.round(30+8*(1-Math.min(1,a*4)))}px system-ui,sans-serif`;q.fillText(L[0],gW/2,hy*.56);q.globalAlpha=1}}
+  if(G.combo>=3){q.textAlign='center';q.fillStyle='rgba(255,255,255,.92)';q.font='900 54px system-ui,sans-serif';q.fillText(G.combo,gW/2,hy*.4);q.font='700 13px system-ui,sans-serif';q.fillStyle='rgba(255,255,255,.55)';q.fillText(t('gCombo').toUpperCase(),gW/2,hy*.4+22)}}
+function gEnd(){G.tok++;cancelAnimationFrame(G.raf);G.a.pause();G.state='result';
+  for(const n of G.notes)if(!n.j){n.j='m';G.cnt.m++}
+  const N=G.notes.length,acc=(G.cnt.p+G.cnt.g*.7+G.cnt.d*.3)/N,gr=acc>=.95?'S':acc>=.85?'A':acc>=.7?'B':acc>=.5?'C':'D';
+  const all=LS.get('gBest',{})||{},k=gBestKey(G.tr,G.diff),prev=all[k]||0,nb=G.score>prev;if(nb){all[k]=G.score;LS.set('gBest',all)}
+  $('gGrade').textContent=gr;$('gGrade').className='gGrade '+gr;
+  $('gRScore').textContent=G.score.toLocaleString();$('gRAcc').textContent=(acc*100).toFixed(1)+'%';$('gRCombo').textContent=G.maxCombo;
+  $('gRJ').innerHTML=`<span class="p">PERFECT ${G.cnt.p}</span><span class="g">GREAT ${G.cnt.g}</span><span class="d">GOOD ${G.cnt.d}</span><span class="m">MISS ${G.cnt.m}</span>`;
+  $('gRDiff').textContent=t({easy:'gEasy',normal:'gNormal',hard:'gHard'}[G.diff]);$('gRNew').hidden=!nb;$('gRPrev').textContent=!nb&&prev?t('gBest',{n:prev.toLocaleString()}):'';
+  gShow('gResult');gDraw(G.dur)}
+/* 입력: 여러 손가락 동시 탭, 키보드 D F J K */
+$('gCv').addEventListener('pointerdown',e=>{e.preventDefault();const r=$('gCv').getBoundingClientRect(),x=e.clientX-r.left,p=gLaneRect(0),l=Math.floor((x-p.x)/p.w);gHit(Math.max(0,Math.min(3,l)))});
+addEventListener('keydown',e=>{if(!G.on)return;const l='dfjk'.indexOf(e.key.toLowerCase());if(l>=0&&!e.repeat){gHit(l);e.preventDefault()}else if(e.key==='Escape')gameBack()});
+addEventListener('resize',()=>{if(G.on){gResize();if(G.state!=='play')gDraw(G.state==='result'?G.dur:0)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.on&&(G.state==='play'||G.state==='load'))gAbort()});
+$('gGo').onclick=gStart;$('gRetry').onclick=gStart;$('gMenuB').onclick=()=>{G.state='menu';gShow('gStart');gMenuInfo()};$('gExit').onclick=exitGame;
+$('gSel').onchange=gMenuInfo;
+for(const b of $('gDiff').children)b.onclick=()=>{G.diff=b.dataset.d;LS.set('gDiff',G.diff);gMenuInfo()};
+$('gSyncM').onclick=()=>{G.sync=Math.max(-300,G.sync-10);LS.set('gSync',G.sync);gMenuInfo()};
+$('gSyncP').onclick=()=>{G.sync=Math.min(300,G.sync+10);LS.set('gSync',G.sync);gMenuInfo()};
+$('gX').onclick=gameBack;
+const _fill=gFill;
+gFill=function(){_fill();const tr=byId($('gSel').value);$('gDelB').hidden=!(tr&&tr.kind==='file')};
+$('gSel').onchange=()=>{gMenuInfo();const tr=byId($('gSel').value);$('gDelB').hidden=!(tr&&tr.kind==='file')};
+$('gAdd').onclick=()=>$('gFile').click();
+$('gFile').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let n=0,last=null;
+  for(const f of fs){if(!f.size)continue;const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    const o={id,title:f.name.replace(/\.[^.]+$/,''),artist:'',blob:f,added:Date.now()};
+    let saved=o;try{const buf=await f.arrayBuffer();saved={...o,blob:new Blob([buf],{type:f.type||'audio/mpeg'})};await dbPut(saved)}catch(_){}
+    tracks.push({...saved,kind:'file'});n++;last=id}
+  if(n){G.tr=byId(last);gFill();toast(t('gAdded',{n}))}};
+$('gDelB').onclick=async()=>{const tr=byId($('gSel').value);if(!tr||tr.kind!=='file')return;if(!confirm(t('gDelSong')))return;
+  await dbDel(tr.id);tracks=tracks.filter(x=>x!==tr);if(srcCache[tr.id]){URL.revokeObjectURL(srcCache[tr.id]);delete srcCache[tr.id]}G.tr=null;gFill()};
+const _exit=exitGame;
+$('gExit').onclick=()=>{_exit();if(!appExit())openGame()};
+window.__back=()=>{if(G.state==='menu'){_exit();if(!appExit())openGame()}else gameBack()};
+$('gX').onclick=()=>window.__back();
+applyLang();openGame();
+dbAll().then(a=>{a.sort((x,y)=>x.added-y.added);for(const o of a)if(!byId(o.id))tracks.push({...o,kind:'file'});if(G.state==='menu')gFill()});
+window.__rt={G,tracks:()=>tracks,gStart};
+
+})();
+</script></body></html>
