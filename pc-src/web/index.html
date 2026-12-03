@@ -6,7 +6,7 @@
 <title>해피뮤직</title>
 <link rel="icon" href="data:,">
 <script>try{var tp=JSON.parse(localStorage.getItem('tt2_theme')||'"system"'),A=window.Android,dk=tp==='dark'||(tp==='system'&&(A&&A.isNight?A.isNight():matchMedia('(prefers-color-scheme: dark)').matches));document.documentElement.dataset.theme=dk?'dark':'light';var g=function(k){return localStorage.getItem('tt2_'+k)};if(A&&A.saveWeb&&g('onboarded')&&g('updAuto')!=='false')document.documentElement.classList.add('chk')}catch(e){}</script>
-<script>try{if(localStorage.getItem('tt2_font')==='"happy"'||localStorage.getItem('tt2_font')==='happy'){document.documentElement.classList.add('font-happy');document.write('<link id="hmFontLink" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">')}}catch(e){}</script>
+<script>try{if(localStorage.getItem('tt2_font')==='"happy"'||localStorage.getItem('tt2_font')==='happy'){document.documentElement.classList.add('font-happy');var oc=null;try{oc=JSON.parse(localStorage.getItem('tt2_fontCss')||'null')}catch(e){}if(navigator.onLine===false&&oc)document.write('<style id="hmFontLink">'+oc+'</style>');else document.write('<link id="hmFontLink" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">')}}catch(e){}</script>
 <style>
 /* VOICE: calm, soft, personal — a phone music app that greets you by name
    IDEA: frosted glass panes floating over a light that takes its colour from the song playing
@@ -16,7 +16,7 @@
 :root{color-scheme:light;--bg:#eceef3;--bg1:#f2f3f7;--bg2:#e8eaf0;--ink:#121318;--mute:#6d717d;--sub:#3b3e48;--icon:#2b2e38;--blue:#1f5eff;--glass:rgba(255,255,255,.58);--gb:rgba(255,255,255,.85);--sh:0 10px 30px -12px rgba(40,50,80,.22);--c1:#9aa8ff;--c2:#ffb3c7;
   --sheet:rgba(246,247,251,.82);--sheet2:rgba(244,245,250,.86);--card:#fff;--line:rgba(0,0,0,.08);--soft:rgba(0,0,0,.05);--soft2:rgba(255,255,255,.6);--track:rgba(0,0,0,.12);--press:rgba(255,255,255,.6);--chip:rgba(255,255,255,.75);--mixEnd:rgba(255,255,255,.45);--dbOn:rgba(150,170,255,.55);--blob:.45;--scrim:rgba(20,24,35,.25);--toast:rgba(30,32,40,.86);--toastInk:#fff;--ok:#1a8a4a;--no:#d93636}
 :root{--ff:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif}
-html.font-happy{--ff:"Noto Sans KR",system-ui,sans-serif}
+html.font-happy{--ff:"Noto Sans KR","Noto Sans CJK KR","Source Han Sans K",system-ui,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0d0f14;--bg1:#12141b;--bg2:#0a0b0f;--ink:#eef0f6;--mute:#9aa0ae;--sub:#c9ccd6;--icon:#e3e6ef;--blue:#6f93ff;--glass:rgba(38,42,56,.55);--gb:rgba(255,255,255,.1);--sh:0 12px 34px -14px rgba(0,0,0,.7);
   --sheet:rgba(22,24,32,.88);--sheet2:rgba(18,20,27,.92);--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);--soft:rgba(255,255,255,.08);--soft2:rgba(255,255,255,.1);--track:rgba(255,255,255,.2);--press:rgba(255,255,255,.07);--chip:rgba(255,255,255,.07);--mixEnd:rgba(30,33,44,.5);--dbOn:rgba(90,115,230,.45);--blob:.28;--scrim:rgba(0,0,0,.5);--toast:rgba(238,240,246,.94);--toastInk:#121318;--ok:#4cc97e;--no:#ff6b6b}
 :root[data-theme=dark] .fc img,:root[data-theme=dark] .gi img,:root[data-theme=dark] .pcov{box-shadow:0 20px 40px -18px rgba(0,0,0,.8)}
@@ -1608,7 +1608,7 @@ supHi:X13('안녕하세요, 해피뮤직 고객지원 해피봇이에요 🐧\n�
 supMiss:X13('죄송해요, 질문을 잘 이해하지 못했어요. 다른 말로 적어 주시거나 아래에서 골라 주세요. 관리자에게 직접 물어볼 수도 있어요.','Sorry, I didn’t get that. Try other words, pick a topic below, or ask the admin directly.'),
 supRel:X13('이것도 찾으셨나요?','Related'),supHelp:X13('도움이 됐나요?','Was this helpful?'),supThx:X13('고마워요! 😊','Thanks! 😊'),supSorry:X13('도움이 못 돼서 죄송해요. 관리자에게 물어보세요.','Sorry about that. You can ask the admin.'),
 supA_settings:X13('설정 열기','Open Settings'),supA_update:X13('업데이트 확인','Check for updates'),supA_labs:X13('실험실 열기','Open Labs'),supA_talk:X13('해피톡 열기','Open HappyTalk'),supA_admin:X13('관리자에게 문의','Ask the admin'),
-supNoTalk:X13('관리자 문의는 해피톡 앱에서 할 수 있어요','Contact the admin in the HappyTalk app'),tkInvTextT:X13('💬 {n}님이 해피톡에 초대했어요!\n\n초대 코드: {c}\n\n① 안드로이드 앱 받기: {a}\n② 설치 후 가입에서 코드를 입력하세요\n📱 이미 설치했다면: {l}','💬 {n} invited you to HappyTalk!\n\nInvite code: {c}\n\n1) Get the Android app: {a}\n2) Sign up and enter the code\n📱 Already installed: {l}'),supLogin:X13('해피톡에 로그인하면 관리자에게 문의할 수 있어요','Sign in to HappyTalk to contact the admin'),
+tkQueued:X13('오프라인이라 보관했어요. 인터넷이 연결되면 자동으로 보내요','Saved offline — it’ll send automatically when you’re back online'),tkWait:X13('대기','waiting'),tkSentQ:X13('보관했던 메시지 {n}개를 보냈어요','Sent {n} saved messages'),tkOff:X13('📴 오프라인 · 저장된 대화','📴 Offline · saved chats'),offUpd:X13('인터넷에 연결되어 있지 않아요. 연결되면 다시 확인해 주세요','You’re offline. Check again when you’re connected'),offWeb:X13('인터넷에 연결되어 있지 않아 웹 페이지가 열리지 않을 수 있어요','You’re offline, so web pages may not load'),offNow:X13('오프라인이에요. 음악 재생 · 보관함 · 재생목록은 그대로 쓸 수 있어요','You’re offline. Playback, library and playlists still work'),supNoTalk:X13('관리자 문의는 해피톡 앱에서 할 수 있어요','Contact the admin in the HappyTalk app'),tkInvTextT:X13('💬 {n}님이 해피톡에 초대했어요!\n\n초대 코드: {c}\n\n① 안드로이드 앱 받기: {a}\n② 설치 후 가입에서 코드를 입력하세요\n📱 이미 설치했다면: {l}','💬 {n} invited you to HappyTalk!\n\nInvite code: {c}\n\n1) Get the Android app: {a}\n2) Sign up and enter the code\n📱 Already installed: {l}'),supLogin:X13('해피톡에 로그인하면 관리자에게 문의할 수 있어요','Sign in to HappyTalk to contact the admin'),
 supIsAdmin:X13('관리자 계정이에요. 회원들의 문의는 해피톡 대화 목록에 [고객지원 문의]로 들어와요','You are the admin. Member questions arrive in your HappyTalk chats as [Support]'),supNoAdmin:X13('관리자를 찾지 못했어요','Couldn’t find the admin'),supPre:X13('[고객지원 문의] ','[Support] ')});
 Object.assign(I18N.T,{secT:X13('캡처·녹화 방지','Block screenshots & recording'),secD:X13('켜면 해피뮤직 화면을 스크린샷·화면 녹화로 저장할 수 없어요 (최근 앱 화면도 가려짐)','When on, HappyMusic screens can’t be captured or recorded (also hidden in Recent apps)'),secOld:X13('앱을 5.9.1로 업데이트하면 쓸 수 있어요','Update the app to 5.9.1 to use this'),secOn:X13('캡처·녹화 방지를 켰어요','Screenshot & recording blocked'),secOff:X13('캡처·녹화 방지를 껐어요','Screenshot & recording allowed')});
 Object.assign(I18N.T,{fontL:X13('글씨체','Font'),fSystem:X13('시스템','System'),fHappy:X13('해피뮤직','HappyMusic'),fPhone:X13('폰 글씨체','Phone font'),
@@ -2540,7 +2540,7 @@ $('obLang').onchange=()=>{$('langSel').value=$('obLang').value;$('langSel').onch
 function obStart(){$('obLang').innerHTML=$('langSel').innerHTML;$('obLang').value=lang;$('obNick').value=nick||'';obIdx=0;$('ob').hidden=false;obRender()}
 
 /* ---------- 업데이트 (화면은 설치 없이 바로, 휴대폰 쪽 변경만 APK) ---------- */
-const WEB_VERSION='5.9.18';const REPO='youngchoulchoi-cpu/happymusic';
+const WEB_VERSION='5.9.19';const REPO='youngchoulchoi-cpu/happymusic';
 const vcmp=(a,b)=>{const x=String(a).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0),y=String(b).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0);
   for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0?-1:1}return 0};
 const appVer=()=>{try{return AND&&typeof AND.appVersion==='function'?AND.appVersion():'-'}catch(e){return '-'}};
@@ -2555,6 +2555,7 @@ function updUI(){if(!AND||typeof AND.saveWeb!=='function'){$('updBox').hidden=tr
 function updMsg(s,err){$('updMsg').textContent=s||'';$('updMsg').className='hint'+(err?' err':'')}
 async function checkUpdate(manual){
   const repo=REPO;
+  if(navigator.onLine===false){if(manual)updMsg(t('offUpd'));return}
   if(updBusy)return;updBusy=true;if(manual)updMsg(t('updChecking'));
   try{
     const r=await fetch(RAW(repo,'update.json')+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
@@ -2578,6 +2579,7 @@ function validWeb(h,ver){return h.length>20000&&h.includes('window.__ready')&&/<
 async function preLaunchUpdate(){
   const root=document.documentElement;if(!root.classList.contains('chk'))return;
   const done=()=>root.classList.remove('chk'),bar=$('splashBar');
+  if(navigator.onLine===false){done();return}
   const tf=(u,ms)=>{const c=new AbortController(),k=setTimeout(()=>c.abort(),ms);return fetch(u,{cache:'no-store',signal:c.signal}).finally(()=>clearTimeout(k))};
   try{
     const repo=REPO;bar.style.width='35%';
@@ -2630,7 +2632,8 @@ const G={on:false,state:'menu'};function gameOn(){return false}function gameBack
 $('updCheckBtn').onclick=()=>checkUpdate(true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&AND&&typeof AND.saveWeb==='function'&&LS.get('updAuto',true)&&!obVisible()&&Date.now()-(+LS.get('updLast',0)||0)>60e3)checkUpdate(false)});
 /* 4.4.2 업데이트 후 바뀐 내용 보여주기 */
-const WEB_NOTES=[["🧹","폰 클리너와 클리너 위젯을 따로 설치하는 [해피 클리너] 앱으로 옮겼어요","Phone cleaner and its widget moved to the HappyCleaner app"],
+const WEB_NOTES=[["✈️","비행기 모드 · 와이파이 없음에서도 바로 켜져요. 해피톡은 받아 둔 대화를 오프라인에서도 보여 주고, 오프라인에서 쓴 메시지는 연결되면 자동으로 보내요","Works offline: instant start, HappyTalk shows saved chats and sends offline messages when you reconnect"],
+ ["🧹","폰 클리너와 클리너 위젯을 따로 설치하는 [해피 클리너] 앱으로 옮겼어요","Phone cleaner and its widget moved to the HappyCleaner app"],
  ["🧹","게임 · 동영상 뷰어 · 디지털 시계 · 해피톡을 각각 따로 설치하는 앱으로 옮기고, 고객지원 챗봇은 없앴어요","Games, video viewer, clock and HappyTalk moved to their own apps; support chatbot removed"],
  ["🧹","유튜브 뮤직 카드와 재생 화면의 유튜브 뮤직 버튼을 완전히 없앴어요","Removed the YouTube Music card and button"],
  ["🔄","업데이트가 한 번 실패해도 다음 실행 때 다시 받고, 그래도 안 되면 업데이트 창을 띄워요","Updates retry on next launch and show the update window if they still fail"],
@@ -2730,9 +2733,12 @@ function fontPhoneUI(){
 }
 async function setFontSrc(src){fontSrc=src;LS.set('fontSrc',src);fontPhoneUI();$('fontHint').textContent=t('fLoading');const ok=await loadUserFont();applyFont(true);toast(t(ok?'fPhoneT':'fFail'))}
 $('fontFileIn').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{await fdb(1,await f.arrayBuffer());setFontSrc({t:'file',name:f.name})}catch(err){toast(t('fFail'))}};
+const FONT_CSS='https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap';
+function fontCacheCss(){if(!navigator.onLine||LS.get('fontCssAt',0)>Date.now()-7*864e5)return;fetch(FONT_CSS).then(r=>r.ok?r.text():'').then(c=>{if(c&&c.includes('@font-face')){LS.set('fontCss',c);LS.set('fontCssAt',Date.now())}}).catch(()=>{})}
 function applyFont(noLoad){
   const de=document.documentElement,happy=fontPref==='happy',phone=fontPref==='phone';de.classList.toggle('font-happy',happy);
-  if(happy&&!document.getElementById('hmFontLink')){const l=document.createElement('link');l.id='hmFontLink';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap';document.head.appendChild(l)}
+  if(happy&&!document.getElementById('hmFontLink')){const oc=LS.get('fontCss','');if(!navigator.onLine&&oc){const st=document.createElement('style');st.id='hmFontLink';st.textContent=oc;document.head.appendChild(st)}else{const l=document.createElement('link');l.id='hmFontLink';l.rel='stylesheet';l.href=FONT_CSS;document.head.appendChild(l)}}
+  if(happy)fontCacheCss();
   if(!phone){fontReq++;de.style.removeProperty('--ff')}else if(!noLoad){if(!fontSrc&&fCurPath())fontSrc={t:'cur'};if(fontSrc)loadUserFont()}
   document.querySelectorAll('[data-font-set]').forEach(b=>{const on=b.dataset.fontSet===fontPref;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
   $('fontHint').textContent=t(happy?'fHintHappy':phone?(fHas('fontList')?'fHintPhone':'fHintOld'):'fHintSys');
@@ -2829,6 +2835,7 @@ function frame(){
   requestAnimationFrame(frame);
   setInterval(greetUI,60000);
   window.__ready=true;try{AND&&typeof AND.bootOk==='function'&&AND.bootOk()}catch(e){}
+  addEventListener('offline',()=>toast(t('offNow')));addEventListener('online',()=>{if(!APP_SOLO&&Date.now()-LS.get('updLast',0)>30*6e4)setTimeout(()=>checkUpdate(false),4000)});
   if(APP_TALK)setTimeout(()=>openTalk(),0);else if(APP_CLN)setTimeout(()=>{window.__cln&&__cln.openCln()},0);else setTimeout(()=>{try{window.__tk&&__tk.tkSvcSync&&__tk.tkSvcSync()}catch(e){}try{AND&&typeof AND.statSvc==='function'&&AND.statOn&&AND.statOn()&&AND.statSvc(false)}catch(e){}},1500);
   {const tr=LS.get('updTry',{});if(tr.v&&vcmp(WEB_VERSION,tr.v)>=0)LS.set('updTry',{})}
   {const j=LS.get('updJust','');if(j){LS.set('updJust','');if(vcmp(WEB_VERSION,j)===0){window.__updWebDone=true;setTimeout(()=>{if(!(updInfo&&updInfo.apk)&&!$('updSheet').classList.contains('on'))showNew()},700)}}}
@@ -3168,7 +3175,7 @@ function wChrome(){const tb=wTab()||{};
   $('wProg').style.opacity=W.loading?1:0;
   const x=byId(cur);$('wMC').src=coverOf(x);$('wMC').style.visibility=x?'':'hidden';$('wMT').textContent=x?x.title:t('pick');$('wMP').innerHTML=audio.paused?SVG.play:SVG.pause;
 }
-function wLoad(u){const tb=wTab();if(!tb)return;tb.url=u;tb.title=wHost(u);W.loading=true;W.canF=false;$('wProg').style.width='8%';W.editing=false;$('wAddr').blur();wSave();
+function wLoad(u){const tb=wTab();if(!tb)return;if(navigator.onLine===false)toast(t('offWeb'));tb.url=u;tb.title=wHost(u);W.loading=true;W.canF=false;$('wProg').style.width='8%';W.editing=false;$('wAddr').blur();wSave();
   if(W.native&&W.opened){try{AND.brLoad(u)}catch(e){}wShowNative(wNeedNative())}wSync();
   if(!W.native)setTimeout(()=>{W.loading=false;$('wProg').style.width='100%';wChrome()},1200);
   wAddHist(u,tb.title)}
@@ -3579,7 +3586,7 @@ TK.cfg=tkCfg();
 const tkOn=()=>!$('talk').hidden;
 const tkBase=()=>TK.cfg.url.replace(/\/+$/,'');
 class TkErr extends Error{constructor(m,code,st){super(m);this.code=code;this.st=st}}
-async function tkReq(path,o={}){
+async function tkReq0(path,o={}){
   if(!TK.cfg)throw new TkErr('no_server','no_server',0);
   const h=Object.assign({apikey:TK.cfg.key},o.headers||{});
   if(o.auth!==false){await tkEnsure();if(TK.ses)h.Authorization='Bearer '+TK.ses.access_token}
@@ -3591,6 +3598,26 @@ async function tkReq(path,o={}){
     throw new TkErr(String(m),(j&&(j.error_code||j.code))||r.status,r.status)}
   return j}
 const tkRpc=(fn,args)=>tkReq('/rest/v1/rpc/'+fn,{method:'POST',body:args||{}});
+/* ---------- 오프라인: 받아 본 대화를 저장해 두었다가 인터넷이 없을 때 보여 줌 ---------- */
+const TKC={db:null},TKC_RD=/^\/rest\/v1\/rpc\/(hm_me|hm_rooms|hm_status|hm_storage_used|hm_admin_settings)$/;
+function tkcDB(){return TKC.db||(TKC.db=new Promise((ok,no)=>{try{const r=indexedDB.open('hmtalk',1);r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))}
+async function tkcGet(k){try{const d=await tkcDB();return await new Promise(ok=>{const q=d.transaction('c').objectStore('c').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(undefined)})}catch(e){return undefined}}
+async function tkcPut(k,v){try{const d=await tkcDB();d.transaction('c','readwrite').objectStore('c').put(v,k)}catch(e){}}
+function tkcKey(path,o){const m=o.method||(o.body!==undefined?'POST':'GET'),u=(TK.ses&&TK.ses.uid)||'-';
+  if(m==='GET'&&path.startsWith('/rest/v1/'))return u+'|G|'+path;
+  if(m==='POST'&&TKC_RD.test(path)&&(o.body===undefined||typeof o.body==='object'))return u+'|P|'+path+'|'+JSON.stringify(o.body||{});return null}
+function tkcRoom(path){const m=/^\/rest\/v1\/hm_messages\?select=\*&room_id=eq\.([^&]+)(.*)$/.exec(path);if(!m)return null;
+  const rest=m[2],lt=/&id=lt\.(\d+)/.exec(rest),gt=/&id=gt\.(\d+)/.exec(rest);return {rid:m[1],lt:lt?+lt[1]:0,gt:gt?+gt[1]:0}}
+async function tkcMerge(rid,rows){if(!Array.isArray(rows)||!rows.length)return;const k=((TK.ses&&TK.ses.uid)||'-')+'|M|'+rid;
+  const old=await tkcGet(k)||[],map=new Map(old.map(x=>[x.id,x]));for(const r of rows)map.set(r.id,r);
+  await tkcPut(k,[...map.values()].sort((a,b)=>a.id-b.id).slice(-300))}
+async function tkcMsgs(q){const all=await tkcGet(((TK.ses&&TK.ses.uid)||'-')+'|M|'+q.rid);if(!all)return undefined;
+  if(q.gt)return all.filter(x=>x.id>q.gt);if(q.lt)return all.filter(x=>x.id<q.lt).slice(-40).reverse();return all.slice(-40).reverse()}
+async function tkReq(path,o={}){const k=tkcKey(path,o),rq=k&&tkcRoom(path);
+  const fromCache=async()=>{const c=rq?await tkcMsgs(rq):await tkcGet(k);if(c!==undefined){if(!TK.offline){TK.offline=true;try{tkHead()}catch(e){}}return {c}}return null};
+  if(k&&navigator.onLine===false){const r=await fromCache();if(r)return r.c;throw new TkErr('network','network',0)}
+  try{const j=await tkReq0(path,o);if(k){if(rq)tkcMerge(rq.rid,j);else tkcPut(k,j)}if(TK.offline){TK.offline=false;try{tkHead()}catch(e){}}return j}
+  catch(e){if(k&&e.code==='network'){const r=await fromCache();if(r)return r.c}throw e}}
 const tkGet=q=>tkReq('/rest/v1/'+q);
 function tkSaveSes(s){TK.ses=s&&s.access_token?{access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Math.floor(Date.now()/1000)+(s.expires_in||3600),email:(s.user&&s.user.email)||(TK.ses&&TK.ses.email)||'',uid:(s.user&&s.user.id)||(TK.ses&&TK.ses.uid)||''}:null;LS.set('tkSes',TK.ses)}
 let tkRefreshing=null;
@@ -3640,11 +3667,12 @@ async function tkBoot(){TK.cfg=tkCfg();
   if(TK.me.status==='blocked'){tkShow('blocked');return}
   tkRpc('hm_touch').catch(()=>{});
   await tkLoadBase();tkAskNotify();tkSvcSync();try{AND&&AND.cancelNotify&&AND.cancelNotify()}catch(e){}
+  setTimeout(tkFlushOut,800);
   if(TK.pendingRoom){const id=TK.pendingRoom;TK.pendingRoom=null;if(TK.rooms.some(r=>r.id===id)){tkOpenRoom(id);return}}
   tkShow(TK.view==='room'&&TK.room?'room':['members','files','admin','me','invite'].includes(TK.view)?TK.view:'chats')}
 async function tkLoadBase(){try{const [ps,st,rooms]=await Promise.all([tkGet('hm_profiles?select=id,nick,role,status,last_seen,created_at&order=nick.asc'),tkGet('hm_settings?select=*'),tkRpc('hm_rooms')]);
   TK.people={};for(const p of ps||[])TK.people[p.id]=p;TK.settings=(st&&st[0])||{members_can_invite:false,max_file_mb:20};TK.rooms=rooms||[];
-  const me=TK.people[TK.me.id];if(me)TK.me=Object.assign(TK.me,me);tkUnread()}catch(e){toast(tkMsg(e))}}
+  const me=TK.people[TK.me.id];if(me)TK.me=Object.assign(TK.me,me);tkUnread();if(!TK.offline)tkcPut(tkcKey('/rest/v1/rpc/hm_me',{method:'POST',body:{}}),TK.me)}catch(e){toast(tkMsg(e))}}
 function tkShow(v,arg){TK.view=v;TK.err=arg||'';if(v!=='room')$('talk').classList.remove('inRoom');tkHideAct();tkRender();tkStartPoll()}
 function tkHead(){const v=TK.view,inApp=TK.me&&TK.me.status==='active'&&['chats','members','files','admin','room','me','invite'].includes(v);
   $('tkTabs').hidden=!inApp||v==='room'||v==='me'||v==='invite';$('tkAdminTab').hidden=!(TK.me&&TK.me.role==='admin');
@@ -3654,6 +3682,7 @@ function tkHead(){const v=TK.view,inApp=TK.me&&TK.me.status==='active'&&['chats'
   let title=t('tkT'),sub='';
   if(v==='room'&&TK.room){title=tkRoomName(TK.room);if(TK.room.kind==='all')sub=t('tkNMembers',{n:Object.values(TK.people).filter(p=>p.status==='active').length});else{const p=TK.people[TK.room.peer];sub=tkOnline(p)?t('tkOnline'):p&&p.last_seen?t('tkSeen',{t:tkTime(p.last_seen)}):''}}
   else if(v==='me')title=t('tkMe');else if(v==='invite')title=t('tkInvite');else if(TK.me&&inApp)sub=TK.me.nick+(TK.me.role==='admin'?' · '+t('tkAdminR'):'');
+  if(TK.offline||navigator.onLine===false)sub=t('tkOff')+(sub?' · '+sub:'');
   $('tkTitle').textContent=title;$('tkSubT').textContent=sub}
 function tkRender(){tkHead();const M=$('tkMain'),v=TK.view;
   if(v==='setup')M.innerHTML=tkSetupHTML();
@@ -3718,6 +3747,7 @@ function tkJoinHTML(){return `<div class="tkWrap"><div class="tkHero"><i>🎟️
 async function tkJoinSubmit(){const nk=$('tkJN').value.trim(),code=$('tkJC').value.trim().toUpperCase(),E=$('tkErr');
   try{TK.me=await tkRpc('hm_join',{p_nick:nk,p_code:code||null});LS.set('tkInvCode','');LS.set('tkJoinNick','');toast(t(TK.me.role==='admin'?'tkWelcomeAdmin':'tkWelcome',{n:TK.me.nick}));TK.view='chats';tkBoot()}catch(e){E.textContent=tkMsg(e)}}
 async function tkLogout(){try{if(TK.ses)await tkReq('/auth/v1/logout',{method:'POST',body:{}})}catch(e){}
+  {const u=(TK.ses&&TK.ses.uid)||'-';LS.set('tkOut',tkOutAll().filter(o=>o.u!==u));tkcDB().then(d=>{const st=d.transaction('c','readwrite').objectStore('c'),q=st.openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return;if(String(c.key).startsWith(u+'|'))c.delete();c.continue()}}).catch(()=>{})}
   tkSaveSes(null);TK.me=null;TK.room=null;TK.authTab='in';TK.rooms=[];TK.people={};TK.signed={};TK.unread=0;TK.read={};LS.set('tkRead',{});toast(t('tkLoggedOut'));tkCardUI();tkShow('auth')}
 /* ---------- 채팅 목록 ---------- */
 function tkUnread(){let n=0;for(const r of TK.rooms){if(r.last_id&&r.last_sender!==TK.me.id&&r.last_id>(TK.read[r.id]||0))n++}TK.unread=n;
@@ -3758,8 +3788,8 @@ function tkMsgHTML(m,prev){const mine=m.sender===TK.me.id,day=new Date(m.created
   else if(m.file_path||m._up){const k=tkKind(m.file_type,m.file_name);
     const fb=`<div class="tkFileB"><span class="ic">${tkFIcon(m.file_type,m.file_name)}</span><div><b>${esc(m.file_name||'')}</b><small>${esc(tkSize(m.file_size||0))}${m._up?' · '+esc(t('tkUploading')):m._fail?'':' · '+esc(t('tkTapDl'))}</small>${m._up?`<div class="tkProg"><i style="width:${m._p||0}%"></i></div>`:''}</div></div>`;
     inner=`<div class="bb${m._fail?' fail':''}" data-mid="${m.id}"${m.file_path?` data-file="${m.id}"`:''}>${k==='img'&&m.file_path?`<img class="tkImg" data-sig="${esc(m.file_path)}" alt="${esc(m.file_name||'')}" loading="lazy">`:fb}${m.body?`<div style="margin-top:6px">${tkLinkify(m.body)}</div>`:''}</div>`}
-  else inner=`<div class="bb${m._tmp?' pend':''}${m._fail?' fail':''}" data-mid="${m.id}">${tkLinkify(m.body||'')}</div>`;
-  return h+`<div class="tkM${mine?' mine':''}">${showWho?`<span class="who">${esc(tkName(m.sender))}</span>`:''}<div class="bw">${inner}<time>${m._tmp?'…':m._fail?'⚠️':esc(tkClock(m.created_at))}</time></div></div>`}
+  else inner=`<div class="bb${m._tmp||m._q?' pend':''}${m._fail?' fail':''}" data-mid="${m.id}">${tkLinkify(m.body||'')}</div>`;
+  return h+`<div class="tkM${mine?' mine':''}">${showWho?`<span class="who">${esc(tkName(m.sender))}</span>`:''}<div class="bw">${inner}<time>${m._tmp?'…':m._q?'🕓 '+esc(t('tkWait')):m._fail?'⚠️':esc(tkClock(m.created_at))}</time></div></div>`}
 const tkLinkify=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="#" data-url="${u}">${u}</a>`);
 function tkRoomRender(toBottom,keepTop){const M=$('tkMain');if(TK.view!=='room')return;tkHead();
   const oldH=M.scrollHeight,oldT=M.scrollTop;
@@ -3773,7 +3803,7 @@ async function tkSendText(){const ta=$('tkIn'),v=ta.value.replace(/\s+$/,'');if(
   const tmp={id:-(++TK.sending),_tmp:true,room_id:TK.room.id,sender:TK.me.id,body:v,created_at:new Date().toISOString()};TK.msgs.push(tmp);tkRoomRender(true);
   try{const r=await tkReq('/rest/v1/hm_messages',{method:'POST',headers:{Prefer:'return=representation'},body:{room_id:TK.room.id,sender:TK.me.id,body:v}});
     const m=r&&r[0];TK.msgs=TK.msgs.filter(x=>x!==tmp);if(m&&!TK.msgs.some(x=>x.id===m.id)){TK.msgs.push(m);TK.msgs.sort((a,b)=>(a.id<0?1e15:a.id)-(b.id<0?1e15:b.id));TK.lastId=Math.max(TK.lastId,m.id)}tkRoomRender(true);tkMarkRead()}
-  catch(e){tmp._tmp=false;tmp._fail=true;tkRoomRender(true);toast(tkMsg(e))}}
+  catch(e){tmp._tmp=false;if(e.code==='network'){tmp._q=true;tkOutAdd(tmp);tkRoomRender(true);toast(t('tkQueued'));return}tmp._fail=true;tkRoomRender(true);toast(tkMsg(e))}}
 function tkUpload(path,file,onp){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('POST',tkBase()+'/storage/v1/object/hm-files/'+path.split('/').map(encodeURIComponent).join('/'));
   x.setRequestHeader('apikey',TK.cfg.key);x.setRequestHeader('Authorization','Bearer '+TK.ses.access_token);x.setRequestHeader('Content-Type',file.type||'application/octet-stream');x.setRequestHeader('x-upsert','false');x.setRequestHeader('cache-control','3600');
   x.upload.onprogress=e=>{if(e.lengthComputable)onp(Math.round(e.loaded/e.total*100))};
@@ -3979,6 +4009,24 @@ setInterval(()=>{if(tkOn()&&TK.me&&!document.hidden)tkRpc('hm_touch').catch(()=>
 tkCardUI();
 {const _al=applyLang;applyLang=function(){_al.apply(this,arguments);tkCardUI();if(tkOn())tkRender()}}
 if(DESK){$('dNav').addEventListener('click',e=>{const b=e.target.closest('[data-v=talk]');if(b){e.stopImmediatePropagation();openTalk()}},true)}
+/* 오프라인에서 쓴 메시지: 보관했다가 연결되면 자동으로 보냄 */
+const tkOutAll=()=>LS.get('tkOut',[])||[],tkOutMine=()=>tkOutAll().filter(o=>o.u===((TK.ses&&TK.ses.uid)||'-'));
+function tkOutAdd(m){m.id=-(Date.now()*1000+Math.floor(Math.random()*1000));const a=tkOutAll();a.push({u:(TK.ses&&TK.ses.uid)||'-',rid:m.room_id,body:m.body,tid:m.id,at:m.created_at});LS.set('tkOut',a)}
+function tkOutDel(tid){LS.set('tkOut',tkOutAll().filter(o=>o.tid!==tid))}
+function tkOutShow(){if(!TK.room||!TK.me)return false;let add=false;for(const o of tkOutMine())if(o.rid===TK.room.id&&!TK.msgs.some(x=>x.id===o.tid)){TK.msgs.push({id:o.tid,_q:true,room_id:o.rid,sender:TK.me.id,body:o.body,created_at:o.at});add=true}return add}
+let tkFlushing=false;
+async function tkFlushOut(){if(tkFlushing||navigator.onLine===false||!TK.ses||!TK.me)return;const q=tkOutMine();if(!q.length)return;tkFlushing=true;let sent=0;
+  try{for(const o of q){let r;try{r=await tkReq('/rest/v1/hm_messages',{method:'POST',headers:{Prefer:'return=representation'},body:{room_id:o.rid,sender:TK.me.id,body:o.body}})}
+      catch(e){if(e.code==='network')break;tkOutDel(o.tid);const x=TK.msgs.find(m=>m.id===o.tid);if(x){x._q=false;x._fail=true}continue}
+      tkOutDel(o.tid);sent++;const m=r&&r[0];
+      if(TK.room&&TK.room.id===o.rid){TK.msgs=TK.msgs.filter(x=>x.id!==o.tid);if(m&&!TK.msgs.some(x=>x.id===m.id)){TK.msgs.push(m);TK.msgs.sort((a,b)=>(a.id<0?1e15:a.id)-(b.id<0?1e15:b.id));TK.lastId=Math.max(TK.lastId,m.id)}}}}
+  finally{tkFlushing=false}
+  if(sent){if(TK.view==='room')tkRoomRender(true);toast(t('tkSentQ',{n:sent}))}}
+{const _lm=tkLoadMsgs;tkLoadMsgs=async function(...a){const r=await _lm.apply(this,a);if(tkOutShow())tkRoomRender(true);return r}}
+addEventListener('online',()=>{TK.offline=false;try{if(tkOn())tkHead()}catch(e){}setTimeout(tkFlushOut,1500)});
+addEventListener('offline',()=>{try{if(tkOn())tkHead()}catch(e){}});
+setInterval(()=>{if(tkOutAll().length&&!document.hidden)tkFlushOut()},15000);
+{const _rr=tkRoomRender;let tq=0;tkRoomRender=function(...a){const r=_rr.apply(this,a);if(TK.room&&!TK.offline){clearTimeout(tq);const rid=TK.room.id;tq=setTimeout(async()=>{if(!TK.room||TK.room.id!==rid)return;const ms=TK.msgs.filter(m=>m.id>0);await tkcMerge(rid,ms);const L=ms[ms.length-1];if(!L)return;const rk=tkcKey('/rest/v1/rpc/hm_rooms',{method:'POST',body:{}}),rs=await tkcGet(rk);if(Array.isArray(rs)){const x=rs.find(r=>r.id===rid);if(x&&(x.last_id||0)<L.id){Object.assign(x,{last_id:L.id,last_body:L.deleted?null:L.body,last_file:L.file_name||null,last_sender:L.sender,last_at:L.created_at});tkcPut(rk,rs)}}},400)}return r}}
 window.__tk={tkOpenDm,tkSvcSync,tkSvcOn,TK,openTalk,closeTalk,tkDeepLink,tkBoot,tkShow,tkLogout,tkSendFiles,tkBgCheck,tkInviteText};
 
 

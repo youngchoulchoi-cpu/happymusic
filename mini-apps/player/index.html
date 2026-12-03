@@ -273,8 +273,7 @@ renderRecent();
 try{if(sessionStorage.getItem('adx'))$('ad').classList.add('gone')}catch(e){}
 $('adx').onclick=function(){$('ad').classList.add('gone');try{sessionStorage.setItem('adx','1')}catch(e){}};
 var vin=$('vin'),z=1,L={};
-var CJ='https://cdnjs.cloudflare.com/ajax/libs/';
-var U={pdf:CJ+'pdf.js/3.11.174/pdf.min.js',worker:CJ+'pdf.js/3.11.174/pdf.worker.min.js',zip:CJ+'jszip/3.10.1/jszip.min.js',xlsx:CJ+'xlsx/0.18.5/xlsx.full.min.js',mam:CJ+'mammoth/1.6.0/mammoth.browser.min.js',pptx:'https://cdn.jsdelivr.net/npm/pptx-preview@1.0.5/dist/pptx-preview.umd.js'};
+var U={pdf:'lib/pdf.min.js',worker:'lib/pdf.worker.min.js',zip:'lib/jszip.min.js',xlsx:'lib/xlsx.full.min.js',mam:'lib/mammoth.browser.min.js',pptx:'lib/pptx-preview.umd.js'};
 function lib(u){return L[u]||(L[u]=new Promise(function(ok,no){var s=document.createElement('script');s.dataset.ok=1;s.src=u;s.onload=ok;s.onerror=function(){delete L[u];no(new Error('라이브러리를 불러오지 못했습니다'))};document.head.appendChild(s)}))}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function msg(t){vin.innerHTML='';var d=document.createElement('div');d.className='msg';d.textContent=t;vin.appendChild(d)}
