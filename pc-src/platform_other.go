@@ -59,3 +59,4 @@ func uiBrLoad(u string)                      {}
 func uiBrBounds(x, y, w, h int)              {}
 func uiBrCmd(op int)                         {}
 func openURL(u string) bool                  { return false }
+func openSysSettings(u string) bool          { return false }

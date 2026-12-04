@@ -202,6 +202,16 @@ func uiBrCmd(op int) {
 	})
 }
 
+// Windows 설정 화면(ms-settings:, windowsdefender:)만 연다
+func openSysSettings(u string) bool {
+	l := strings.ToLower(u)
+	if !(strings.HasPrefix(l, "ms-settings:") || l == "windowsdefender:") || len(u) > 120 || strings.ContainsAny(u, " \"&|<>^%") {
+		return false
+	}
+	r, _, _ := pShellExecute.Call(0, uintptr(unsafe.Pointer(u16("open"))), uintptr(unsafe.Pointer(u16(u))), 0, 0, 1)
+	return r > 32
+}
+
 func openURL(u string) bool {
 	if !safeURL(u) {
 		return false

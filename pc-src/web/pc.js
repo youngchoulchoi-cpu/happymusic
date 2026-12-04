@@ -28,6 +28,7 @@ var A={platform:'pc',
  brLoad:function(u){f('/api/br/load',{method:'POST',body:u}).catch(function(){})},
  brCmd:function(n){f('/api/br/cmd',{method:'POST',body:String(n)}).catch(function(){})},
  openExternal:function(u){x('POST','/api/openurl',u)},
+ openSys:function(u){return x('POST','/api/opensys',u)==='1'},
  installUpdate:function(){return x('POST','/api/install','')==='ok'}
 };
 window.Android=A;
