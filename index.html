@@ -2778,7 +2778,7 @@ $('obLang').onchange=()=>{$('langSel').value=$('obLang').value;$('langSel').onch
 function obStart(){$('obLang').innerHTML=$('langSel').innerHTML;$('obLang').value=lang;$('obNick').value=nick||'';obIdx=0;$('ob').hidden=false;obRender()}
 
 /* ---------- 업데이트 (화면은 설치 없이 바로, 휴대폰 쪽 변경만 APK) ---------- */
-const WEB_VERSION='5.9.20';const REPO='youngchoulchoi-cpu/happymusic';
+const WEB_VERSION='5.9.21';const REPO='youngchoulchoi-cpu/happymusic';
 const vcmp=(a,b)=>{const x=String(a).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0),y=String(b).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0);
   for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0?-1:1}return 0};
 const appVer=()=>{try{return AND&&typeof AND.appVersion==='function'?AND.appVersion():'-'}catch(e){return '-'}};
@@ -2999,7 +2999,8 @@ window.__game={G,gChart,gHit,gClock,openGame,exitGame,gEnd};
 $('updCheckBtn').onclick=()=>checkUpdate(true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&AND&&typeof AND.saveWeb==='function'&&LS.get('updAuto',true)&&!obVisible()&&Date.now()-(+LS.get('updLast',0)||0)>60e3)checkUpdate(false)});
 /* 4.4.2 업데이트 후 바뀐 내용 보여주기 */
-const WEB_NOTES=[["↩️","뺐던 기능을 모두 되돌렸어요: 게임(리듬 탭 · 가위바위보 · 펭귄 대작전 · 에테리아 · 2048) · 동영상 뷰어 · 디지털 시계 · 해피톡 · 고객지원 · 유튜브 뮤직 · 해피플레이어 · 영어 한 입 · 오늘의 해피 · 음악 일기 · 음악 리포트. 폰 클리너는 홈 카드로 열어요","All removed features are back; phone cleaner opens from a Home card"],
+const WEB_NOTES=[["🧩","해피뮤직 앱 5.14: 클리너 위젯 · 사용 정보 접근 권한이 돌아오고, 해피톡이 다시 백그라운드에서 새 메시지를 알려 줘요","App 5.14: cleaner widget and usage access are back; HappyTalk notifies in the background again"],
+ ["↩️","뺐던 기능을 모두 되돌렸어요: 게임(리듬 탭 · 가위바위보 · 펭귄 대작전 · 에테리아 · 2048) · 동영상 뷰어 · 디지털 시계 · 해피톡 · 고객지원 · 유튜브 뮤직 · 해피플레이어 · 영어 한 입 · 오늘의 해피 · 음악 일기 · 음악 리포트. 폰 클리너는 홈 카드로 열어요","All removed features are back; phone cleaner opens from a Home card"],
  ["⚙️","홈 화면 인터넷 카드 아래에 [설정 바로가기] 카드를 넣었어요 — 소프트웨어 업데이트 · 안드로이드 전체 설정 · 갤럭시 전용 · Windows 설정","Settings shortcuts card: software update, Android, Galaxy-only and Windows settings"],
  ["✈️","비행기 모드 · 와이파이 없음에서도 바로 켜져요. 해피톡은 받아 둔 대화를 오프라인에서도 보여 주고, 오프라인에서 쓴 메시지는 연결되면 자동으로 보내요","Works offline: instant start, HappyTalk shows saved chats and sends offline messages when you reconnect"],
  ["🧹","폰 클리너와 클리너 위젯을 따로 설치하는 [해피 클리너] 앱으로 옮겼어요","Phone cleaner and its widget moved to the HappyCleaner app"],
@@ -4408,7 +4409,7 @@ function tkAskNotify(){if(LS.get('tkAskedN',false))return;LS.set('tkAskedN',true
 /* ---------- 알림 대기 모드: 앱을 닫아도 알림 (안드로이드 · 배터리 절약형) ---------- */
 const tkSvcAvail=()=>!!(AND&&typeof AND.talkSvc==='function'&&!IS_PC);
 function tkTalkAppInstalled(){if(APP_TALK)return false;try{return !!(AND&&typeof AND.pkgVersion==='function'&&AND.pkgVersion('com.happytalk.app'))}catch(e){return false}}
-function tkSvcOn(){return !tkTalkAppInstalled()&&tkSvcAvail()&&tkPref('bg')&&tkPref('ntf')&&labOn('talk')&&!!TK.ses&&!!TK.me&&TK.me.status==='active'&&!!TK.cfg}
+function tkSvcOn(){return tkSvcAvail()&&tkPref('bg')&&tkPref('ntf')&&labOn('talk')&&!!TK.ses&&!!TK.me&&TK.me.status==='active'&&!!TK.cfg}
 function tkSvcSync(){if(!tkSvcAvail())return;try{AND.talkSvc(JSON.stringify(tkSvcOn()?{on:true,url:tkBase(),key:TK.cfg.key,at:TK.ses.access_token,rt:TK.ses.refresh_token,exp:TK.ses.expires_at,me:TK.me.id}:{on:false}))}catch(e){}}
 function tkSvcAdopt(){if(!tkSvcAvail()||!TK.ses||typeof AND.talkSes!=='function')return;
   try{const n=JSON.parse(AND.talkSes()||'{}');if(n.at&&n.rt&&+n.exp>(+TK.ses.expires_at||0)){TK.ses.access_token=n.at;TK.ses.refresh_token=n.rt;TK.ses.expires_at=+n.exp;LS.set('tkSes',TK.ses)}}catch(e){}}
@@ -5611,7 +5612,7 @@ async function cpVideo(p){const P=FX.cp;if(P.busy)return;if(!window.MediaRecorde
 function fxHomeAdd(){const g=document.querySelector('#clnMain .clGrid');if(!g||g.dataset.fxd)return;g.dataset.fxd=1;
   g.insertAdjacentHTML('afterbegin',`<button type="button" data-fx="fm"><span>🗂️</span><b>${C_('파일 관리자','File manager')}</b><small>${C_('복사·이동·압축·검색','Copy, move, zip, search')}</small></button><button type="button" data-fx="apps"><span>📲</span><b>${C_('앱 관리자','App manager')}</b><small>${C_('크기순·한꺼번에 삭제·APK','Sort, batch uninstall, APK')}</small></button><button type="button" data-fx="photo"><span>🖼️</span><b>${C_('사진 정리','Photo cleanup')}</b><small>${C_('비슷한·흐린·어두운 사진','Similar, blurry, dark')}</small></button><button type="button" data-fx="comp"><span>🗜️</span><b>${C_('사진·영상 압축','Compress media')}</b><small>${C_('날짜·위치 유지','Keeps date & location')}</small></button>`);
   if(clHas('statSvc')){let on=false;try{on=AND.statOn()}catch(e){}
-    g.insertAdjacentHTML('afterend',`<label class="secRow fxStat"><span class="secIc">📊</span><div><b>${C_('상태바에 배터리·메모리 표시','Battery & memory in status bar')}</b><span>${C_('알림창에 배터리·온도·RAM·남은 공간을 늘 보여줘요 (1분마다, 화면 꺼지면 멈춤)','Shows battery, temperature, RAM and free space in notifications (every minute, paused when screen is off)')}</span></div><input type="checkbox" role="switch" class="sw" id="fxStatSw"${on?' checked':''}></label>${APP_CLN?`<p class="clNote">🧩 ${C_('홈 화면을 길게 누르고 [위젯] → [해피 클리너]를 추가하면 남은 공간을 바로 보고 눌러서 정리할 수 있어요.','Add the [HappyCleaner] widget from your home screen’s widget list to see free space and clean in one tap.')}</p>`:''}`)}}
+    g.insertAdjacentHTML('afterend',`<label class="secRow fxStat"><span class="secIc">📊</span><div><b>${C_('상태바에 배터리·메모리 표시','Battery & memory in status bar')}</b><span>${C_('알림창에 배터리·온도·RAM·남은 공간을 늘 보여줘요 (1분마다, 화면 꺼지면 멈춤)','Shows battery, temperature, RAM and free space in notifications (every minute, paused when screen is off)')}</span></div><input type="checkbox" role="switch" class="sw" id="fxStatSw"${on?' checked':''}></label>${APP_CLN||(AND&&typeof AND.widgetRefresh==='function'&&!IS_PC)?`<p class="clNote">🧩 ${C_('홈 화면을 길게 누르고 [위젯] → [해피 클리너]를 추가하면 남은 공간을 바로 보고 눌러서 정리할 수 있어요.','Add the [HappyCleaner] widget from your home screen’s widget list to see free space and clean in one tap.')}</p>`:''}`)}}
 function fxBack(){if(FX.sheet){FX.sheet=null;fxSheetUI();return true}
   if(CL.view==='viewer'){CL.view=FX.vw&&FX.vw.back||'fm';clRender();return true}
   if(CL.view==='fm'){const F=FX.fm;if(F.sel.size){F.sel.clear();clRender();return true}if(F.tab==='cats'&&F.cat){F.cat='';clRender();return true}if(F.tab==='browse'&&F.path!==fxRoot()){fmGo(clDir(F.path));return true}}
