@@ -2799,7 +2799,7 @@ $('obLang').onchange=()=>{$('langSel').value=$('obLang').value;$('langSel').onch
 function obStart(){$('obLang').innerHTML=$('langSel').innerHTML;$('obLang').value=lang;$('obNick').value=nick||'';obIdx=0;$('ob').hidden=false;obRender()}
 
 /* ---------- 업데이트 (화면은 설치 없이 바로, 휴대폰 쪽 변경만 APK) ---------- */
-const WEB_VERSION='5.9.27';const REPO='youngchoulchoi-cpu/happymusic';
+const WEB_VERSION='5.9.28';const REPO='youngchoulchoi-cpu/happymusic';
 const vcmp=(a,b)=>{const x=String(a).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0),y=String(b).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0);
   for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0?-1:1}return 0};
 const appVer=()=>{try{return AND&&typeof AND.appVersion==='function'?AND.appVersion():'-'}catch(e){return '-'}};
@@ -3020,7 +3020,7 @@ window.__game={G,gChart,gHit,gClock,openGame,exitGame,gEnd};
 $('updCheckBtn').onclick=()=>checkUpdate(true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&AND&&typeof AND.saveWeb==='function'&&LS.get('updAuto',true)&&!obVisible()&&Date.now()-(+LS.get('updLast',0)||0)>60e3)checkUpdate(false)});
 /* 4.4.2 업데이트 후 바뀐 내용 보여주기 */
-const WEB_NOTES=[["🦜","말하는 앵무새가 앱에서 말을 안 하고 음성 인식이 안 되던 문제를 고쳤어요","Fixed Talking Parrot not speaking or listening in the app"],["🦜","말하는 앵무새가 들어왔어요. 인사하기 · 입력한 대로 말하기 · 노래하기, 폰을 흔들면 내 말을 따라 해요 (음성 인식은 앱 5.17)","Talking Parrot is here: hello, repeat what you type, sing, and shake to make it repeat you (voice needs app 5.17)"],["🔄","화면 회전 제어가 해피뮤직 안으로 들어왔어요 (앱 5.16). 홈의 [화면 회전 제어] 카드에서 세로 · 가로 · 자동 회전을 바로 바꿔요","Rotation control is built into HappyMusic (app 5.15)"],
+const WEB_NOTES=[["🦜","말하는 앵무새가 앱에서 말을 안 하고 음성 인식이 안 되던 문제를 한 번 더 고쳤어요","Fixed Talking Parrot not speaking or listening in the app"],["🦜","말하는 앵무새가 들어왔어요. 인사하기 · 입력한 대로 말하기 · 노래하기, 폰을 흔들면 내 말을 따라 해요 (음성 인식은 앱 5.17)","Talking Parrot is here: hello, repeat what you type, sing, and shake to make it repeat you (voice needs app 5.17)"],["🔄","화면 회전 제어가 해피뮤직 안으로 들어왔어요 (앱 5.16). 홈의 [화면 회전 제어] 카드에서 세로 · 가로 · 자동 회전을 바로 바꿔요","Rotation control is built into HappyMusic (app 5.15)"],
  ["⌨️","해피 키보드가 해피뮤직 안으로 들어왔어요 (앱 5.15). 홈의 [해피 키보드] 카드에서 켜고 설정해요","HappyKeyboard is now built into HappyMusic (app 5.15)"],
  ["🛠️","오류 점검: 유튜브 뮤직을 열 때 안내 문구가 영어 코드로 보이던 문제, 해피뮤직 글씨체 저장을 반복해서 받던 문제를 고치고 고객지원 게임 안내를 최신으로 바꿨어요","Fixes: YouTube Music notice text, repeated font downloads, updated games help"],
  ["🍡","새 게임: 달콤 탕후루 공방 (3D · 옷장 꾸미기 · 먹방 라이브, 처음 한 번 받아 두면 인터넷 없이 실행)","New game: Sweet Tanghulu Studio (3D, works offline after first download)"],
@@ -3850,7 +3850,7 @@ const TL_T={player:'tPlayer',clock:'tClock',peng:'pengT',eth:'ethT',tgh:'tghT',p
 const RG_BASE='https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/games/';
 const RG={eth:{f:'etheria.html',v:'1',hook:'__ethPause',emo:'⚔️',bg:'#0c0a12',fg:'#f6eedc',ld:'ethLoading'},
   tgh:{f:'tanghulu.html',v:'1',hook:'__tghPause',emo:'🍡',bg:'#ffd3dd',fg:'#4a2330',ld:'tghLoading'},
-  prt:{f:'parrot.html',v:'2',hook:'__prtPause',emo:'🦜',bg:'#5ab0e6',fg:'#ffffff',ld:'prtLoading'}};
+  prt:{f:'parrot.html',v:'3',hook:'__prtPause',emo:'🦜',bg:'#5ab0e6',fg:'#ffffff',ld:'prtLoading'}};
 const RG_MSG=(k,m,btn)=>{const g=RG[k];return `<!DOCTYPE html><html><body style="margin:0;height:100vh;display:grid;place-items:center;background:${g.bg};color:${g.fg};font:600 16px/1.6 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box"><div><div style="font-size:44px">${g.emo}</div><p>${m}</p>${btn?`<button onclick="parent.__rgRetry&&parent.__rgRetry('${k}')" style="margin-top:10px;padding:12px 22px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;font:800 16px system-ui">${btn}</button>`:''}</div></body></html>`};
 function ethDB(){return new Promise((res,rej)=>{try{const r=indexedDB.open('hmgames',1);r.onupgradeneeded=()=>r.result.createObjectStore('g');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
 async function rgGet(k){const g=RG[k],key=k+g.v;
@@ -3860,6 +3860,7 @@ async function rgGet(k){const g=RG[k],key=k+g.v;
   if(h.length<200000||!h.includes(g.hook))throw 0;
   try{const d=await ethDB();d.transaction('g','readwrite').objectStore('g').put(h,key)}catch(e){}return h}
 function rgLoad(k,f){f.srcdoc=RG_MSG(k,t(RG[k].ld));rgGet(k).then(h=>{f.srcdoc=h;f.dataset.ok='1'}).catch(()=>{f.srcdoc=RG_MSG(k,t('ethNet'),t('ethRetry'))})}
+window.__prtBridge=()=>AND;window.__webVer=WEB_VERSION;
 window.__rgRetry=k=>{const f=TL.frames[k];if(f&&RG[k])rgLoad(k,f)};window.__ethRetry=()=>window.__rgRetry('eth');
 function toolOn(){return !$('tool').hidden}
 function toolFrame(k){let f=TL.frames[k];if(!f){f=document.createElement('iframe');f.setAttribute('allow','fullscreen; autoplay; picture-in-picture; clipboard-write; screen-wake-lock');f.setAttribute('allowfullscreen','');f.title=t(TL_T[k]);if(RG[k])rgLoad(k,f);else f.srcdoc=TOOL_SRC[k];$('tlBody').appendChild(f);TL.frames[k]=f}return f}
