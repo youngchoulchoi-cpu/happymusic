@@ -2808,7 +2808,7 @@ $('obLang').onchange=()=>{$('langSel').value=$('obLang').value;$('langSel').onch
 function obStart(){$('obLang').innerHTML=$('langSel').innerHTML;$('obLang').value=lang;$('obNick').value=nick||'';obIdx=0;$('ob').hidden=false;obRender()}
 
 /* ---------- 업데이트 (화면은 설치 없이 바로, 휴대폰 쪽 변경만 APK) ---------- */
-const WEB_VERSION='5.9.29';const REPO='youngchoulchoi-cpu/happymusic';
+const WEB_VERSION='5.9.30';const REPO='youngchoulchoi-cpu/happymusic';
 const vcmp=(a,b)=>{const x=String(a).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0),y=String(b).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0);
   for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0?-1:1}return 0};
 const appVer=()=>{try{return AND&&typeof AND.appVersion==='function'?AND.appVersion():'-'}catch(e){return '-'}};
@@ -2821,13 +2821,18 @@ function updUI(){if(!AND||typeof AND.saveWeb!=='function'){$('updBox').hidden=tr
   $('updBox').hidden=false;$('updVer').textContent=t('updVer',{a:appVer(),w:WEB_VERSION});
   $('updAuto').checked=LS.get('updAuto',true)}
 function updMsg(s,err){$('updMsg').textContent=s||'';$('updMsg').className='hint'+(err?' err':'')}
+/* 최신 커밋 번호로 받아요: GitHub 파일 서버가 최대 5분 동안 예전 파일을 주는 문제를 피해요 */
+async function headSha(ms){try{const c=new AbortController(),k=setTimeout(()=>c.abort(),ms||4000);const r=await fetch(`https://api.github.com/repos/${REPO}/commits/main`,{headers:{Accept:'application/vnd.github.sha'},cache:'no-store',signal:c.signal});clearTimeout(k);const s=(await r.text()).trim();return r.ok&&/^[0-9a-f]{40}$/.test(s)?s:''}catch(e){return ''}}
+const RAWS=(repo,sha,p)=>sha?`https://raw.githubusercontent.com/${repo}/${sha}/${p.replace(/^\/+/,'')}`:RAW(repo,p);
+async function getMan(repo,fx){const sha=await headSha();let r=null;
+  if(sha){try{r=await fx(RAWS(repo,sha,'update.json'))}catch(e){r=null}if(r&&r.ok){const m=await r.json();if(m&&m.version){m.sha=sha;return m}}}
+  r=await fx(RAW(repo,'update.json')+'?t='+Date.now());if(!r.ok)throw 0;return await r.json()}
 async function checkUpdate(manual){
   const repo=REPO;
   if(navigator.onLine===false){if(manual)updMsg(t('offUpd'));return}
   if(updBusy)return;updBusy=true;if(manual)updMsg(t('updChecking'));
   try{
-    const r=await fetch(RAW(repo,'update.json')+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
-    const m=await r.json();if(!m||!m.version)throw 0;LS.set('updLast',Date.now());LS.set('updMan',{agent:m.agent||'',agentUrl:m.agentUrl||'',talkUrl:m.talkUrl||'',talkKey:m.talkKey||''});
+    const m=await getMan(repo,u=>fetch(u,{cache:'no-store'}));if(!m||!m.version)throw 0;LS.set('updLast',Date.now());LS.set('updMan',{agent:m.agent||'',agentUrl:m.agentUrl||'',talkUrl:m.talkUrl||'',talkKey:m.talkKey||''});
     const needApk=!!(NAT(m)&&vcmp(appVer(),NAT(m))<0),newer=vcmp(WEB_VERSION,m.version)<0;
     if(!newer&&!needApk){if(manual)updMsg(t('updLatest')+' · '+WEB_VERSION)}
     else if(!manual&&LS.get('updSkip','')===SKK(m)){}
@@ -2851,14 +2856,13 @@ async function preLaunchUpdate(){
   const tf=(u,ms)=>{const c=new AbortController(),k=setTimeout(()=>c.abort(),ms);return fetch(u,{cache:'no-store',signal:c.signal}).finally(()=>clearTimeout(k))};
   try{
     const repo=REPO;bar.style.width='35%';
-    const r=await tf(RAW(repo,'update.json')+'?t='+Date.now(),7000);if(!r.ok)throw 0;
-    const m=await r.json();if(!m||!m.version)throw 0;LS.set('updLast',Date.now());LS.set('updMan',{agent:m.agent||'',agentUrl:m.agentUrl||'',talkUrl:m.talkUrl||'',talkKey:m.talkKey||''});bar.style.width='55%';
+    const m=await getMan(repo,u=>tf(u,7000));if(!m||!m.version)throw 0;LS.set('updLast',Date.now());LS.set('updMan',{agent:m.agent||'',agentUrl:m.agentUrl||'',talkUrl:m.talkUrl||'',talkKey:m.talkKey||''});bar.style.width='55%';
     const needApk=!!(NAT(m)&&vcmp(appVer(),NAT(m))<0),newer=vcmp(WEB_VERSION,m.version)<0;
     const tr=LS.get('updTry',{});const tn=tr.v===m.version?(+tr.n||0):0;
     let ss='';try{ss=sessionStorage.getItem('hmUpd')||''}catch(e){}
     if(newer&&tn<3&&ss!==m.version){LS.set('updTry',{v:m.version,n:tn+1});try{sessionStorage.setItem('hmUpd',m.version)}catch(e){}
       $('splashMsg').textContent=t('updNewT',{v:m.version});
-      const w=await tf(RAW(repo,m.web||'web/index.html')+'?t='+Date.now(),15000);if(!w.ok)throw 0;
+      const w=await tf(m.sha?RAWS(repo,m.sha,m.web||'web/index.html'):RAW(repo,m.web||'web/index.html')+'?t='+Date.now(),15000);if(!w.ok)throw 0;
       const h=await w.text();bar.style.width='90%';
       if(validWeb(h,m.version)&&(LS.set('updTried',m.version),AND.saveWeb(h))){LS.set('updJust',m.version);bar.style.width='100%';$('splashMsg').textContent=t('updDone');setTimeout(()=>location.reload(),500);return 'reload'}
       updInfo={...m,repo,apk:needApk};done();setTimeout(showUpd,300);return
@@ -2869,7 +2873,7 @@ async function preLaunchUpdate(){
 async function applyWeb(){
   const m=updInfo;$('updProg').textContent=t('updChecking');
   try{
-    const r=await fetch(RAW(m.repo,m.web||'web/index.html')+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+    const r=await fetch(m.sha?RAWS(m.repo,m.sha,m.web||'web/index.html'):RAW(m.repo,m.web||'web/index.html')+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
     const html=await r.text();
     const ok=validWeb(html,m.version);
     if(!ok){$('updProg').textContent=t('updBad');$('updGo').disabled=false;return}
@@ -3029,7 +3033,7 @@ window.__game={G,gChart,gHit,gClock,openGame,exitGame,gEnd};
 $('updCheckBtn').onclick=()=>checkUpdate(true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&AND&&typeof AND.saveWeb==='function'&&LS.get('updAuto',true)&&!obVisible()&&Date.now()-(+LS.get('updLast',0)||0)>60e3)checkUpdate(false)});
 /* 4.4.2 업데이트 후 바뀐 내용 보여주기 */
-const WEB_NOTES=[["⚔️","사이버 블레이드 슬래셔와 네온 아케이드 5종(스네이크·벽돌깨기·플라피버드·메모리·바이러스잡기)이 들어왔어요. 인터넷 없이도 되고 최고 기록이 저장돼요","Cyber Blade Slasher and Neon Arcade 5-in-1 are here. They work offline and keep your best scores"],["🍉","네온 수박 게임이 들어왔어요. 같은 과일을 합쳐 수박을 만들어요. 인터넷 없이도 되고 최고 기록이 저장돼요","Neon Suika Drop is here: merge matching fruit into a watermelon. Works offline and keeps your best score"],["🦜","말하는 앵무새가 앱에서 말을 안 하고 음성 인식이 안 되던 문제를 한 번 더 고쳤어요","Fixed Talking Parrot not speaking or listening in the app"],["🦜","말하는 앵무새가 들어왔어요. 인사하기 · 입력한 대로 말하기 · 노래하기, 폰을 흔들면 내 말을 따라 해요 (음성 인식은 앱 5.17)","Talking Parrot is here: hello, repeat what you type, sing, and shake to make it repeat you (voice needs app 5.17)"],["🔄","화면 회전 제어가 해피뮤직 안으로 들어왔어요 (앱 5.16). 홈의 [화면 회전 제어] 카드에서 세로 · 가로 · 자동 회전을 바로 바꿔요","Rotation control is built into HappyMusic (app 5.15)"],
+const WEB_NOTES=[["🔔","새 버전을 올린 바로 뒤에도 업데이트 알림이 바로 떠요 (전에는 최대 5분 늦게 떴어요)","Updates now show right after a release (used to lag up to 5 minutes)"],["⚔️","사이버 블레이드 슬래셔와 네온 아케이드 5종(스네이크·벽돌깨기·플라피버드·메모리·바이러스잡기)이 들어왔어요. 인터넷 없이도 되고 최고 기록이 저장돼요","Cyber Blade Slasher and Neon Arcade 5-in-1 are here. They work offline and keep your best scores"],["🍉","네온 수박 게임이 들어왔어요. 같은 과일을 합쳐 수박을 만들어요. 인터넷 없이도 되고 최고 기록이 저장돼요","Neon Suika Drop is here: merge matching fruit into a watermelon. Works offline and keeps your best score"],["🦜","말하는 앵무새가 앱에서 말을 안 하고 음성 인식이 안 되던 문제를 한 번 더 고쳤어요","Fixed Talking Parrot not speaking or listening in the app"],["🦜","말하는 앵무새가 들어왔어요. 인사하기 · 입력한 대로 말하기 · 노래하기, 폰을 흔들면 내 말을 따라 해요 (음성 인식은 앱 5.17)","Talking Parrot is here: hello, repeat what you type, sing, and shake to make it repeat you (voice needs app 5.17)"],["🔄","화면 회전 제어가 해피뮤직 안으로 들어왔어요 (앱 5.16). 홈의 [화면 회전 제어] 카드에서 세로 · 가로 · 자동 회전을 바로 바꿔요","Rotation control is built into HappyMusic (app 5.15)"],
  ["⌨️","해피 키보드가 해피뮤직 안으로 들어왔어요 (앱 5.15). 홈의 [해피 키보드] 카드에서 켜고 설정해요","HappyKeyboard is now built into HappyMusic (app 5.15)"],
  ["🛠️","오류 점검: 유튜브 뮤직을 열 때 안내 문구가 영어 코드로 보이던 문제, 해피뮤직 글씨체 저장을 반복해서 받던 문제를 고치고 고객지원 게임 안내를 최신으로 바꿨어요","Fixes: YouTube Music notice text, repeated font downloads, updated games help"],
  ["🍡","새 게임: 달콤 탕후루 공방 (3D · 옷장 꾸미기 · 먹방 라이브, 처음 한 번 받아 두면 인터넷 없이 실행)","New game: Sweet Tanghulu Studio (3D, works offline after first download)"],
