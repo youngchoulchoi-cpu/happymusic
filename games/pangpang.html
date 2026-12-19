@@ -94,20 +94,22 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .goal.ok{background:#c9f5c4;color:#0b4a1a}
 .ice-ic{border-radius:8px;background:#cdefff;border:2px solid #fff;box-shadow:inset 0 0 0 2px #8fd3ff}
 #board{position:relative;background:var(--board);border-radius:20px;padding:0;box-shadow:0 8px 0 var(--edge,#7fa6dc),0 0 0 4px rgba(255,255,255,.75),0 12px 26px rgba(0,0,0,.18);touch-action:none;transition:box-shadow .3s}
-#board.fever{box-shadow:0 8px 0 var(--edge,#7fa6dc),0 0 0 4px #ffd23f,0 0 34px 10px rgba(255,79,123,.85);animation:fev .5s infinite alternate}
-@keyframes fev{to{box-shadow:0 8px 0 var(--edge,#7fa6dc),0 0 0 4px #fff,0 0 44px 16px rgba(255,210,63,.9)}}
+#board{will-change:transform}
+#board::after{content:"";position:absolute;inset:-4px;border-radius:24px;pointer-events:none;box-shadow:0 0 0 4px #ffd23f,0 0 40px 14px rgba(255,120,90,.9);opacity:0;will-change:opacity;z-index:-1}
+#board.fever::after{animation:fev .5s infinite alternate}
+@keyframes fev{from{opacity:.55}to{opacity:1}}
 #board.aiming{box-shadow:0 8px 0 var(--edge,#7fa6dc),0 0 0 4px #ff4f7b;cursor:crosshair}
 #cells{position:absolute;inset:0;display:grid;border-radius:20px;overflow:hidden}
 .cell{background:var(--c1,#f8fbff);box-shadow:inset 0 0 0 1px rgba(40,70,130,.06)}.cell.alt{background:var(--c2,#e7f1ff)}
 .cell.i1{background:#7cc9f2;box-shadow:inset 0 0 0 3px #d8f3ff}
 .cell.i2{background:#b5e6ff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 8px #8fd3ff}
-#tiles,#fx{position:absolute;inset:0}
+#tiles,#fx{position:absolute;inset:0;contain:strict}
 #fx{pointer-events:none;overflow:hidden;border-radius:20px}
-.tile{position:absolute;left:0;top:0;transition:transform .24s cubic-bezier(.4,1.4,.6,1);will-change:transform}
+.tile{position:absolute;left:0;top:0;transition:transform .24s cubic-bezier(.4,1.4,.6,1);will-change:transform;contain:layout style}
 .face{position:absolute;inset:3%;transition:transform .2s,opacity .2s}
 .face svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.28)) drop-shadow(0 7px 5px rgba(0,0,0,.22))}
-.tile.sel .face{transform:scale(1.15);filter:brightness(1.15)}
-.tile.pop .face{transform:scale(1.5) rotate(8deg);opacity:0;filter:brightness(2.4) saturate(1.4);transition:transform .22s,opacity .22s,filter .08s}
+.tile.sel .face{transform:scale(1.15)}
+.tile.pop .face{transform:scale(1.45) rotate(8deg);opacity:0;transition:transform .22s,opacity .22s;will-change:transform,opacity}
 .tile.born .face{animation:born .35s}
 @keyframes born{0%{transform:scale(.3)}70%{transform:scale(1.25)}}
 .tile.hint .face{animation:wig .6s infinite}
@@ -124,7 +126,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #combo{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:clamp(30px,9vw,48px);color:var(--acc);-webkit-text-stroke:2px #0b1f45;pointer-events:none;opacity:0;white-space:nowrap}
 #combo.show{animation:cmb .8s}
 @keyframes cmb{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%)}}
-.pt{position:absolute;width:10px;height:10px;border-radius:50%;box-shadow:0 0 8px rgba(255,255,255,.9);pointer-events:none}
+.pt{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;will-change:transform,opacity}
 .pt.st{width:16px;height:16px;border-radius:0;box-shadow:none;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .ring{position:absolute;border-radius:50%;border:4px solid #ffc21a;pointer-events:none;box-shadow:0 0 12px #ffd23f,inset 0 0 8px #fff}
 .flash{position:absolute;border-radius:50%;background:radial-gradient(#fff,rgba(255,255,255,0) 70%);pointer-events:none}
@@ -684,7 +686,7 @@ window.VOX=(()=>{
     c12:{s:['pop','hi'],l:['전설이에요!','와 레전드!|역사에 남겠어요!','말도 안 돼!','완전 신이에요!','이건 기적이에요!','와 미쳤다 미쳤다!','전설의 콤보!|소름!','우주 최강이에요!']},
     sp:{s:['hi'],l:['오! 특수 블록!','반짝반짝!|특수 블록 생겼어요!','좋아요!|그거 터뜨려 봐요!','와 폭탄이다!','오오 이거 크게 터지겠는데요?','나이스! 특수 블록!','우와 대박 블록!','찬스예요 찬스!']},
     bstart:{s:['pop','push'],l:['자, 대결 시작!|있는 힘껏 터뜨려요!','가자!|1분 동안 불태워 봐요!','레디 고!|이길 수 있어요!','대결 시작이에요!|빠르게, 그리고 크게!','자 시작!|상대보다 한 팡 더!','파이팅!|승리는 당신 거예요!','시작!|콤보로 압도해 버려요!','고고고!|1분 승부, 집중!']},
-    lead:{s:['pop','hi'],l:['역전이에요!|이대로 쭉 가요!','앞섰어요!|와 대박!','우와 역전!|기세 좋아요!','1등 탈환!|멈추지 마요!','뒤집었다!|최고예요!','앞질렀어요!|계속 터뜨려요!','역전 성공!|소름!','와 리드!|이 기세 그대로!']},
+    lead:{s:['pop','hi'],l:['역전이에요!|이대로 쭉 가요!','앞섰어요!|와, 대박이에요!','우와 역전!|기세 좋아요!','1등 탈환!|멈추지 마요!','뒤집었다!|최고예요!','앞질렀어요!|계속 터뜨려요!','역전 성공!|소름!','와 리드!|이 기세 그대로!']},
     behind:{s:['urg','push'],l:['앗 역전당했어요!|괜찮아요, 다시 뒤집어요!','상대가 쫓아와요!|더 빠르게!','조금 밀렸어요!|아직 시간 있어요!','지금부터예요!|콤보로 따라잡아요!','으앗!|다시 앞서 가요, 할 수 있어요!','뒤처졌어요!|큰 거 한 방이면 돼요!','괜찮아요!|역전의 주인공이 돼 봐요!','집중!|아직 뒤집을 수 있어요!']},
     b10:{s:['urg','push'],l:['십 초 남았어요!|끝까지 터뜨려요!','마지막 십 초!|전부 쏟아부어요!','시간이 없어요!|빨리 빨리!','십 초!|마지막 힘을 내요!','끝까지!|한 팡이라도 더!','자아 마지막!|손가락 불나게!','십 초!|당신이 이길 수 있어요!','마지막이에요!|멈추지 마요!']},
     bwin:{s:['pop','hi','warm'],l:['승리!|와 진짜 이겼어요!','이겼다!|당신이 최고예요!','대박!|대결 승리!|소름 돋아요!','우와 챔피언!|완벽한 승리예요!','어머!|이겼어요 이겼어! 너무 좋아!','승리!|상대도 인정할 실력이에요!','와 미쳤다!|압도적인 승리!','위너!|오늘의 주인공은 당신이에요!']},
@@ -705,7 +707,7 @@ window.VOX=(()=>{
     if(head(C.l[i])===lastLine&&C.l.length>1){i=(i+1)%C.l.length}
     lastLine=head(C.l[i]);return C.l[i]}
   /* 사람처럼 들리는 녹음 목소리 (Supertonic 음성으로 미리 만든 파일). 없거나 못 받으면 폰 음성으로 */
-  const VB='https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/games/vox/',VV='1';
+  const VB='https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/games/vox2/',VV='2';
   let man=null,manP=null;const ab={},abP={};
   const clean=t=>t.replace(/@clap/g,'').split('|').map(x=>x.trim()).filter(Boolean).join(' ');
   const cacheGet=async u=>{try{if(!window.caches)return null;const c=await caches.open('pang-vox-'+VV);const r=await c.match(u);return r?await r.arrayBuffer():null}catch(e){return null}};
@@ -716,7 +718,7 @@ window.VOX=(()=>{
   function getClip(key){if(ab[key])return Promise.resolve(ab[key]);if(abP[key])return abP[key];
     const u=VB+key+'.ogg?v='+VV;abP[key]=(async()=>{let b=await cacheGet(u);if(!b){const r=await fetch(u);if(!r.ok)throw 0;b=await r.arrayBuffer();cachePut(u,b.slice(0))}ab[key]=b;return b})().catch(()=>{delete abP[key];return null});return abP[key]}
   let pre=false;function preload(){if(pre||!on)return;pre=true;loadMan().then(m=>{if(!m)return;const ks=Object.keys(m.lines||{});let i=0;
-      const next=()=>{if(i>=ks.length)return;const k=ks[i++];getClip(k).finally(()=>setTimeout(next,40))};next();next();next()})}
+      const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:3000}):setTimeout(f,120);const next=()=>{if(i>=ks.length)return;let bz=false;try{bz=G&&G.busy}catch(e){}if(bz){setTimeout(next,400);return}const k=ks[i++];getClip(k).finally(()=>setTimeout(()=>idle(next),150))};idle(next)})}
   function line(k){const t=draw(k);if(!t)return false;if(!on)return false;
     const idx=L[k].l.indexOf(t),key=k+'_'+idx,txt=clean(t),clap=/@clap/.test(t);
     if(man&&man.lines&&man.lines[key]===txt){
@@ -953,8 +955,9 @@ function effect(k,tl){
   if(tl.s==='c'&&!tl.used){const cnt=Array(6).fill(0);G.board.flat().forEach(t=>t&&t.t>=0&&cnt[t.t]++);const best=cnt.indexOf(Math.max(...cnt));G.board.flat().forEach((t,i)=>t&&t.t===best&&out.push(i))}
   return out;
 }
+let shook=false;
 function fx(k,s){
-  SND.fx(s);if((s==='b'||s==='c')&&!RM)boardEl.animate([{transform:'none'},{transform:'translate(-7px,4px)'},{transform:'translate(6px,-5px)'},{transform:'translate(-4px,3px)'},{transform:'none'}],{duration:320});
+  SND.fx(s);if((s==='b'||s==='c')&&!RM&&!shook&&(shook=true))boardEl.animate([{transform:'none'},{transform:'translate(-7px,4px)'},{transform:'translate(6px,-5px)'},{transform:'translate(-4px,3px)'},{transform:'none'}],{duration:320});
   const[r,c]=rc(k),d=document.createElement('div');
   if(s==='h'){d.className='beam';Object.assign(d.style,{left:0,right:0,top:r*S+'px',height:S+'px','--d':'180deg'})}
   else if(s==='v'){d.className='beam';Object.assign(d.style,{top:0,bottom:0,left:c*S+'px',width:S+'px'})}
@@ -987,10 +990,10 @@ async function resolve(a,b,pre){
     }
     for(const k of[...done,...spawn.keys()]){const[r,c]=rc(k);for(const[y,x]of[[r-1,c],[r+1,c],[r,c-1],[r,c+1]])if(y>=0&&x>=0&&y<N&&x<N&&G.board[y][x]&&G.board[y][x].t===-1)hits.add(y*N+x)}
     const thaw=new Set();for(const k of done){const[r,c]=rc(k);for(const[y,x]of[[r-1,c],[r+1,c],[r,c-1],[r,c+1]])if(y>=0&&x>=0&&y<N&&x<N){const t2=G.board[y][x];if(t2&&t2.frz&&!done.has(y*N+x))thaw.add(t2)}}
-    G.combo++;let pts=0,nPart=0,dmg=0;
+    G.combo++;let pts=0,nPart=0,nRing=0,dmg=0;shook=false;
     for(const k of done){const tl=at(k);if(!tl)continue;if(tl.t===-1){hits.add(k);continue}pts+=tl.s?60:20;dmg+=tl.s?2:1;
       if(tl.t>=0)G.goals.forEach(g=>{if(g.k==='collect'&&g.t===tl.t)g.have++});
-      if(tl.t>=0&&!RM&&nPart<90){burst(k,COL[tl.t],tl.s?8:5);nPart+=tl.s?8:5;if(nPart<40||tl.s)ring(k,tl.s?2.2:1)}
+      if(tl.t>=0&&!RM&&nPart<(done.size>20?28:48)){const m=done.size>20?3:tl.s?7:4;burst(k,COL[tl.t],m);nPart+=m;if(nRing<(done.size>20?3:6)&&(nPart<30||tl.s)){ring(k,tl.s?2.2:1);nRing++}}
       tl.el.classList.add('pop');iceHit(k);put(k,null);setTimeout(()=>tl.el.remove(),260)}
     for(const k of hits){const tl=at(k);if(!tl)continue;tl.hp--;iceHit(k);
       if(tl.hp<=0){G.goals.forEach(g=>{if(g.k==='box')g.have++});pts+=50;dmg+=2;tl.el.classList.add('pop');put(k,null);setTimeout(()=>tl.el.remove(),260)}else paint(tl)}
@@ -1576,7 +1579,7 @@ function btResult(r){
   else if(res==='l'){SND.fx('lose');setTimeout(()=>VOX.battle('blose'),700)}
   else{SND.win(1);confetti(60);setTimeout(()=>VOX.battle('bdraw'),400)}
 }
-window.__pangDbg={board:()=>G?G.board.map(r=>r.map(t=>t?(t.t+(t.s||'')+(t.frz?'f':'')):null)):null,state:()=>G?{n:G.n,moves:G.moves,score:G.score,battle:!!G.battle,danger:!!G.danger,over:G.over,busy:G.busy}:null,
+window.__pangDbg={bomb:async(s1,s2)=>{if(!G||G.busy)return false;const n=G.size,a=at(3*n+3),b=at(3*n+4);if(!a||!b)return false;a.s=s1;b.s=s2;if(s1==='c')a.t=-2;if(s2==='c')b.t=-2;paint(a);paint(b);await trySwap(3*n+3,3*n+4);while(G.busy)await new Promise(r=>setTimeout(r,50));return true},board:()=>G?G.board.map(r=>r.map(t=>t?(t.t+(t.s||'')+(t.frz?'f':'')):null)):null,state:()=>G?{n:G.n,moves:G.moves,score:G.score,battle:!!G.battle,danger:!!G.danger,over:G.over,busy:G.busy}:null,
   moves:n=>{if(G&&!G.battle){G.moves=n;hud();dangerCheck()}},win:()=>{if(G&&!G.over&&!G.battle){if(G.boss)G.goals.forEach(g=>g.have=g.need);else G.goals=[];G.busy=true;return win()}},bt:()=>BT&&{phase:BT.phase,room:BT.room},score:v=>{if(G){G.score=v;hud()}},bossAtk:k=>G&&G.boss&&bossAttack(k),boss:()=>G&&G.boss&&{...G.boss,hp:G.goals[0]?G.goals[0].need-G.goals[0].have:0},dmg:v=>{if(G&&G.boss){bossHit(v);hud()}}};
 
 function snap(){window.claude?.hot?.snapshot?.(()=>({view:G?'game':'map',n:G?.n,page}))}
