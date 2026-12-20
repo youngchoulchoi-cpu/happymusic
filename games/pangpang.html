@@ -16,6 +16,12 @@ button{font:inherit;cursor:pointer;border:0;color:inherit}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rk.adm li{align-items:center}.rk.adm .nm{white-space:normal;overflow:visible;text-overflow:clip;min-width:0;flex:1}.rk.adm .nm small{display:block;font-size:12px;opacity:.75;font-weight:600;white-space:normal;line-height:1.35}
+.rk .v.adm{display:flex;gap:6px;flex:none}.rk .v.adm button{padding:6px 10px;font-size:13px;min-height:34px}
+button.bad{background:#ff4f6d!important;color:#fff!important}
+.aform{display:grid;gap:8px;text-align:left}.af{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.af input,.af select{width:55%;font:inherit;padding:8px 10px;border-radius:12px;border:2px solid #c9d6ee;background:#fff;color:#0b1f45}
+.join.adm input{letter-spacing:.3em;text-align:center}
 </style>
 </head>
 <body>
@@ -1154,11 +1160,12 @@ $('#card').addEventListener('click',e=>{const bt=e.target.closest('button');if(!
   if(bt.dataset.buy){buy(bt.dataset.buy);return}
   if(bt.dataset.th){setTheme(bt.dataset.th);return}
   if(bt.dataset.rt){rkTab=bt.dataset.rt;renderRank();return}
+  if(bt.dataset.ae){admEdit(bt.dataset.ae);return}if(bt.dataset.ad){admAskDel(bt.dataset.ad);return}
   const a=bt.dataset.a;if(!a)return;
   if(a==='close'){closeModal();if(G&&!G.over)armHint();if(!G||(G.battle&&G.over))showMap(page)}
   if(a==='map'){closeModal();showMap()}if(a==='retry'){const wasLose=G&&G.over&&!goalsDone();startLevel(G.n);if(wasLose)setTimeout(()=>VOX.retry(),500)}if(a==='next')startLevel(G.n+1);
   if(a==='shop')openShop();if(a==='help')openHelp();
-  if(a==='rkre')openRank();if(a==='bq')btGo('quick');if(a==='bc')btGo('create');if(a==='bj')btGo('join');
+  if(a==='close')ADM=null;if(a==='rkre')openRank();if(a==='adm')admLogin();if(a==='alog')admDoLogin();if(a==='aadd')admEdit('');if(a==='asave')admSave();if(a==='alist')renderAdm();if(a==='adel')admDel();if(a==='aback'){ADM=null;openRank()}if(a==='bq')btGo('quick');if(a==='bc')btGo('create');if(a==='bj')btGo('join');
   if(a==='bcancel'){btLeave();if(G&&G.battle)showMap();openLobby()}if(a==='bexit'){btLeave();BT=null;closeModal();showMap()}if(a==='bagain'){const k=BT&&BT.kind==='create'?'create':'quick';BT=null;if(G&&G.battle)showMap();btGo(k)}if(a==='blobby'){BT=null;openLobby()}
   if(a==='cont'||a==='buycont'){if(a==='cont')prog.items.moves--;else prog.coins-=ITEMS.moves.price;save();
     closeModal();G.over=false;G.busy=false;G.moves+=5;SND.mode('game');SND.fx('special');hud();renderItems();armHint();toast('이동 +5! 힘내요');G.dLast=null;G.wasDanger=true;VOX.more();setTimeout(dangerCheck,50)}});
@@ -1428,7 +1435,7 @@ function auth(){
     const N=net();let me=null,err='';$('#gMsg').textContent='확인 중…';
     if(N&&typeof N.me==='function'){try{me=await N.me()}catch(e){err=e&&e.code==='offline'?'인터넷 연결을 확인해 주세요':''}}
     else err='해피뮤직 앱 안에서 해피톡에 로그인하면 플레이할 수 있어요';
-    if(me&&me.nick){ME={id:me.id,nick:String(me.nick)};$('#gate').hidden=true;$('#who').hidden=false;$('#who').textContent='🙂 '+ME.nick;return true}
+    if(me&&me.nick){ME={id:me.id,nick:String(me.nick),role:me.role||''};$('#gate').hidden=true;$('#who').hidden=false;$('#who').textContent='🙂 '+ME.nick;return true}
     ME=null;$('#who').hidden=true;if(G)showMap();showGate(err);return false;
   })().finally(()=>{authing=null});
   return authing;
@@ -1459,8 +1466,50 @@ function renderRank(loading){
     if(!list)list='<li><span class="nm">아직 아무도 없어요. 1등의 주인공이 되어 보세요!</span></li>';
   }
   const msg=loading||rkErr;
-  modal(`<h2>🏆 랭킹</h2><div class="tabs" role="tablist"><button data-rt="stage" role="tab" aria-selected="${st}" class="${st?'on':''}">스테이지 랭킹</button><button data-rt="battle" role="tab" aria-selected="${!st}" class="${st?'':'on'}">대결 랭킹</button></div>${msg?`<p class="${rkErr&&!loading?'err':''}">${esc(msg)}</p>`:''}${D?`<div class="mine">${mine}</div><ol class="rk">${list}</ol>`:''}<div class="row" style="margin-top:12px"><button data-a="rkre">새로고침</button><button class="go" data-a="close">닫기</button></div>`);
+  modal(`<h2>🏆 랭킹</h2><div class="tabs" role="tablist"><button data-rt="stage" role="tab" aria-selected="${st}" class="${st?'on':''}">스테이지 랭킹</button><button data-rt="battle" role="tab" aria-selected="${!st}" class="${st?'':'on'}">대결 랭킹</button></div>${msg?`<p class="${rkErr&&!loading?'err':''}">${esc(msg)}</p>`:''}${D?`<div class="mine">${mine}</div><ol class="rk">${list}</ol>`:''}<div class="row" style="margin-top:12px"><button data-a="rkre">새로고침</button>${ME&&ME.role==='admin'?'<button data-a="adm">🔧 관리</button>':''}<button class="go" data-a="close">닫기</button></div>`);
   const me=$('#card .rk li.me');if(me)me.scrollIntoView({block:'nearest'});
+}
+
+/* ---------- 랭킹 관리 (해피톡 관리자 + 비밀번호). 비밀번호는 서버에 암호화(bcrypt)로만 있고 여기엔 저장하지 않음 ---------- */
+let ADM=null;
+const admErr=c=>({bad_pw:'비밀번호가 틀렸어요.',locked:'비밀번호를 5번 틀려서 15분 동안 잠겼어요.',not_admin:'해피톡 관리자만 할 수 있어요.',not_member:'해피톡에 로그인해 주세요.',no_user:'그 회원을 찾을 수 없어요.',range:'숫자가 너무 커요. 다시 확인해 주세요.'})[c]||'잠시 후 다시 해 주세요.';
+function admLogin(msg){
+  if(!ME||ME.role!=='admin'){toast('해피톡 관리자만 할 수 있어요');return}
+  modal(`<h2>🔧 랭킹 관리</h2><p>관리자 비밀번호를 넣어 주세요.</p>${msg?`<p class="err">${esc(msg)}</p>`:''}<div class="join adm"><input id="apw" type="password" inputmode="numeric" maxlength="64" placeholder="비밀번호" aria-label="관리자 비밀번호" autocomplete="off"><button class="go" data-a="alog">확인</button></div><div class="row" style="margin-top:12px"><button data-a="aback">← 랭킹</button></div>`);
+  const i=$('#apw');i.addEventListener('keydown',e=>{if(e.key==='Enter')admDoLogin()});setTimeout(()=>{try{i.focus()}catch(e){}},50);
+}
+async function admCall(fn,...a){const N=net();if(!N||!N.adm)throw Object.assign(new Error('offline'),{code:'offline'});const r=await N.adm[fn](...a);if(!r||!r.ok)throw Object.assign(new Error((r&&r.err)||'error'),{code:(r&&r.err)||'error'});return r}
+async function admDoLogin(){
+  const i=$('#apw'),pw=i?i.value:'';if(!pw)return;const b=$('#card [data-a=alog]');if(b)b.disabled=true;
+  try{const r=await admCall('list',pw);ADM={pw,list:r.list||[],members:r.members||[]};renderAdm()}
+  catch(e){ADM=null;admLogin(e.code==='offline'?'인터넷 연결을 확인해 주세요.':admErr(e.code))}
+}
+async function admReload(msg){try{const r=await admCall('list',ADM.pw);ADM.list=r.list||[];ADM.members=r.members||[];renderAdm(msg)}catch(e){if(e.code==='bad_pw'||e.code==='locked'){ADM=null;admLogin(admErr(e.code))}else renderAdm(admErr(e.code))}}
+function renderAdm(msg){
+  if(!ADM)return admLogin();
+  const rows=ADM.list.map((r,i)=>`<li><span class="no">${i+1}</span><span class="nm">${esc(r.nick)}<small>스테이지 ${r.max_stage|0} · ★${r.stars|0} · 최고 ${(+r.best||0).toLocaleString()} · ${r.wins|0}승 ${r.losses|0}패 ${r.draws|0}무</small></span><span class="v adm"><button data-ae="${esc(r.id)}" aria-label="${esc(r.nick)} 수정">수정</button><button data-ad="${esc(r.id)}" class="bad" aria-label="${esc(r.nick)} 삭제">삭제</button></span></li>`).join('')||'<li><span class="nm">랭킹 기록이 없어요.</span></li>';
+  modal(`<h2>🔧 랭킹 관리</h2>${msg?`<p>${esc(msg)}</p>`:''}<ol class="rk adm">${rows}</ol><div class="row" style="margin-top:12px">${ADM.members.length?'<button class="go" data-a="aadd">＋ 추가</button>':''}<button data-a="aback">← 랭킹</button><button data-a="close">닫기</button></div>`);
+}
+function admEdit(id){
+  if(!ADM)return admLogin();const r=id?ADM.list.find(x=>x.id===id):null;if(id&&!r)return renderAdm();
+  const v=(k,d)=>r?(+r[k]||0):d;
+  const who=r?`<b>${esc(r.nick)}</b><input type="hidden" id="auid" value="${esc(r.id)}">`:`<select id="auid" aria-label="회원 선택">${ADM.members.map(m=>`<option value="${esc(m.id)}">${esc(m.nick)}</option>`).join('')}</select>`;
+  const f=(k,l,d)=>`<label class="af"><span>${l}</span><input id="a_${k}" type="number" inputmode="numeric" min="0" step="1" value="${v(k,d)}"></label>`;
+  modal(`<h2>${r?'✏️ 기록 수정':'＋ 기록 추가'}</h2><div class="aform"><label class="af"><span>회원</span>${who}</label>${f('max_stage','최고 스테이지',1)}${f('stars','별 개수',0)}${f('best','최고 점수',0)}${f('wins','대결 승',0)}${f('losses','대결 패',0)}${f('draws','대결 무',0)}</div><div class="row" style="margin-top:12px"><button class="go" data-a="asave">저장</button><button data-a="alist">취소</button></div>`);
+}
+async function admSave(){
+  const g=k=>Math.max(0,Math.floor(+($('#a_'+k)||{}).value||0)),uid=($('#auid')||{}).value;if(!uid)return;
+  const b=$('#card [data-a=asave]');if(b)b.disabled=true;
+  try{await admCall('set',ADM.pw,uid,g('max_stage'),g('stars'),g('best'),g('wins'),g('losses'),g('draws'));toast('저장했어요');admReload('저장했어요.')}
+  catch(e){if(b)b.disabled=false;if(e.code==='bad_pw'||e.code==='locked'){ADM=null;return admLogin(admErr(e.code))}toast(admErr(e.code))}
+}
+let admDelId='';
+function admAskDel(id){const r=ADM&&ADM.list.find(x=>x.id===id);if(!r)return;admDelId=id;
+  modal(`<h2>🗑️ 기록 삭제</h2><p><b>${esc(r.nick)}</b> 님의 랭킹 기록을 지울까요?<br>지우면 되돌릴 수 없어요.</p><div class="row" style="margin-top:12px"><button class="bad go" data-a="adel">삭제</button><button data-a="alist">취소</button></div>`)}
+async function admDel(){
+  const b=$('#card [data-a=adel]');if(b)b.disabled=true;
+  try{await admCall('del',ADM.pw,admDelId);toast('삭제했어요');admReload('삭제했어요.')}
+  catch(e){if(e.code==='bad_pw'||e.code==='locked'){ADM=null;return admLogin(admErr(e.code))}toast(admErr(e.code));renderAdm()}
 }
 /* ---------- 1:1 대결 (60초 타임어택, 같은 보드) ---------- */
 let BT=null;
