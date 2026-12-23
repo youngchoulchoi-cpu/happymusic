@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>해피뮤직</title>
 <link rel="icon" href="data:,">
-<script>try{var tp=JSON.parse(localStorage.getItem('tt2_theme')||'"system"'),A=window.Android,dk=tp==='dark'||(tp==='system'&&(A&&A.isNight?A.isNight():matchMedia('(prefers-color-scheme: dark)').matches));document.documentElement.dataset.theme=dk?'dark':'light';var g=function(k){return localStorage.getItem('tt2_'+k)};if(A&&A.saveWeb&&g('onboarded')&&g('updAuto')!=='false')document.documentElement.classList.add('chk')}catch(e){}</script>
+<script>try{if(localStorage.getItem('tt2_fastC')==='1')document.documentElement.classList.add('fast')}catch(e){}try{var tp=JSON.parse(localStorage.getItem('tt2_theme')||'"system"'),A=window.Android,dk=tp==='dark'||(tp==='system'&&(A&&A.isNight?A.isNight():matchMedia('(prefers-color-scheme: dark)').matches));document.documentElement.dataset.theme=dk?'dark':'light';var g=function(k){return localStorage.getItem('tt2_'+k)};if(A&&A.saveWeb&&g('onboarded')&&g('updAuto')!=='false')document.documentElement.classList.add('chk')}catch(e){}</script>
 <script>try{if(localStorage.getItem('tt2_font')==='"happy"'||localStorage.getItem('tt2_font')==='happy'){document.documentElement.classList.add('font-happy');var oc=null;try{oc=JSON.parse(localStorage.getItem('tt2_fontCss')||'null')}catch(e){}if(navigator.onLine===false&&oc)document.write('<style id="hmFontLink">'+oc+'</style>');else document.write('<link id="hmFontLink" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">')}}catch(e){}</script>
 <style>
 /* VOICE: calm, soft, personal — a phone music app that greets you by name
@@ -204,7 +204,7 @@ h2{font-size:28px;font-weight:800;margin:0;letter-spacing:-.02em}
 .sel{width:100%;height:52px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px var(--ff);padding:0 44px 0 16px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 22px) 23px,calc(100% - 16px) 23px;background-size:6px 6px;background-repeat:no-repeat}
 .sel option{color:#111;background:#fff}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:18px;background:var(--soft)}
-#secBox .secRow{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0;border-radius:18px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:inherit;color:var(--ink)}#secBox .secRow div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}#secBox .secRow b{font-size:15px}#secBox .secRow div span{font-size:12.5px;color:var(--mute);font-weight:400;line-height:1.4}.secIc{font-size:22px;flex:none}#secBox .secRow .sw{flex:none}
+.secF .secRow{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:0;border-radius:18px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:inherit;color:var(--ink)}.secF .secRow div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.secF .secRow b{font-size:15px}.secF .secRow div span{font-size:12.5px;color:var(--mute);font-weight:400;line-height:1.4}.secIc{font-size:22px;flex:none}.secF .secRow .sw{flex:none}
 #fontPhone{display:grid;gap:6px;margin-top:8px}#fontPhone[hidden]{display:none}.fOpt{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:left;font-size:15px}.fOpt.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}.fOpt small{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
 .seg button{height:48px;border-radius:14px;font-size:14px;font-weight:700;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px}
 .seg button svg{width:18px;height:18px;fill:currentColor}
@@ -1307,6 +1307,17 @@ html.lab-no-tools .duo:has(#playerCard){display:none}
 .viaSeg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:16px;background:var(--soft2,rgba(127,127,127,.1))}
 .viaSeg button{height:40px;border:0;border-radius:12px;background:transparent;color:var(--sub);font:700 14px inherit;font-family:inherit;cursor:pointer}
 .viaSeg button.on{background:var(--blue);color:#fff}
+/* 빠른 모드: 흐림·그림자·장식 움직임을 빼고 가볍게 */
+html.fast *,html.fast *::before,html.fast *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important}
+html.fast .bg i,html.fast #wave,html.fast #bars{display:none!important}
+html.fast .glass,html.fast .gi img,html.fast .fc img,html.fast .pcov,html.fast .fc,html.fast .row img{box-shadow:none!important}
+html.fast .fc,html.fast .fc img{-webkit-box-reflect:unset!important;filter:none!important}
+html.fast .fc{transform:scale(.95)}
+html.fast .eq i,html.fast .bars i,html.fast .wMusic img,html.fast .vinyl{animation:none!important}
+html.fast{--glass:rgba(255,255,255,.96);--sheet:#f4f5fa;--sheet2:#f2f3f8}html.fast[data-theme=dark]{--glass:#1c1f2a;--sheet:#15171f;--sheet2:#12141b}
+#lBody>.row,#sres>.row{content-visibility:auto;contain-intrinsic-size:auto 68px}
+.lockW{display:flex;gap:6px;flex-wrap:wrap;margin:8px 2px 0}.lockW button{padding:8px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13.5px;min-height:38px}.lockW button.on{background:var(--blue);color:#fff;border-color:transparent}
+#hmBox .secRow+.hint{margin:6px 4px 10px}#hmBox .secRow{margin-top:8px!important}#hmBox .secRow:first-child{margin-top:0!important}
 </style>
 </head>
 <body class="paused">
@@ -1475,7 +1486,15 @@ html.lab-no-tools .duo:has(#playerCard){display:none}
       <input type="file" id="fontFileIn" accept=".ttf,.otf,.ttc,font/ttf,font/otf,application/x-font-ttf,application/octet-stream" hidden>
       <p class="hint" id="fontHint"></p>
     </div>
-    <div class="field" id="secBox" hidden>
+    <div class="field secF" id="hmBox" hidden>
+      <label class="secRow"><span class="secIc">👆</span><div><b data-i18n="lkT">지문으로 열기</b><span data-i18n="lkD">켜면 해피뮤직을 열 때 지문(또는 폰 잠금 비밀번호)을 확인해요</span></div><input type="checkbox" role="switch" class="sw" id="lkSw" aria-label="지문으로 열기"></label>
+      <div class="lockW" id="lkW" role="radiogroup" hidden></div>
+      <p class="hint" id="lkHint" hidden></p>
+      <label class="secRow"><span class="secIc">⚡</span><div><b data-i18n="faT">빠른 모드</b><span data-i18n="faD">오래된 폰이나 느린 폰에서 켜세요. 흐림·움직임 효과를 줄이고 가볍게 움직여요</span></div><input type="checkbox" role="switch" class="sw" id="faSw" aria-label="빠른 모드"></label>
+      <p class="hint" id="faHint" hidden></p>
+      <div id="crBox" hidden><p class="hint" id="crT"></p><div class="lockW"><button type="button" id="crCopy" data-i18n="crCopy">오류 내용 복사</button><button type="button" id="crClr" data-i18n="crClr">지우기</button></div></div>
+    </div>
+    <div class="field secF" id="secBox" hidden>
       <label class="secRow"><span class="secIc">🛡️</span><div><b data-i18n="secT">캡처·녹화 방지</b><span data-i18n="secD">켜면 해피뮤직 화면을 스크린샷·화면 녹화로 저장할 수 없어요 (최근 앱 화면도 가려짐)</span></div><input type="checkbox" role="switch" class="sw" id="secSw" aria-label="캡처·녹화 방지"></label>
       <p class="hint" id="secHint" hidden></p>
     </div>
@@ -2020,6 +2039,13 @@ supRel:X13('이것도 찾으셨나요?','Related'),supHelp:X13('도움이 됐나
 supA_settings:X13('설정 열기','Open Settings'),supA_update:X13('업데이트 확인','Check for updates'),supA_labs:X13('실험실 열기','Open Labs'),supA_talk:X13('해피톡 열기','Open HappyTalk'),supA_admin:X13('관리자에게 문의','Ask the admin'),
 tkQueued:X13('오프라인이라 보관했어요. 인터넷이 연결되면 자동으로 보내요','Saved offline — it’ll send automatically when you’re back online'),tkWait:X13('대기','waiting'),tkSentQ:X13('보관했던 메시지 {n}개를 보냈어요','Sent {n} saved messages'),tkOff:X13('📴 오프라인 · 저장된 대화','📴 Offline · saved chats'),sysT:X13('설정 바로가기','Settings shortcuts'),sysAll:X13('모두 보기','See all'),sysQ:X13('설정 검색','Search settings'),sysNone:X13('찾는 설정이 없어요','No matching settings'),sysSubA:X13('휴대폰 설정을 바로 열어요','Open phone settings directly'),sysSubG:X13('휴대폰 · 갤럭시 설정을 바로 열어요','Open phone & Galaxy settings directly'),sysSubW:X13('Windows 설정을 바로 열어요','Open Windows settings directly'),sysPcOld:X13('Windows 설정 바로가기는 PC 앱 2.1부터 쓸 수 있어요. 업데이트해 주세요','Windows settings shortcuts need PC app 2.1. Please update'),sysFail:X13('이 휴대폰에서는 [{n}] 화면을 바로 열 수 없어 설정을 열었어요','Couldn’t open [{n}] directly on this device, so Settings was opened'),sysSecTop:X13('자주 쓰는 설정','Quick'),sysI_upd:X13('소프트웨어 업데이트','Software update'),sysI_all:X13('전체 설정','All settings'),sysI_me:X13('해피뮤직 앱 정보','HappyMusic app info'),sysSecNet:X13('연결','Connections'),wsysSecNet:X13('네트워크 · 장치','Network & devices'),wsysSecTop:X13('자주 쓰는 설정','Quick'),wsysSecSys:X13('시스템','System'),wsysSecPers:X13('개인 설정','Personalization'),wsysSecSec:X13('보안 · 개인정보','Security & privacy'),wsysSecEtc:X13('게임 · 개발','Gaming & developer'),sysI_wifi:X13('Wi-Fi','Wi-Fi'),sysI_bt:X13('블루투스','Bluetooth'),sysI_mob:X13('모바일 네트워크','Mobile network'),sysI_data:X13('데이터 사용량','Data usage'),sysI_air:X13('비행기 모드','Airplane mode'),sysI_hot:X13('핫스팟 · 테더링','Hotspot & tethering'),sysI_nfc:X13('NFC · 결제','NFC & payment'),sysI_vpn:X13('VPN','VPN'),sysI_cast:X13('화면 전송','Cast'),sysSecDisp:X13('화면 · 소리','Display & sound'),sysI_disp:X13('디스플레이','Display'),sysI_night:X13('야간 모드 · 눈 보호','Night light / eye comfort'),sysI_wall:X13('전체 설정','All settings'),sysI_dream:X13('화면 보호기','Screen saver'),sysI_sound:X13('소리 · 진동','Sound & vibration'),sysI_zen:X13('방해 금지','Do not disturb'),sysI_noti:X13('알림','Notifications'),sysSecBat:X13('배터리 · 저장공간','Battery & storage'),sysI_bat:X13('배터리 사용량','Battery usage'),sysI_save:X13('절전 모드','Battery saver'),sysI_opt:X13('배터리 최적화','Battery optimization'),sysI_stor:X13('저장공간','Storage'),sysSecApps:X13('애플리케이션','Apps'),wsysSecApps:X13('앱 · 계정','Apps & accounts'),sysI_apps:X13('앱 관리','Apps'),sysI_def:X13('기본 앱','Default apps'),sysI_usage:X13('사용 정보 접근','Usage access'),sysI_over:X13('다른 앱 위에 표시','Display over other apps'),sysI_unk:X13('알 수 없는 앱 설치','Install unknown apps'),sysSecSec:X13('보안 · 개인정보','Security & privacy'),sysI_sec:X13('보안','Security'),sysI_priv:X13('개인정보 보호','Privacy'),sysI_loc:X13('위치','Location'),sysI_bio:X13('지문 · 얼굴 인식','Fingerprint & face'),sysI_acc:X13('계정 · 백업','Accounts & backup'),sysSecGen:X13('일반','General'),sysI_lang:X13('언어','Language'),sysI_kbd:X13('키보드','Keyboard'),sysI_date:X13('날짜 · 시간','Date & time'),sysI_a11y:X13('접근성','Accessibility'),sysI_cap:X13('자막','Captions'),sysI_print:X13('인쇄','Printing'),sysI_dev:X13('개발자 옵션','Developer options'),sysI_about:X13('휴대전화 정보','About phone'),sysSecGal:X13('갤럭시 전용','Galaxy only'),sysI_gupd:X13('갤럭시 소프트웨어 업데이트','Galaxy software update'),sysI_gcare:X13('디바이스 케어','Device care'),sysI_gmem:X13('Samsung Members (진단)','Samsung Members'),sysI_gstore:X13('Galaxy Store','Galaxy Store'),sysI_glock:X13('Good Lock','Good Lock'),sysI_gfold:X13('보안 폴더','Secure Folder'),sysI_gsw:X13('Smart Switch','Smart Switch'),sysI_grt:X13('모드 및 루틴','Modes and Routines'),sysI_gst:X13('SmartThings','SmartThings'),sysI_gfind:X13('내 디바이스 찾기','Find My Mobile'),sysI_ghealth:X13('Samsung Health','Samsung Health'),sysI_gwallet:X13('Samsung Wallet','Samsung Wallet'),sysI_gdex:X13('Samsung DeX','Samsung DeX'),sysI_wupd:X13('Windows 업데이트','Windows Update'),sysI_wabout:X13('시스템 정보','About'),sysI_wnet:X13('네트워크 상태','Network status'),sysI_wwifi:X13('Wi-Fi','Wi-Fi'),sysI_weth:X13('이더넷','Ethernet'),sysI_wair:X13('비행기 모드','Airplane mode'),sysI_wvpn:X13('VPN','VPN'),sysI_whot:X13('모바일 핫스팟','Mobile hotspot'),sysI_wproxy:X13('프록시','Proxy'),sysI_wbt:X13('블루투스 · 장치','Bluetooth & devices'),sysI_wprn:X13('프린터','Printers'),sysI_wmouse:X13('마우스 · 터치패드','Mouse & touchpad'),sysI_wtype:X13('입력','Typing'),sysI_wphone:X13('휴대폰 연결','Phone link'),sysI_wauto:X13('자동 실행','AutoPlay'),sysSecSys:X13('시스템','System'),sysI_wdisp:X13('디스플레이','Display'),sysI_wnight:X13('야간 모드','Night light'),sysI_wsound:X13('소리','Sound'),sysI_wsdev:X13('소리 장치','Sound devices'),sysI_wnoti:X13('알림','Notifications'),sysI_wfocus:X13('방해 금지 · 집중','Do not disturb / focus'),sysI_wpower:X13('전원 · 배터리','Power & battery'),sysI_wbsave:X13('배터리 절약','Battery saver'),sysI_wstor:X13('저장소','Storage'),sysI_wclip:X13('클립보드','Clipboard'),sysI_wmulti:X13('멀티태스킹','Multitasking'),sysI_wrdp:X13('원격 데스크톱','Remote desktop'),sysI_wtrbl:X13('문제 해결','Troubleshoot'),sysI_wrec:X13('복구','Recovery'),sysSecPers:X13('개인 설정','Personalization'),sysI_wpers:X13('개인 설정','Personalization'),sysI_wbg:X13('배경','Background'),sysI_wcol:X13('색','Colors'),sysI_wlock:X13('잠금 화면','Lock screen'),sysI_wtheme:X13('테마','Themes'),sysI_wstart:X13('시작 메뉴','Start'),sysI_wtask:X13('작업 표시줄','Taskbar'),sysI_wfont:X13('글꼴','Fonts'),sysI_wapps:X13('설치된 앱','Installed apps'),sysI_wdef:X13('기본 앱','Default apps'),sysI_wstartup:X13('시작 프로그램','Startup apps'),sysI_wopt:X13('선택적 기능','Optional features'),sysI_wacc:X13('계정 정보','Your info'),sysI_wsign:X13('로그인 옵션','Sign-in options'),sysI_wdate:X13('날짜 · 시간','Date & time'),sysI_wlang:X13('언어 · 지역','Language & region'),sysI_wdef2:X13('Windows 보안','Windows Security'),sysI_wpriv:X13('개인정보','Privacy'),sysI_wloc:X13('위치','Location'),sysI_wmic:X13('마이크 권한','Microphone'),sysI_wcam:X13('카메라 권한','Camera'),sysI_wa11y:X13('접근성','Accessibility'),sysSecEtc:X13('게임 · 개발','Gaming & developer'),sysI_wgame:X13('게임 모드','Game Mode'),sysI_wbar:X13('Xbox Game Bar','Xbox Game Bar'),sysI_wdev:X13('개발자 설정','For developers'),offUpd:X13('인터넷에 연결되어 있지 않아요. 연결되면 다시 확인해 주세요','You’re offline. Check again when you’re connected'),offWeb:X13('인터넷에 연결되어 있지 않아 웹 페이지가 열리지 않을 수 있어요','You’re offline, so web pages may not load'),offNow:X13('오프라인이에요. 음악 재생 · 보관함 · 재생목록은 그대로 쓸 수 있어요','You’re offline. Playback, library and playlists still work'),supNoTalk:X13('해피톡이 꺼져 있어요. 실험실에서 켜 주세요','HappyTalk is off. Turn it on in Labs'),tkInvTextT:X13('💬 {n}님이 해피톡에 초대했어요!\n\n초대 코드: {c}\n\n① 안드로이드 앱 받기: {a}\n② 설치 후 가입에서 코드를 입력하세요\n📱 이미 설치했다면: {l}','💬 {n} invited you to HappyTalk!\n\nInvite code: {c}\n\n1) Get the Android app: {a}\n2) Sign up and enter the code\n📱 Already installed: {l}'),supLogin:X13('해피톡에 로그인하면 관리자에게 문의할 수 있어요','Sign in to HappyTalk to contact the admin'),
 supIsAdmin:X13('관리자 계정이에요. 회원들의 문의는 해피톡 대화 목록에 [고객지원 문의]로 들어와요','You are the admin. Member questions arrive in your HappyTalk chats as [Support]'),supNoAdmin:X13('관리자를 찾지 못했어요','Couldn’t find the admin'),supPre:X13('[고객지원 문의] ','[Support] ')});
+Object.assign(I18N.T,{lkT:X13('지문으로 열기','Open with fingerprint'),lkD:X13('켜면 해피뮤직을 열 때 지문(또는 폰 잠금 비밀번호)을 확인해요','Ask for your fingerprint (or screen lock) when HappyMusic opens'),
+ lk0:X13('바로','Right away'),lk60:X13('1분 뒤','After 1 min'),lk300:X13('5분 뒤','After 5 min'),lkWait:X13('나갔다 오면 다시 잠그기','Lock again after leaving'),
+ lkNone:X13('먼저 폰 설정에서 화면 잠금(지문·비밀번호·패턴)을 만들어 주세요.','Set up a screen lock in your phone settings first.'),lkPin:X13('이 폰에는 등록된 지문이 없어서 폰 잠금 비밀번호로 열어요. 지문을 쓰려면 폰 설정에서 지문을 등록하세요.','No fingerprint is enrolled, so your screen lock will be used.'),
+ lkOld:X13('앱 5.34부터 쓸 수 있어요. 앱을 업데이트해 주세요.','Needs app 5.34. Please update the app.'),lkOn:X13('지문 잠금을 켰어요','Fingerprint lock on'),lkOff:X13('지문 잠금을 껐어요','Fingerprint lock off'),lkFail:X13('확인하지 못해서 켜지 않았어요','Not confirmed — lock stays off'),
+ faT:X13('빠른 모드','Fast mode'),faD:X13('오래된 폰이나 느린 폰에서 켜세요. 흐림·움직임 효과를 줄이고 가볍게 움직여요','For old or slow phones: fewer effects, lighter and faster'),
+ faAuto:X13('이 폰은 사양을 보고 자동으로 켰어요. 끄고 싶으면 꺼도 돼요.','Turned on automatically for this phone. You can turn it off.'),faOn:X13('빠른 모드를 켰어요','Fast mode on'),faOff:X13('빠른 모드를 껐어요','Fast mode off'),
+ crT:X13('⚠️ 지난번에 앱이 갑자기 꺼졌어요. 아래 내용을 복사해서 보내 주시면 고치는 데 도움이 돼요.','⚠️ The app closed unexpectedly last time. Copy the details to report it.'),crCopy:X13('오류 내용 복사','Copy details'),crClr:X13('지우기','Clear')});
 Object.assign(I18N.T,{secT:X13('캡처·녹화 방지','Block screenshots & recording'),secD:X13('켜면 해피뮤직 화면을 스크린샷·화면 녹화로 저장할 수 없어요 (최근 앱 화면도 가려짐)','When on, HappyMusic screens can’t be captured or recorded (also hidden in Recent apps)'),secOld:X13('앱을 5.9.1로 업데이트하면 쓸 수 있어요','Update the app to 5.9.1 to use this'),secOn:X13('캡처·녹화 방지를 켰어요','Screenshot & recording blocked'),secOff:X13('캡처·녹화 방지를 껐어요','Screenshot & recording allowed')});
 Object.assign(I18N.T,{fontL:X13('글씨체','Font'),fSystem:X13('시스템','System'),fHappy:X13('해피뮤직','HappyMusic'),fPhone:X13('폰 글씨체','Phone font'),
 fHintSys:X13('기기 기본 글씨체를 써요','Uses the device default font'),fHintHappy:X13('해피뮤직 전용 글씨체 (처음 한 번 인터넷에서 받아와요)','HappyMusic font (downloaded once)'),
@@ -2253,7 +2279,13 @@ const idbS=(store,mode,fn)=>new Promise(res=>{if(!db)return res(null);try{const 
 const idb=(mode,fn)=>idbS('files',mode,fn);
 
 let nick=LS.get('nick',''),hiddenDemos=LS.get('hidden',[]),stats=LS.get('stats',{}),devHidden=new Set(LS.get('devHidden',[]));
-const AND=window.Android||null;const APP_MODE=(()=>{try{const d=document.documentElement.dataset.app;if(d)localStorage.setItem('hm_app',d);return localStorage.getItem('hm_app')||''}catch(e){return ''}})();const APP_TALK=APP_MODE==='talk',APP_CLN=APP_MODE==='cleaner',APP_SOLO=APP_TALK||APP_CLN;if(APP_TALK)document.documentElement.classList.add('app-talk');if(APP_CLN)document.documentElement.classList.add('app-cln');const IS_PC=!!(AND&&AND.platform==='pc');if(IS_PC)document.documentElement.classList.add('pc');
+const AND=window.Android||null;
+/* 빠른 모드: 오래되거나 사양이 낮은 기기는 자동으로 켜지고, 설정에서 껐다 켤 수 있어요 */
+const SPEC=(()=>{const r={low:false,mem:0,gone:0,sdk:0};try{if(AND&&AND.sdk)r.sdk=+AND.sdk()||0;if(AND&&typeof AND.spec==='function'){const a=String(AND.spec()).split(',');r.low=a[0]==='1'||a[0]==='true';r.mem=+a[1]||0;r.gone=+a[2]||0}}catch(e){}return r})();
+const fastAuto=()=>!!AND&&AND.platform!=='pc'&&(SPEC.low||SPEC.gone>0||(SPEC.mem>0&&SPEC.mem<3600)||(SPEC.sdk>0&&SPEC.sdk<=28)||(!SPEC.mem&&(navigator.deviceMemory||8)<=2)||(navigator.hardwareConcurrency||8)<=4);
+let FAST=(()=>{const v=LS.get('fast',null);return v===null?fastAuto():!!v})();
+const fastCls=()=>{document.documentElement.classList.toggle('fast',FAST);try{localStorage.setItem('tt2_fastC',FAST?'1':'')}catch(e){}};fastCls();
+const APP_MODE=(()=>{try{const d=document.documentElement.dataset.app;if(d)localStorage.setItem('hm_app',d);return localStorage.getItem('hm_app')||''}catch(e){return ''}})();const APP_TALK=APP_MODE==='talk',APP_CLN=APP_MODE==='cleaner',APP_SOLO=APP_TALK||APP_CLN;if(APP_TALK)document.documentElement.classList.add('app-talk');if(APP_CLN)document.documentElement.classList.add('app-cln');const IS_PC=!!(AND&&AND.platform==='pc');if(IS_PC)document.documentElement.classList.add('pc');
 const st=id=>stats[id]||(stats[id]={p:0,l:0,f:0});
 let saveT;const saveStats=()=>{clearTimeout(saveT);saveT=setTimeout(()=>LS.set('stats',stats),300)};
 
@@ -2261,42 +2293,54 @@ let tracks=[];
 const byId=id=>tracks.find(t=>t.id===id);
 
 /* ---------- 커버 ---------- */
-const covCache={};
+/* 그림 보관함: 오래 안 쓴 것부터 버려서 메모리가 넘치지 않게 */
+class LRU extends Map{constructor(n){super();this.n=n}get(k){const v=super.get(k);if(v!==undefined&&super.size>this.n/2){super.delete(k);super.set(k,v)}return v}
+  set(k,v){super.delete(k);super.set(k,v);while(super.size>this.n)super.delete(super.keys().next().value);return this}}
+const covCache=new LRU(FAST?80:240);
+/* 흐림(blur) 대신 부드러운 원 번짐: 모양은 비슷하고 훨씬 빨라요 */
+function glow(x,cx,cy,r,h,s,l,a){const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,`hsla(${h},${s}%,${l}%,${a})`);g.addColorStop(.45,`hsla(${h},${s}%,${l}%,${a*.72})`);g.addColorStop(1,`hsla(${h},${s}%,${l}%,0)`);x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
+function svgCover(t){
+  let h=0;for(const ch of (t.album||'')+t.title)h=(h*31+ch.charCodeAt(0))>>>0;const a=h%360,b=(a+60+(h>>9)%120)%360,cx=80+(h>>4)%160,cy=60+(h>>12)%140;
+  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="hsl(${a},70%,64%)"/><stop offset="1" stop-color="hsl(${b},60%,36%)"/></linearGradient></defs><rect width="320" height="320" fill="url(#g)"/><g fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="2"><circle cx="${cx}" cy="${cy}" r="30"/><circle cx="${cx}" cy="${cy}" r="66"/><circle cx="${cx}" cy="${cy}" r="102"/></g><text x="22" y="292" font-family="sans-serif" font-weight="700" font-size="26" fill="#fff" fill-opacity=".94">${esc(String(t.title||'').slice(0,11))}</text></svg>`)}
 function genCover(t){
-  if(covCache[t.id])return covCache[t.id];
+  const k=t.id+'|'+t.title,hit=covCache.get(k);if(hit)return hit;
+  if(FAST){const u=svgCover(t);covCache.set(k,u);return u}
   const c=document.createElement('canvas');c.width=c.height=320;const x=c.getContext('2d');
   let h=0;for(const ch of (t.album||'')+t.title)h=(h*31+ch.charCodeAt(0))>>>0;
   const r=()=>((h=(Math.imul(h,1103515245)+12345)>>>0)/4294967296);
   const a=Math.floor(r()*360),b=a+60+Math.floor(r()*120);
   const g=x.createLinearGradient(0,0,320,320);g.addColorStop(0,`hsl(${a},70%,64%)`);g.addColorStop(1,`hsl(${b},60%,36%)`);
   x.fillStyle=g;x.fillRect(0,0,320,320);
-  x.filter='blur(30px)';
-  for(let i=0;i<4;i++){x.fillStyle=`hsla(${a+Math.floor(r()*160)},90%,${55+Math.floor(r()*25)}%,.75)`;x.beginPath();x.arc(r()*320,r()*320,50+r()*90,0,7);x.fill()}
-  x.filter='none';x.strokeStyle='rgba(255,255,255,.32)';x.lineWidth=2;
+  for(let i=0;i<4;i++){const hu=a+Math.floor(r()*160),li=55+Math.floor(r()*25),px=r()*320,py=r()*320;glow(x,px,py,(50+r()*90)*1.45,hu,90,li,.75)}
+  x.strokeStyle='rgba(255,255,255,.32)';x.lineWidth=2;
   const cx=80+r()*160,cy=60+r()*140;for(let i=1;i<6;i++){x.beginPath();x.arc(cx,cy,i*22,0,7);x.stroke()}
   x.fillStyle='rgba(255,255,255,.94)';x.font='700 26px '+FF();x.fillText(t.title.slice(0,11),22,292);
-  return covCache[t.id]=c.toDataURL('image/jpeg',.86);
+  const u=c.toDataURL('image/jpeg',.86);covCache.set(k,u);return u;
 }
-const coverOf=t=>t?(t.coverUrl||artCache.get(artKey(t))||genCover(t)):'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+/* 저장해 둔 그림은 화면에 필요할 때만 불러와요 (전에는 켤 때 전부 메모리에 올렸음) */
+const artKeys=new Set(),artLd=new Set();
+function artLoad(t){const k=artKey(t);if(artLd.has(k))return;artLd.add(k);idbS('art','readonly',s=>s.get(k)).then(a=>{artLd.delete(k);if(a&&a.url){artCache.set(k,a.url);applyArt(t,a.url)}else artKeys.delete(k)})}
+function coverOf(t){if(!t)return 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';if(t.coverUrl)return t.coverUrl;const k=artKey(t),u=artCache.get(k);if(u)return u;
+  if(artKeys.has(k)){artLoad(t);return svgCover(t)}return genCover(t)}
 /* ---------- 자동 썸네일: 소리를 분석해서 그리기 ---------- */
-const artCache=new Map(),artKey=t=>t.id+'|'+(t.added||0)+(isVoice(t)?'|'+lang:'');
+const artCache=new LRU(FAST?60:260),artKey=t=>t.id+'|'+(t.added||0)+(isVoice(t)?'|'+lang:'');
 const VOICE_RE=/(^|\/)(recordings?|voice ?recorder|voice|call|call ?recordings?|sounds?\/?call|통화|통화 ?녹음|녹음|음성|음성 ?녹음)(\/|$)/i;
 function isVoice(t){if(!t)return false;if(t.voice!==undefined)return t.voice;
   return t.voice=VOICE_RE.test(t.path||'')||/\.(amr|3gp|3ga)$/i.test(t.path||'')||/^(음성|녹음|통화|voice|recording|rec|record)[\s_\-]?\d/i.test(t.title||'')}
 let artQ=[],artBusy=false;const artQd=new Set();
-function needsArt(t){return t&&!t.coverUrl&&!artCache.has(artKey(t))&&!t.artTried}
+function needsArt(t){return !FAST&&t&&!t.coverUrl&&!artCache.has(artKey(t))&&!artKeys.has(artKey(t))&&!t.artTried}
 function enqueueArt(t,front){if(!needsArt(t)||artQd.has(t.id))return;artQd.add(t.id);front?artQ.unshift(t):artQ.push(t);pumpArt()}
 function pumpArt(){
-  if(artBusy||!artQ.length)return;artBusy=true;const t=artQ.shift();
-  makeArt(t).then(url=>{t.artTried=true;if(url){artCache.set(artKey(t),url);idbS('art','readwrite',s=>s.put({k:artKey(t),url}));applyArt(t,url)}})
-    .catch(()=>{t.artTried=true}).finally(()=>{artQd.delete(t.id);artBusy=false;setTimeout(pumpArt,60)});
+  if(artBusy||!artQ.length)return;if(document.hidden){setTimeout(pumpArt,3000);return}artBusy=true;const t=artQ.shift();
+  makeArt(t).then(url=>{t.artTried=true;if(url){artCache.set(artKey(t),url);artKeys.add(artKey(t));idbS('art','readwrite',s=>s.put({k:artKey(t),url}));applyArt(t,url)}})
+    .catch(()=>{t.artTried=true}).finally(()=>{artQd.delete(t.id);artBusy=false;setTimeout(()=>window.requestIdleCallback?requestIdleCallback(pumpArt,{timeout:4000}):pumpArt(),t.kind==='demo'?60:220)});
 }
 function applyArt(t,url){
   document.querySelectorAll('img[data-tid]').forEach(i=>{if(i.dataset.tid===t.id)i.src=url});
   if(t.id===cur){accentFrom(url);syncSvc()}
 }
 async function artBuffer(t){
-  const MAX=1500000;
+  const MAX=500000;/* 앞부분만 읽어도 그림은 충분해요 */
   if(t.kind==='demo')return render(t.spec);
   if(t.blob)return await t.blob.slice(0,MAX).arrayBuffer();
   if(t.src){const b=await (await fetch(t.src)).blob();return await b.slice(0,MAX).arrayBuffer()}
@@ -2339,8 +2383,7 @@ function drawArt(t,f){
   }else{
     const z=f?Math.min(1,Math.max(0,(f.zcr-.02)/.22)):r(),hue=(18+z*250+(r()-.5)*36+360)%360,sat=Math.round(58+Math.min(1,f?f.dyn:r())*30);
     const g=x.createLinearGradient(0,0,320,320);g.addColorStop(0,`hsl(${hue},${sat}%,20%)`);g.addColorStop(1,`hsl(${(hue+45)%360},${sat}%,42%)`);x.fillStyle=g;x.fillRect(0,0,320,320);
-    x.filter='blur(34px)';x.fillStyle=`hsla(${(hue+25)%360},90%,62%,.55)`;x.beginPath();x.arc(160,140,95,0,7);x.fill();
-    x.fillStyle=`hsla(${(hue+160)%360},80%,60%,.25)`;x.beginPath();x.arc(60+r()*200,250,70,0,7);x.fill();x.filter='none';
+    glow(x,160,140,148,(hue+25)%360,90,62,.6);glow(x,60+r()*200,250,118,(hue+160)%360,80,60,.28);
     const cx=160,cy=136,r0=50,N=peaks.length;x.lineCap='round';x.lineWidth=3.2;
     for(let i=0;i<N;i++){const v=peaks[i],a=i/N*Math.PI*2-Math.PI/2,len=6+v*60;
       x.strokeStyle=`hsla(${(hue+i*1.6)%360},95%,${68+v*18}%,${.55+v*.45})`;x.beginPath();x.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);x.lineTo(cx+Math.cos(a)*(r0+len),cy+Math.sin(a)*(r0+len));x.stroke()}
@@ -2410,7 +2453,7 @@ async function loadLib(){
   tracks=DEMOS.filter(d=>!hiddenDemos.includes(d.id)).map(d=>({...d,dur:specLen(d.spec),kind:'demo'}));
   await openDB();
   const recs=await idb('readonly',s=>s.getAll());
-  const arts=await idbS('art','readonly',s=>s.getAll());if(arts)for(const a of arts)artCache.set(a.k,a.url);
+  const arts=await idbS('art','readonly',s=>s.getAllKeys());if(arts)for(const k of arts)artKeys.add(k);
   if(recs)for(const r of recs)tracks.push(fromRec(r));
 }
 async function addFiles(list){
@@ -2466,13 +2509,14 @@ function deepScan(silent){
   if(!AND||typeof AND.deepScan!=='function'||!canDeep()||deepBusy)return false;
   deepBusy=true;deepSilent=!!silent;try{AND.deepScan()}catch(e){deepBusy=false;return false}return true;
 }
-window.onDeepScan=json=>{
-  deepBusy=false;let list=[];try{list=JSON.parse(json)}catch(e){}
+window.onDeepScan=async json=>{
+  let list=[];try{list=JSON.parse(json)}catch(e){}
   const metaC=LS.get('fmeta',{}),known=new Set(deepTracks.map(t=>t.path)),found=[],toIndex=[];
+  let tk=performance.now();
   for(const f of list){
     if(!f||!f.p||devPaths.has(f.p)||isCallRec(f.p,''))continue;
     const key=f.p+'|'+f.m;let m=metaC[key];
-    if(!m){m={};try{m=JSON.parse(AND.meta(f.p)||'{}')}catch(e){}metaC[key]=m;toIndex.push(f.p)}
+    if(!m){if(performance.now()-tk>40){await new Promise(r=>setTimeout(r,FAST?60:20));tk=performance.now()}m={};try{m=JSON.parse(AND.meta(f.p)||'{}')}catch(e){}metaC[key]=m;toIndex.push(f.p)}
     const name=f.p.split('/').pop().replace(/\.[^.]+$/,''),parts=name.split(' - ');
     const folder=f.p.split('/').slice(-2,-1)[0]||'';
     const u=fileUri(f.p);
@@ -2483,8 +2527,8 @@ window.onDeepScan=json=>{
     {const tr=found[found.length-1];if(isVoice(tr)&&unk(tr.artist))tr.artist='음성 녹음'}
   }
   const live=new Set(list.map(f=>f&&f.p+'|'+f.m));for(const k in metaC)if(!live.has(k))delete metaC[k];LS.set('fmeta',metaC);
-  const newCount=found.filter(t=>!known.has(t.path)).length;
-  tracks=tracks.filter(t=>!t.deep);deepTracks=found;
+  deepBusy=false;const newCount=found.filter(t=>!known.has(t.path)).length;
+  tracks=tracks.filter(t=>!t.deep);deepTracks=found;try{localStorage.setItem('tt2_deepC',JSON.stringify(found.slice(0,4000)))}catch(e){try{localStorage.removeItem('tt2_deepC')}catch(_){}}
   for(const t of found)if(!devHidden.has(t.id))tracks.push(t);
   renderAll();refreshLists();
   if(toIndex.length&&typeof AND.mediaScan==='function'){try{AND.mediaScan(JSON.stringify(toIndex))}catch(e){}}
@@ -2599,12 +2643,20 @@ function initial(s){const c=(s||'').trim().charAt(0);if(!c)return '#';const n=c.
   if(lang==='ja'){const r=kanaRow(c);if(r)return r;if(/[一-鿿]/.test(c))return '漢'}
   const base=c.normalize('NFD').replace(/[̀-ͯ]/g,'');
   if(/\p{L}/u.test(base))return base.toLocaleUpperCase(langTag());return '#'}
-function rowsWithIndex(list){
-  if(sortK!=='title'&&sortK!=='artist')return list.map(rowH).join('');
-  let last=null,h='';
+/* 긴 목록은 앞 120곡을 먼저 보여 주고, 아래로 내려가면 이어서 붙여요 (한꺼번에 만들면 느린 폰이 멈춰요) */
+let rowJob=0,rowAll=null,rowIO=null;
+function fillRows(box,list,fn){const me=++rowJob,N=120,S={};if(rowIO){rowIO.disconnect();rowIO=null}rowAll=null;
+  box.innerHTML=fn(list.slice(0,N),S);if(list.length<=N)return;rowAll={box,list};let i=N;const end=document.createElement('div');end.className='rowEnd';box.appendChild(end);
+  const more=()=>{if(me!==rowJob||!end.isConnected){if(rowIO&&me===rowJob)rowIO.disconnect();return}const tp=document.createElement('template');tp.innerHTML=fn(list.slice(i,i+N),S);end.before(tp.content);i+=N;box.dispatchEvent(new CustomEvent('rowsmore'));if(i>=list.length){rowIO&&rowIO.disconnect();end.remove()}else{rowIO.unobserve(end);rowIO.observe(end)}};
+  rowIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))more()},{root:box.scrollHeight>box.clientHeight+4&&getComputedStyle(box).overflowY!=='visible'?box:null,rootMargin:'1800px 0px'});rowIO.observe(end)}
+/* 화면에 아직 안 붙은 곡까지 포함한 목록 순서 */
+const rowIds=box=>rowAll&&rowAll.box===box&&box.querySelector('.rowEnd')?rowAll.list.map(t=>t.id):[...box.querySelectorAll('.row[data-play]')].map(r=>r.dataset.play);
+function rowsWithIndex(list,S){
+  S=S||{};if(sortK!=='title'&&sortK!=='artist')return list.map(rowH).join('');
+  let last=S.last===undefined?null:S.last,h='';
   for(const t of list){const k=sortK==='artist'&&unk(t.artist)?'?':initial(sortK==='title'?t.title:t.artist);
     if(k===null){h+=rowH(t);continue}if(k!==last){h+=`<div class="idx">${k==='?'?esc(t_('unkArtist')):esc(k)}</div>`;last=k}h+=rowH(t)}
-  return h;
+  S.last=last;return h;
 }
 function sortUI(){document.querySelectorAll('[data-sort]').forEach(b=>{const on=b.dataset.sort===sortK;b.classList.toggle('on',on);b.classList.toggle('desc',on&&!sortAsc);b.setAttribute('aria-pressed',on);
   b.setAttribute('aria-label',sortName(b.dataset.sort)+(on?' '+t(sortAsc?'asc':'desc'):''))})}
@@ -2632,7 +2684,7 @@ function renderAll(){
   greetUI();
   const all=sorted(),lib=libSorted();
   $('libCnt').textContent=t('countN',{n:all.length})+' · '+sortName(sortK);
-  $('flow').innerHTML=lib.length?lib.slice(0,30).map(t=>`<div class="fc" data-id="${t.id}"><img data-tid="${t.id}" src="${coverOf(t)}" alt="${esc(t.title)}"></div>`).join(''):`<p class="empty" style="width:100%">${t('libEmpty')}</p>`;
+  $('flow').innerHTML=lib.length?lib.slice(0,FAST?12:30).map(t=>`<div class="fc" data-id="${t.id}"><img data-tid="${t.id}" src="${coverOf(t)}" alt="${esc(t.title)}"></div>`).join(''):`<p class="empty" style="width:100%">${t('libEmpty')}</p>`;
   $('tSongs').textContent=all.length;$('tFav').textContent=all.filter(t=>st(t.id).f).length;
   $('tAlb').textContent=groups('album').size;$('tArt').textContent=groups('artist').size;
   const rec=all.filter(t=>st(t.id).l).sort((a,b)=>st(b.id).l-st(a.id).l);
@@ -2649,7 +2701,7 @@ let capId=null;
 function flowFx(){
   const f=$('flow'),r=f.getBoundingClientRect(),c=r.left+r.width/2;let best=null,bd=1e9;
   for(const el of f.children){if(!el.dataset.id)continue;const b=el.getBoundingClientRect(),d=b.left+b.width/2-c,ad=Math.abs(d),k=Math.min(1,ad/220);
-    el.style.transform=`translateX(${-Math.sign(d)*k*28}px) scale(${1-k*.2})`;el.style.zIndex=100-Math.round(k*50);el.style.opacity=1-k*.15;
+    if(!FAST){el.style.transform=`translateX(${-Math.sign(d)*k*28}px) scale(${1-k*.2})`;el.style.zIndex=100-Math.round(k*50);el.style.opacity=1-k*.15}
     if(ad<bd){bd=ad;best=el.dataset.id}}
   if(best!==capId){capId=best;const t=byId(best);$('cap').firstElementChild.textContent=t?t.title:'';$('cap').lastElementChild.textContent=t?L(t.artist):''}
 }
@@ -2672,14 +2724,14 @@ function openList(kind,group){
   const T={songs:t('songs'),fav:t('likes'),albums:t('albums'),artists:t('artists')};
   $('lBack').hidden=!group;$('lTitle').textContent=group?L(group):T[kind];
   const isGroups=!group&&(kind==='albums'||kind==='artists');$('sorts').hidden=isGroups;sortUI();
-  let html='';
-  if(group){const key=kind==='albums'?'album':'artist';html=rowsWithIndex(libSorted(tracks.filter(t=>(t[key]||'알 수 없음')===group)))}
+  let html='',rows=null;rowJob++;
+  if(group){const key=kind==='albums'?'album':'artist';rows=libSorted(tracks.filter(t=>(t[key]||'알 수 없음')===group))}
   else if(isGroups){
     const g=groups(kind==='albums'?'album':'artist');
     html=[...g].sort((a,b)=>unk(a[0])-unk(b[0])||cmpName(a[0],b[0])).map(([k,ts])=>`<button class="grp ${kind==='artists'?'art':''}" data-grp="${esc(k)}"><img data-tid="${ts[0].id}" src="${coverOf(ts[0])}" alt=""><div><b>${esc(L(k))}</b><span>${kind==='albums'?esc(L(ts[0].artist))+' · ':''}${t('songsN',{n:ts.length})}</span></div><svg viewBox="0 0 24 24" width="20"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>`).join('');
-  }else{const l=libSorted(kind==='fav'?tracks.filter(t=>st(t.id).f):tracks);html=rowsWithIndex(l)}
-  if(!isGroups)(group||kind!=='albums'&&kind!=='artists'?curList():[]).slice(0,60).forEach(t=>enqueueArt(t));
-  $('lBody').innerHTML=html||`<p class="empty">${t(kind==='fav'?'favEmpty':'listEmpty')}</p>`;
+  }else rows=libSorted(kind==='fav'?tracks.filter(t=>st(t.id).f):tracks);
+  if(!isGroups)(rows||[]).slice(0,60).forEach(t=>enqueueArt(t));
+  if(rows&&rows.length)fillRows($('lBody'),rows,rowsWithIndex);else $('lBody').innerHTML=html||`<p class="empty">${t(kind==='fav'?'favEmpty':'listEmpty')}</p>`;
   if(!$('listSheet').classList.contains('on'))openSheet('listSheet');
 }
 function curList(){if(!listState)return libSorted();const{kind,group}=listState;
@@ -2698,9 +2750,9 @@ function doSearch(){
   const q=$('q').value.trim().toLowerCase();
   if(!q){$('sres').innerHTML=`<p class="empty">${t('searchHint',{n:tracks.length})}</p>`;return}
   const l=libSorted(tracks.filter(t=>(t.title+' '+t.artist+' '+t.album).toLowerCase().includes(q)));
-  $('sres').innerHTML=l.map(rowH).join('')||`<p class="empty">${esc(t('noResult',{q}))}</p>`;
+  if(l.length)fillRows($('sres'),l,a=>a.map(rowH).join(''));else{rowJob++;$('sres').innerHTML=`<p class="empty">${esc(t('noResult',{q}))}</p>`}
 }
-$('q').addEventListener('input',()=>{$('qClr').hidden=!$('q').value;doSearch()});
+{let qT=0;$('q').addEventListener('input',()=>{$('qClr').hidden=!$('q').value;clearTimeout(qT);if(tracks.length>400)qT=setTimeout(()=>doSearch(),FAST?260:120);else doSearch()})}
 $('qClr').onclick=()=>{$('q').value='';$('qClr').hidden=true;doSearch();$('q').focus()};
 $('sres').addEventListener('click',e=>{
   const d=e.target.closest('[data-del]');if(d){removeTrack(d.dataset.del);return}
@@ -2717,7 +2769,7 @@ $('dSearch').onclick=()=>{closeAll();showView('search');setTimeout(()=>$('q').fo
 /* ---------- 시트 ---------- */
 const stack=[];
 function openSheet(id){const s=$(id);if(stack.includes(id))return;stack.push(id);s.classList.add('on');$('scrim').classList.add('on');s.style.zIndex=31+stack.length}
-function closeSheet(){const id=stack.pop();if(!id)return false;$(id).classList.remove('on');if(!stack.length)$('scrim').classList.remove('on');if(id==='settings')$('nickIn').blur();return true}
+function closeSheet(){const id=stack.pop();if(!id)return false;$(id).classList.remove('on');if(!stack.length)$('scrim').classList.remove('on');if(id==='settings')$('nickIn').blur();if(id==='listSheet')setTimeout(()=>{if(!stack.includes('listSheet')){rowJob++;if(rowIO){rowIO.disconnect();rowIO=null}rowAll=null;$('lBody').innerHTML=''}},600);return true}
 function closeAll(){while(stack.length)closeSheet()}
 $('scrim').onclick=closeSheet;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheet);
@@ -2730,7 +2782,7 @@ document.querySelectorAll('.sheet').forEach(s=>{let y0=null,dy=0;
 window.onAndroidBack=()=>{if(gameOn()){gameBack();return true}if(obVisible()){if(obIdx>0&&obSteps[obIdx]!=='done'){obGo(obIdx-1);return true}return false}if(closeSheet())return true;if(!$('search').hidden){showView('home');return true}return false};
 
 /* ---------- 설정 / 닉네임 ---------- */
-function openSettings(){permUI();updUI();$('nickIn').value=nick;$('nickHint').className='hint';$('nickHint').textContent=t('nickHint',{none:t('noNick')});$('nickIn').placeholder=t('noNick');openSheet('settings')}
+function openSettings(){permUI();updUI();try{hmUI()}catch(e){}$('nickIn').value=nick;$('nickHint').className='hint';$('nickHint').textContent=t('nickHint',{none:t('noNick')});$('nickIn').placeholder=t('noNick');openSheet('settings')}
 $('gear').onclick=openSettings;$('hello').addEventListener('click',e=>{if(e.target.closest('.nk'))openSettings()});
 $('nickForm').addEventListener('submit',e=>{e.preventDefault();
   const v=$('nickIn').value.replace(/\s+/g,' ').trim();
@@ -2880,7 +2932,8 @@ function modeUI(){
 $('shuf').onclick=()=>{shuffle=!shuffle;buildOrder();modeUI();if($('queueSheet').classList.contains('on'))renderQueue();toast(t(shuffle?'shufOn':'shufOff'))};
 $('rep').onclick=()=>{repeat={off:'all',all:'one',one:'off'}[repeat];modeUI();toast(t({off:'repOffT',all:'repAllT',one:'repOneT'}[repeat]))};
 const pos=$('pos');let dragging=false;
-const setPos=p=>{pos.value=p*10;pos.style.setProperty('--p',p+'%')};
+let posL=-1;const setPos=p=>{const q=Math.round(p*10);if(q===posL&&+pos.value===q)return;posL=q;pos.value=p*10;pos.style.setProperty('--p',p+'%')};
+let mpL='';const setMp=p=>{const q=p.toFixed(1);if(q===mpL)return;mpL=q;$('mProg').style.width=q+'%'};let curL='';const setCur=x=>{if(x!==curL||$('cur').textContent!==x){curL=x;$('cur').textContent=x}};
 pos.addEventListener('input',()=>{dragging=true;pos.style.setProperty('--p',pos.value/10+'%');$('cur').textContent=fmt(pos.value/1000*(audio.duration||0))});
 pos.addEventListener('change',()=>{if(audio.duration)audio.currentTime=pos.value/1000*audio.duration;dragging=false});
 if('mediaSession' in navigator){const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
@@ -2969,7 +3022,7 @@ $('obLang').onchange=()=>{$('langSel').value=$('obLang').value;$('langSel').onch
 function obStart(){$('obLang').innerHTML=$('langSel').innerHTML;$('obLang').value=lang;$('obNick').value=nick||'';obIdx=0;$('ob').hidden=false;obRender()}
 
 /* ---------- 업데이트 (화면은 설치 없이 바로, 휴대폰 쪽 변경만 APK) ---------- */
-const WEB_VERSION='5.9.57';const REPO='youngchoulchoi-cpu/happymusic';
+const WEB_VERSION='5.9.58';const REPO='youngchoulchoi-cpu/happymusic';
 const vcmp=(a,b)=>{const x=String(a).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0),y=String(b).replace(/^v/i,'').split('.').map(n=>parseInt(n)||0);
   for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0?-1:1}return 0};
 const appVer=()=>{try{return AND&&typeof AND.appVersion==='function'?AND.appVersion():'-'}catch(e){return '-'}};
@@ -3194,7 +3247,7 @@ window.__game={G,gChart,gHit,gClock,openGame,exitGame,gEnd};
 $('updCheckBtn').onclick=()=>checkUpdate(true);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&AND&&typeof AND.saveWeb==='function'&&LS.get('updAuto',true)&&!obVisible()&&Date.now()-(+LS.get('updLast',0)||0)>60e3)checkUpdate(false)});
 /* 4.4.2 업데이트 후 바뀐 내용 보여주기 */
-const WEB_NOTES=[["🎧","노래 재생·일시정지·다음 곡을 갤럭시 나우바와 잠금화면에서도 할 수 있어요 (앱 5.33 설치 필요) · 해피 녹음이 오래된 안드로이드에서 시작되지 않던 문제 수정","Playback controls on Galaxy Now Bar and lock screen (app 5.33) · Happy Recorder fixed on older Android"],["🔧","도파민 팡팡 랭킹 관리: 해피톡 관리자는 랭킹 화면의 🔧 관리에서 비밀번호를 넣고 기록을 추가·수정·삭제할 수 있어요 (비밀번호는 서버에 암호화돼 보관, 5번 틀리면 15분 잠금)","Dopamine Pang ranking admin (HappyTalk admins + password)"],["💬","해피톡 대기 고침: 앱을 다시 열 때 대기 모드가 꺼지거나, 오래된 로그인 정보로 덮여 알림이 안 오던 문제 수정","HappyTalk waiting no longer turns off after reopening the app"],["⚡","도파민 팡팡: 블록이 연속·대량으로 터질 때 버벅임 줄임 · 응원 목소리를 더 높고 신나는 톤으로 (첫마디는 더 들뜨게)","Dopamine Pang: smoother big cascades, higher and more excited voice"],["🎙️","도파민 팡팡: 응원 목소리를 사람처럼 자연스러운 AI 여성 목소리로 바꿨어요 (대사 212개). 처음 한 번 받아 두면 인터넷 없이도 나와요","Dopamine Pang: natural human-like voice (212 lines), cached for offline"],["👏","도파민 팡팡: 박수를 말로 하지 않고 진짜 박수 소리가 나와요 (별 3개·보스 격파·대결 승리엔 관중 박수). 목소리는 덜 기계적으로 (과한 높은 톤·늘어지는 말투 줄임)","Dopamine Pang: real applause sounds, more natural voice"],["🏆","도파민 팡팡: 해피톡 닉네임 랭킹 · 1:1 대결 · 10스테이지마다 보스전 · 감정 넣은 응원 목소리 · 위기 때 화면 효과 · 더 밝은 배경과 큰 판 · 배경음 새로 (리버브·스테레오·진짜 악기 느낌). 게임은 해피톡 로그인 후 할 수 있어요 (목소리 표현은 앱 5.31)","Dopamine Pang: HappyTalk ranking, 1:1 battle, boss every 10 stages, emotional voice, richer music (login required)"],["✅","보관함에서 곡을 체크해 선택한 곡만 재생·섞어 재생·한꺼번에 빼기 · 플레이리스트 보관(📦)","Play or remove checked songs · archive playlists"],["📂","보관함 위쪽 탭에서 플레이리스트를 바로 볼 수 있어요. 플레이리스트 목록에서 휴지통 버튼으로 바로 삭제 (안 지워지던 확인 창 문제 수정)","Playlists tab in the library; delete playlists right from the list"],["☑️","보관함에서 곡을 골라 바로 플레이리스트 만들기 (선택 버튼 또는 길게 누르기)","Pick songs in the library to make a playlist"],["🔁","통화 녹음은 노래 목록에서 빠져요 · 10초 되감기/빨리감기 · A-B 구간 반복 · 플레이리스트에 여러 곡 한 번에 추가, 순서 편집","Call recordings hidden · ±10 s skip · A-B repeat · playlist bulk add & reorder"],["⛅","홈 인사말 옆에 시간·날짜·날씨가 나와요 (위치 권한으로 자동, 새로고침 버튼). 날씨는 앱 5.30부터","Time, date and weather on Home (app 5.30)"],["🔎","가사 '인터넷에서 찾기'가 해피뮤직 인터넷으로 열려요. 복사해서 돌아오면 바로 붙여 넣을 수 있어요","Lyrics search opens the in-app browser; copy and paste back"],["🎤","새 기능 2가지: 가사 보기 (노래 파일 속 가사·인터넷에서 찾기·직접 입력, 노래에 맞춰 따라가요) · 곡 넘길 때 부드럽게 페이드 (사운드 설정)","2 new features: synced lyrics and fade between songs"],["🎵","점(.)으로 시작하는 곡도 다시 목록에 보여요","Songs whose names start with a dot are listed again"],["🗣️","도파민 팡팡으로 바꿨어요: 클리어하면 별 개수에 따라 여성 목소리로 칭찬, 실패하면 응원해 줘요 (목소리 버튼으로 켜고 끄기, 앱 5.29)","Dopamine Pang with voice praise & cheering (app 5.29)"],["🎃","동물팡팡: 귀신·계절·할로윈·크리스마스 테마와 새 배경음·효과음. 해피 받아쓰기: 회의 정리 중 튕기던 문제 수정, 남은 녹음 되살리기·소리 파일 저장 (앱 5.28)","Animal Pang themes & new sound; Dictation meeting crash fixed with recording recovery (app 5.28)"],["🐰","새 게임 동물팡팡 1000 (게임 폴더) · 해피 받아쓰기 추가 (앱 5.27, 해피 도구 카드)","New game Animal Pang 1000 · Happy Dictation (app 5.27)"],["📱","태블릿에서 화면 전체를 쓰도록 바꿨어요 (가로 화면은 두 칸). 지운 녹음 파일(.evr_recently_deleted 등)이 노래 목록에 뜨던 문제도 고쳤어요","Tablet layout now uses the full screen; deleted/hidden files no longer show as songs"],["🔧","앱 업데이트 내려받기 실패 오류를 고쳤어요","Fixed app update download failing"],["📝","해피 노트 새로 나왔어요: 삼성 노트처럼 글·체크리스트·손글씨·사진, 폴더·잠금·휴지통·검색·백업 (앱 5.26). 해피 도구 카드에 노트 버튼 추가","New Happy Notes: text, checklists, handwriting, photos, folders, lock, trash, search, backup (app 5.26)"],["🗂️","홈 정리: 게임 · 음악 · 해피 앱 · 출석·공부 · 설정·관리 네모 폴더로 분류했어요. 해피 문서(PDF·워드·엑셀·PPT·한글·텍스트 보기)가 새로 생겼어요 (앱 5.25)","Home tidy-up: cards sorted into square folders. New Happy Docs viewer (app 5.25)"],["📁","해피 파일: 지우기 · 휴지통 · 새 폴더가 안 되던 문제를 고쳤어요. 권한이 없으면 허용 안내가 나와요 (앱 5.24)","Happy Files: fixed delete, trash and new folder (app 5.24)"],["🧰","해피 파일 · 해피 캘린더 · 해피 리마인더 · 해피 녹음이 들어왔어요 (앱 5.23). 앱 목록에 따로 나와요","Happy Files, Calendar, Reminder and Recorder are here (app 5.23)"],["🖼️","갤러리 편집: 사진을 불러오지 못하던 문제, 저장이 안 되던 문제, 흐리게 보이던 문제를 고쳤어요 (앱 5.22)","Gallery editor: fixed loading, saving and blurry preview (app 5.22)"],["📷","해피 카메라와 해피 갤러리가 들어왔어요 (앱 5.20). 다른 앱에서 사진을 열 때 [연결 프로그램]에서 고를 수 있어요","HappyCamera and HappyGallery are here (app 5.20), also in Open with"],["🏠","해피 런처가 들어왔어요 (앱 5.19). 홈의 [해피 런처] 카드에서 기본 홈 앱으로 설정하면 홈 화면이 바뀌어요","HappyLauncher is here (app 5.19): set it as your home app from the home card"],["🔔","새 버전을 올린 바로 뒤에도 업데이트 알림이 바로 떠요 (전에는 최대 5분 늦게 떴어요)","Updates now show right after a release (used to lag up to 5 minutes)"],["⚔️","사이버 블레이드 슬래셔와 네온 아케이드 5종(스네이크·벽돌깨기·플라피버드·메모리·바이러스잡기)이 들어왔어요. 인터넷 없이도 되고 최고 기록이 저장돼요","Cyber Blade Slasher and Neon Arcade 5-in-1 are here. They work offline and keep your best scores"],["🍉","네온 수박 게임이 들어왔어요. 같은 과일을 합쳐 수박을 만들어요. 인터넷 없이도 되고 최고 기록이 저장돼요","Neon Suika Drop is here: merge matching fruit into a watermelon. Works offline and keeps your best score"],["🦜","말하는 앵무새가 앱에서 말을 안 하고 음성 인식이 안 되던 문제를 한 번 더 고쳤어요","Fixed Talking Parrot not speaking or listening in the app"],["🦜","말하는 앵무새가 들어왔어요. 인사하기 · 입력한 대로 말하기 · 노래하기, 폰을 흔들면 내 말을 따라 해요 (음성 인식은 앱 5.17)","Talking Parrot is here: hello, repeat what you type, sing, and shake to make it repeat you (voice needs app 5.17)"],["🔄","화면 회전 제어가 해피뮤직 안으로 들어왔어요 (앱 5.16). 홈의 [화면 회전 제어] 카드에서 세로 · 가로 · 자동 회전을 바로 바꿔요","Rotation control is built into HappyMusic (app 5.15)"],
+const WEB_NOTES=[["⚡","오래된 폰에서 꺼지거나 멈추던 문제 수정 · 켜는 속도와 목록이 훨씬 빨라졌어요 · 설정에 빠른 모드(껐다 켰다)와 지문으로 열기 추가 (지문은 앱 5.34 필요)","Fixes crashes and slowness on older phones, adds Fast mode and fingerprint lock (app 5.34)"],["🎧","노래 재생·일시정지·다음 곡을 갤럭시 나우바와 잠금화면에서도 할 수 있어요 (앱 5.33 설치 필요) · 해피 녹음이 오래된 안드로이드에서 시작되지 않던 문제 수정","Playback controls on Galaxy Now Bar and lock screen (app 5.33) · Happy Recorder fixed on older Android"],["🔧","도파민 팡팡 랭킹 관리: 해피톡 관리자는 랭킹 화면의 🔧 관리에서 비밀번호를 넣고 기록을 추가·수정·삭제할 수 있어요 (비밀번호는 서버에 암호화돼 보관, 5번 틀리면 15분 잠금)","Dopamine Pang ranking admin (HappyTalk admins + password)"],["💬","해피톡 대기 고침: 앱을 다시 열 때 대기 모드가 꺼지거나, 오래된 로그인 정보로 덮여 알림이 안 오던 문제 수정","HappyTalk waiting no longer turns off after reopening the app"],["⚡","도파민 팡팡: 블록이 연속·대량으로 터질 때 버벅임 줄임 · 응원 목소리를 더 높고 신나는 톤으로 (첫마디는 더 들뜨게)","Dopamine Pang: smoother big cascades, higher and more excited voice"],["🎙️","도파민 팡팡: 응원 목소리를 사람처럼 자연스러운 AI 여성 목소리로 바꿨어요 (대사 212개). 처음 한 번 받아 두면 인터넷 없이도 나와요","Dopamine Pang: natural human-like voice (212 lines), cached for offline"],["👏","도파민 팡팡: 박수를 말로 하지 않고 진짜 박수 소리가 나와요 (별 3개·보스 격파·대결 승리엔 관중 박수). 목소리는 덜 기계적으로 (과한 높은 톤·늘어지는 말투 줄임)","Dopamine Pang: real applause sounds, more natural voice"],["🏆","도파민 팡팡: 해피톡 닉네임 랭킹 · 1:1 대결 · 10스테이지마다 보스전 · 감정 넣은 응원 목소리 · 위기 때 화면 효과 · 더 밝은 배경과 큰 판 · 배경음 새로 (리버브·스테레오·진짜 악기 느낌). 게임은 해피톡 로그인 후 할 수 있어요 (목소리 표현은 앱 5.31)","Dopamine Pang: HappyTalk ranking, 1:1 battle, boss every 10 stages, emotional voice, richer music (login required)"],["✅","보관함에서 곡을 체크해 선택한 곡만 재생·섞어 재생·한꺼번에 빼기 · 플레이리스트 보관(📦)","Play or remove checked songs · archive playlists"],["📂","보관함 위쪽 탭에서 플레이리스트를 바로 볼 수 있어요. 플레이리스트 목록에서 휴지통 버튼으로 바로 삭제 (안 지워지던 확인 창 문제 수정)","Playlists tab in the library; delete playlists right from the list"],["☑️","보관함에서 곡을 골라 바로 플레이리스트 만들기 (선택 버튼 또는 길게 누르기)","Pick songs in the library to make a playlist"],["🔁","통화 녹음은 노래 목록에서 빠져요 · 10초 되감기/빨리감기 · A-B 구간 반복 · 플레이리스트에 여러 곡 한 번에 추가, 순서 편집","Call recordings hidden · ±10 s skip · A-B repeat · playlist bulk add & reorder"],["⛅","홈 인사말 옆에 시간·날짜·날씨가 나와요 (위치 권한으로 자동, 새로고침 버튼). 날씨는 앱 5.30부터","Time, date and weather on Home (app 5.30)"],["🔎","가사 '인터넷에서 찾기'가 해피뮤직 인터넷으로 열려요. 복사해서 돌아오면 바로 붙여 넣을 수 있어요","Lyrics search opens the in-app browser; copy and paste back"],["🎤","새 기능 2가지: 가사 보기 (노래 파일 속 가사·인터넷에서 찾기·직접 입력, 노래에 맞춰 따라가요) · 곡 넘길 때 부드럽게 페이드 (사운드 설정)","2 new features: synced lyrics and fade between songs"],["🎵","점(.)으로 시작하는 곡도 다시 목록에 보여요","Songs whose names start with a dot are listed again"],["🗣️","도파민 팡팡으로 바꿨어요: 클리어하면 별 개수에 따라 여성 목소리로 칭찬, 실패하면 응원해 줘요 (목소리 버튼으로 켜고 끄기, 앱 5.29)","Dopamine Pang with voice praise & cheering (app 5.29)"],["🎃","동물팡팡: 귀신·계절·할로윈·크리스마스 테마와 새 배경음·효과음. 해피 받아쓰기: 회의 정리 중 튕기던 문제 수정, 남은 녹음 되살리기·소리 파일 저장 (앱 5.28)","Animal Pang themes & new sound; Dictation meeting crash fixed with recording recovery (app 5.28)"],["🐰","새 게임 동물팡팡 1000 (게임 폴더) · 해피 받아쓰기 추가 (앱 5.27, 해피 도구 카드)","New game Animal Pang 1000 · Happy Dictation (app 5.27)"],["📱","태블릿에서 화면 전체를 쓰도록 바꿨어요 (가로 화면은 두 칸). 지운 녹음 파일(.evr_recently_deleted 등)이 노래 목록에 뜨던 문제도 고쳤어요","Tablet layout now uses the full screen; deleted/hidden files no longer show as songs"],["🔧","앱 업데이트 내려받기 실패 오류를 고쳤어요","Fixed app update download failing"],["📝","해피 노트 새로 나왔어요: 삼성 노트처럼 글·체크리스트·손글씨·사진, 폴더·잠금·휴지통·검색·백업 (앱 5.26). 해피 도구 카드에 노트 버튼 추가","New Happy Notes: text, checklists, handwriting, photos, folders, lock, trash, search, backup (app 5.26)"],["🗂️","홈 정리: 게임 · 음악 · 해피 앱 · 출석·공부 · 설정·관리 네모 폴더로 분류했어요. 해피 문서(PDF·워드·엑셀·PPT·한글·텍스트 보기)가 새로 생겼어요 (앱 5.25)","Home tidy-up: cards sorted into square folders. New Happy Docs viewer (app 5.25)"],["📁","해피 파일: 지우기 · 휴지통 · 새 폴더가 안 되던 문제를 고쳤어요. 권한이 없으면 허용 안내가 나와요 (앱 5.24)","Happy Files: fixed delete, trash and new folder (app 5.24)"],["🧰","해피 파일 · 해피 캘린더 · 해피 리마인더 · 해피 녹음이 들어왔어요 (앱 5.23). 앱 목록에 따로 나와요","Happy Files, Calendar, Reminder and Recorder are here (app 5.23)"],["🖼️","갤러리 편집: 사진을 불러오지 못하던 문제, 저장이 안 되던 문제, 흐리게 보이던 문제를 고쳤어요 (앱 5.22)","Gallery editor: fixed loading, saving and blurry preview (app 5.22)"],["📷","해피 카메라와 해피 갤러리가 들어왔어요 (앱 5.20). 다른 앱에서 사진을 열 때 [연결 프로그램]에서 고를 수 있어요","HappyCamera and HappyGallery are here (app 5.20), also in Open with"],["🏠","해피 런처가 들어왔어요 (앱 5.19). 홈의 [해피 런처] 카드에서 기본 홈 앱으로 설정하면 홈 화면이 바뀌어요","HappyLauncher is here (app 5.19): set it as your home app from the home card"],["🔔","새 버전을 올린 바로 뒤에도 업데이트 알림이 바로 떠요 (전에는 최대 5분 늦게 떴어요)","Updates now show right after a release (used to lag up to 5 minutes)"],["⚔️","사이버 블레이드 슬래셔와 네온 아케이드 5종(스네이크·벽돌깨기·플라피버드·메모리·바이러스잡기)이 들어왔어요. 인터넷 없이도 되고 최고 기록이 저장돼요","Cyber Blade Slasher and Neon Arcade 5-in-1 are here. They work offline and keep your best scores"],["🍉","네온 수박 게임이 들어왔어요. 같은 과일을 합쳐 수박을 만들어요. 인터넷 없이도 되고 최고 기록이 저장돼요","Neon Suika Drop is here: merge matching fruit into a watermelon. Works offline and keeps your best score"],["🦜","말하는 앵무새가 앱에서 말을 안 하고 음성 인식이 안 되던 문제를 한 번 더 고쳤어요","Fixed Talking Parrot not speaking or listening in the app"],["🦜","말하는 앵무새가 들어왔어요. 인사하기 · 입력한 대로 말하기 · 노래하기, 폰을 흔들면 내 말을 따라 해요 (음성 인식은 앱 5.17)","Talking Parrot is here: hello, repeat what you type, sing, and shake to make it repeat you (voice needs app 5.17)"],["🔄","화면 회전 제어가 해피뮤직 안으로 들어왔어요 (앱 5.16). 홈의 [화면 회전 제어] 카드에서 세로 · 가로 · 자동 회전을 바로 바꿔요","Rotation control is built into HappyMusic (app 5.15)"],
  ["⌨️","해피 키보드가 해피뮤직 안으로 들어왔어요 (앱 5.15). 홈의 [해피 키보드] 카드에서 켜고 설정해요","HappyKeyboard is now built into HappyMusic (app 5.15)"],
  ["🛠️","오류 점검: 유튜브 뮤직을 열 때 안내 문구가 영어 코드로 보이던 문제, 해피뮤직 글씨체 저장을 반복해서 받던 문제를 고치고 고객지원 게임 안내를 최신으로 바꿨어요","Fixes: YouTube Music notice text, repeated font downloads, updated games help"],
  ["🍡","새 게임: 달콤 탕후루 공방 (3D · 옷장 꾸미기 · 먹방 라이브, 처음 한 번 받아 두면 인터넷 없이 실행)","New game: Sweet Tanghulu Studio (3D, works offline after first download)"],
@@ -3259,6 +3312,27 @@ document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>{themePre
   toast(t({system:'themeSys',light:'themeLight',dark:'themeDark'}[themePref]))});
 mqDark.addEventListener?.('change',()=>{if(themePref==='system')applyTheme()});
 window.onSysTheme=()=>{if(themePref==='system')applyTheme()};
+/* ---------- 지문 잠금 · 빠른 모드 · 꺼짐 기록 ---------- */
+let lkWant=false;
+function hmUI(){const box=$('hmBox');if(!AND||IS_PC){box.hidden=true;return}box.hidden=false;
+  const ok=typeof AND.lockInfo==='function',sw=$('lkSw'),h=$('lkHint');let cap=0,on=false,w=60;
+  if(ok)try{const a=String(AND.lockInfo()).split(',');cap=+a[0]||0;on=a[1]==='1'||a[1]==='true';w=+a[2];if(!isFinite(w))w=60}catch(e){}
+  sw.checked=on;sw.disabled=!ok||(!cap&&!on);sw.setAttribute('aria-label',t('lkT'));
+  h.textContent=!ok?t('lkOld'):!cap?t('lkNone'):cap===1?t('lkPin'):'';h.hidden=!h.textContent;
+  $('lkW').hidden=!on;$('lkW').setAttribute('aria-label',t('lkWait'));
+  $('lkW').innerHTML=on?`<span class="hint" style="width:100%;margin:0">${esc(t('lkWait'))}</span>`+[0,60,300].map(v=>`<button type="button" role="radio" aria-checked="${v===w}" data-lkw="${v}" class="${v===w?'on':''}">${esc(t('lk'+v))}</button>`).join(''):'';
+  $('faSw').checked=FAST;$('faSw').setAttribute('aria-label',t('faT'));const au=FAST&&LS.get('fast',null)===null;$('faHint').hidden=!au;$('faHint').textContent=au?t('faAuto'):'';
+  let cr='';if(typeof AND.crashLog==='function')try{cr=String(AND.crashLog(false)||'')}catch(e){}$('crBox').hidden=!cr;$('crT').textContent=cr?t('crT'):''}
+$('lkSw').onchange=e=>{const on=e.target.checked;lkWant=on;e.target.checked=!on;try{AND.lockSet(on)}catch(err){hmUI()}};
+window.onLock=()=>{const was=lkWant;lkWant=false;hmUI();const on=$('lkSw').checked;toast(t(on?'lkOn':was?'lkFail':'lkOff'))};
+$('lkW').onclick=e=>{const b=e.target.closest('[data-lkw]');if(!b)return;try{AND.lockWait(+b.dataset.lkw)}catch(err){}hmUI()};
+$('faSw').onchange=e=>{FAST=e.target.checked;LS.set('fast',FAST);fastCls();covCache.clear();hmUI();renderAll();toast(t(FAST?'faOn':'faOff'))};
+$('crCopy').onclick=async()=>{let x='';try{x=String(AND.crashLog(false)||'')}catch(e){}x='HappyMusic '+(typeof appVer==='function'?appVer():'')+' / web '+WEB_VERSION+'\n'+x;
+  try{await navigator.clipboard.writeText(x)}catch(e){const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}toast(t('pCopied'))};
+$('crClr').onclick=()=>{try{AND.crashLog(true)}catch(e){}hmUI()};
+/* 폰 메모리가 모자랄 때: 쌓아 둔 그림 비우기 */
+window.onLowMem=()=>{artCache.clear();covCache.clear();artQ=[];artQd.clear()};
+{const _al=applyLang;applyLang=function(){const r=_al.apply(this,arguments);try{hmUI()}catch(e){}return r}}
 /* ---------- 캡처·녹화 방지 (FLAG_SECURE) ---------- */
 function secUI(){const box=$('secBox');$('secSw').setAttribute('aria-label',t('secT'));$('secSw').setAttribute('aria-label',t('secT'));if(!AND||IS_PC){box.hidden=true;return}box.hidden=false;
   const ok=typeof AND.setSecure==='function',sw=$('secSw');sw.disabled=!ok;sw.setAttribute('aria-label',t('secT'));
@@ -3455,14 +3529,20 @@ function drawViz(live,c1,c2){
   if(pc.classList.contains('drag')){}else if(!audio.paused&&!rm){pc.style.transform=`scale(${(1+bassLv*.045).toFixed(4)})`;pc.style.boxShadow=`0 30px 60px -24px rgba(20,30,60,.55),0 0 ${Math.round(14+bassLv*40)}px ${Math.round(bassLv*8)}px ${c1}`}
   else{pc.style.transform='';pc.style.boxShadow=''}
 }
+let frT=0,frC=null,frCt=0;
+const frNext=()=>{frT=0;requestAnimationFrame(frame)};
+/* 노래가 멈춰 있으면 1초에 2번, 빠른 모드는 1초에 4번만 그려요 */
+function frGo(){const pl=!audio.paused;if(!FAST&&(pl||level>.01||(bv.width&&$('player').classList.contains('on')&&vizPk.some(v=>v>.02)))){if(bv.width&&$('player').classList.contains('on'))requestAnimationFrame(frame);else setTimeout(()=>requestAnimationFrame(frame),45)}else frT=setTimeout(frNext,pl?250:500)}
+['play','seeked','loadedmetadata'].forEach(e=>audio.addEventListener(e,()=>{if(frT){clearTimeout(frT);frNext()}}));
 function frame(){
-  if(!dragging&&audio.duration){setPos(audio.currentTime/audio.duration*100);$('cur').textContent=fmt(audio.currentTime)}
-  {const tr=byId(cur),d=audio.duration||(tr&&tr.dur)||0,ct=audio.getAttribute('src')?audio.currentTime:resumePos;$('mProg').style.width=(d?Math.min(100,ct/d*100):0)+'%'}
+  if(FAST){const tr=byId(cur),d=audio.duration||(tr&&tr.dur)||0,ct=audio.getAttribute('src')?audio.currentTime:resumePos;if(!dragging&&audio.duration){setPos(ct/audio.duration*100);setCur(fmt(ct))}setMp(d?Math.min(100,ct/d*100):0);return frGo()}
+  if(!dragging&&audio.duration){setPos(audio.currentTime/audio.duration*100);setCur(fmt(audio.currentTime))}
+  {const tr=byId(cur),d=audio.duration||(tr&&tr.dur)||0,ct=audio.getAttribute('src')?audio.currentTime:resumePos;setMp(d?Math.min(100,ct/d*100):0)}
   const live=an&&!audio.paused;let lv=0;
   if(live){an.getByteFrequencyData(fbuf);for(let i=0;i<48;i++)lv+=fbuf[i];lv/=48*255}
   level+=(lv-level)*.2;if(!reduce.matches&&!audio.paused)ph+=.04;
   eqs.forEach((e,i)=>e.style.height=(live?20+Math.min(80,(fbuf[2+i*6]/255)*90):30+i%2*15)+'%');
-  const cs=getComputedStyle(document.documentElement),c1=cs.getPropertyValue('--c1').trim()||'#9aa8ff',c2=cs.getPropertyValue('--c2').trim()||'#ffb3c7';
+  {const n=performance.now();if(!frC||n-frCt>400){const cs=getComputedStyle(document.documentElement);frC=[cs.getPropertyValue('--c1').trim()||'#9aa8ff',cs.getPropertyValue('--c2').trim()||'#ffb3c7'];frCt=n}}const c1=frC[0],c2=frC[1];
   const W=wv.width,H=wv.height;
   if(W){wx.clearRect(0,0,W,H);
     for(let k=0;k<2;k++){wx.beginPath();wx.moveTo(0,H);const amp=H*(.06+level*.35),base=H*(.72-k*.08);
@@ -3470,7 +3550,7 @@ function frame(){
       wx.lineTo(W,H);wx.closePath();const g=wx.createLinearGradient(0,0,W,0);g.addColorStop(0,c1);g.addColorStop(1,c2);wx.globalAlpha=k?.35:.5;wx.fillStyle=g;wx.fill()}
     wx.globalAlpha=1}
   if(bv.width&&$('player').classList.contains('on'))drawViz(live,c1,c2);
-  requestAnimationFrame(frame);
+  frGo();
 }
 
 /* ---------- 시작 ---------- */
@@ -3482,8 +3562,11 @@ function frame(){
   let onboarded=LS.get('onboarded',0);if(!onboarded&&(existing||APP_SOLO)){onboarded=1;LS.set('onboarded',1)}
   if(!onboarded)LS.set('askedAll',1);
   if(AND&&!APP_SOLO){
-    if(hasPerm()){scanDevice();deepScan(true);if(onboarded&&needAll()&&!allOK()&&!LS.get('askedAll',0)){LS.set('askedAll',1);setTimeout(()=>{toast(t('askAll'));askAllFiles()},1200)}}
-    else{if(canDeep())deepScan(true);if(onboarded&&!LS.get('asked',0)){LS.set('asked',1);try{AND.requestPerm()}catch(e){}}}
+    /* 전체 폴더 검색은 화면이 다 뜬 뒤에. 빠른 모드는 하루 한 번만 (직접 누르면 언제든) */
+    {const c=LS.get('deepC',null);if(Array.isArray(c))deepTracks=c.filter(x=>x&&x.id&&x.uri)}
+    const deepLater=()=>{if(FAST&&LS.get('deepC',null)&&Date.now()-LS.get('deepAt',0)<864e5)return;setTimeout(()=>{LS.set('deepAt',Date.now());deepScan(true)},FAST?9000:2500)};
+    if(hasPerm()){scanDevice();deepLater();if(onboarded&&needAll()&&!allOK()&&!LS.get('askedAll',0)){LS.set('askedAll',1);setTimeout(()=>{toast(t('askAll'));askAllFiles()},1200)}}
+    else{if(canDeep())deepLater();if(onboarded&&!LS.get('asked',0)){LS.set('asked',1);try{AND.requestPerm()}catch(e){}}}
     lastAudio=hasPerm();lastAll=allOK();
   }
   {const last=LS.get('last',null);if(last&&byId(last.id)){cur=last.id;resumePos=last.pos||0;buildOrder(cur)}}
@@ -6160,7 +6243,7 @@ window.__plm={pkOpen,plOrder};
  const isSongList=()=>listState&&!['pls','plord'].includes(listState.kind)&&!!$('lBody').querySelector('.row[data-play]');
  const bar=()=>{const on=!!SEL;$('lsBar').hidden=!on;$('lBody').classList.toggle('sel',on);$('selBtn').classList.toggle('on',on);
    if(!on)return;$('lsN').textContent=t('lsN',{n:SEL.size});const all=[...$('lBody').querySelectorAll('.row[data-play]')];
-   $('lsAll').textContent=all.length&&all.every(r=>SEL.has(r.dataset.play))?t('lsNone'):t('lsAll');
+   {const ids=rowIds($('lBody'));$('lsAll').textContent=ids.length&&ids.every(id=>SEL.has(id))?t('lsNone'):t('lsAll')}
    all.forEach(r=>r.classList.toggle('ck',SEL.has(r.dataset.play)))};
  const start=first=>{if(!isSongList())return;SEL=new Set(first?[first]:[]);if(!$('lsName').value)$('lsName').value='';bar();if(!first)toast(t('lsPick'))};
  const stop=()=>{SEL=null;$('lsName').value='';bar()};
@@ -6176,9 +6259,10 @@ window.__plm={pkOpen,plOrder};
  $('lBody').addEventListener('click',e=>{if(lpFired){lpFired=false;e.stopPropagation();e.preventDefault()}},true);
  $('lBody').addEventListener('contextmenu',e=>{if(e.target.closest('.row'))e.preventDefault()});
  ['pointerup','pointercancel'].forEach(k=>$('lBody').addEventListener(k,()=>clearTimeout(lp)));
- $('lsAll').onclick=()=>{const all=[...$('lBody').querySelectorAll('.row[data-play]')].map(r=>r.dataset.play);const every=all.every(id=>SEL.has(id));all.forEach(id=>every?SEL.delete(id):SEL.add(id));bar()};
+ $('lBody').addEventListener('rowsmore',()=>{if(SEL)bar()});
+ $('lsAll').onclick=()=>{const all=rowIds($('lBody'));const every=all.every(id=>SEL.has(id));all.forEach(id=>every?SEL.delete(id):SEL.add(id));bar()};
  $('lsX').onclick=stop;
- const chosen=()=>{const order=[...$('lBody').querySelectorAll('.row[data-play]')].map(r=>r.dataset.play);return order.filter(id=>SEL.has(id))};
+ const chosen=()=>{const order=rowIds($('lBody'));return order.filter(id=>SEL.has(id))};
  $('lsNewF').onsubmit=e=>{e.preventDefault();if(!SEL||!SEL.size)return toast(t('lsPick'));const ids=chosen();
    const name=$('lsName').value.trim()||(listState.group?L(listState.group):t('pNewPl'));const p=plCreate(name);p.ids=ids.slice();savePls();
    toast(t('lsMade',{p:p.name,n:ids.length}));stop();plRefresh();openList('pls',p.id)};
@@ -6216,7 +6300,7 @@ function uiAsk(o){return new Promise(res=>{const d=$('aDlg');$('aT').textContent
 }
 
 /* ===== 선택한 곡만 재생 · 선택한 곡 빼기 ===== */
-{const picked=()=>{const S=__lsel.SEL;if(!S)return[];const order=[...$('lBody').querySelectorAll('.row[data-play]')].map(r=>r.dataset.play);return order.filter(id=>S.has(id)).map(byId).filter(Boolean)};
+{const picked=()=>{const S=__lsel.SEL;if(!S)return[];const order=rowIds($('lBody'));return order.filter(id=>S.has(id)).map(byId).filter(Boolean)};
  $('lsPlay').onclick=()=>{const l=picked();if(!l.length)return toast(t('lsPick'));shuffle=false;modeUI();__lsel.stop();playFrom(l,l[0].id,t('lsSelPl'))};
  $('lsShuf').onclick=()=>{const l=picked();if(!l.length)return toast(t('lsPick'));shuffle=true;modeUI();__lsel.stop();playFrom(l,l[Math.random()*l.length|0].id,t('lsSelPl'))};
  $('lsDel').onclick=async()=>{const l=picked();if(!l.length)return toast(t('lsPick'));
