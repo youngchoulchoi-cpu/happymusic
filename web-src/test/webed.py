@@ -19,7 +19,7 @@ KEEP=['plCard','repCard','playerCard','clockCard','fold_music','fold_apps','addB
 SHOWN="ids=>ids.filter(i=>{let e=document.getElementById(i);if(!e||e.hidden||getComputedStyle(e).display==='none')return false;for(let p=e.parentElement;p;p=p.parentElement){if(p.classList.contains('sheet')||p.id==='desk')break;if(p.hidden||getComputedStyle(p).display==='none')return false}return true})"
 AND="""window.Android=new Proxy({appVersion:()=>'5.35',sdk:()=>34,saveWeb:()=>true,platform:()=>'%s',scan:()=>'[]',hasPerm:()=>true,hasAllFiles:()=>true,isNight:()=>false},{get:(o,k)=>k in o?o[k]:undefined});"""
 async def main():
-  site=serve('/home/claude/site');root=serve('/home/claude')
+  root=serve('/home/claude');site=root+'glass.html'
   async with async_playwright() as p:
     b=await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
     async def new(url,init='',w=390,h=844):
