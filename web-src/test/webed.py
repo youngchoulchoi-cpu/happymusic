@@ -9,7 +9,7 @@ def serve(root):
         def __init__(s,*a,**k):super().__init__(*a,directory=root,**k)
         def log_message(s,*a):pass
         def do_GET(s):
-            if s.path.split('?')[0] in('/','/index.html','/glass.html','/glass_5.9.60.html'):
+            if s.path.split('?')[0] in('/','/index.html','/glass.html','/glass_5.9.61.html'):
                 f='index.html' if s.path.split('?')[0] in('/','/index.html') else s.path.split('?')[0][1:]
                 h=open(root+'/'+f,encoding='utf8').read().replace(' window.__lyr={',' window.__ev=x=>eval(x);window.__lyr={',1).encode();s.send_response(200);s.send_header('content-type','text/html; charset=utf-8');s.end_headers();s.wfile.write(h);return
             super().do_GET()
@@ -47,7 +47,7 @@ async def main():
     # 앱 · PC 앱은 5.9.60 과 같은 것이 보여야 함
     for n,pf,w in(('app','android',390),('pc app','pc',1360)):
         r=[]
-        for u in('glass_5.9.60.html','glass.html'):
+        for u in('glass_5.9.61.html','glass.html'):
             pg=await new(root+u,AND%pf,w=w);x=await pg.evaluate(SHOWN,GONE+KEEP);nav=await pg.evaluate("[...document.querySelectorAll('.dNav [data-v]')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.dataset.v)");await ev(pg,'openSettings()');await pg.wait_for_timeout(300);r.append((x,nav,await pg.evaluate("[...document.querySelectorAll('.sheet.on')].map(x=>x.id)"),pg.er,await pg.evaluate("document.documentElement.classList.contains('web-ed')")))
         ok(f'{n}: identical to before, settings opens',r[0][:4]==r[1][:4] and 'settings' in r[1][2] and 'gear' in r[1][0]+['gear']*(n!='app') and not r[1][4] and not r[1][3],r);print('   ',n,len(r[1][0]),'cards',len(r[1][1]),'menus')
     await b.close()

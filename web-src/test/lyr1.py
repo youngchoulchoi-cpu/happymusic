@@ -98,6 +98,6 @@ async def main():
       P([{trackName:'Night',artistName:'Me',duration:60,instrumental:true}],{t:'Night',a:'Me'},60),P(null,{t:'x',a:''},0),P([r('Through the Night (밤편지)','IU (아이유)',282.9,{syncedLyrics:'[00:01]p'})],{t:'밤편지',a:'아이유'},253),__lyr.guesses({title:'01. 하늘 (Feat. 누구) [MV].mp3',artist:'가수'})]}""")
     ok('wrong songs refused, right ones accepted',g[0] is None and g[1]=={'v':'p'} and g[2] is None and g[4] is None and g[5]=={'inst':1} and g[6] is None and g[7]=={'v':'p'} and g[8][0]=={'t':'하늘','a':'가수'},g);print('  partial title:',g[3])
     ok('only title/artist sent',all(set(q)<={'q','track_name','artist_name'} for q in st['q']))
-    pc=await b.new_context(viewport={'width':1280,'height':800},locale='en-US');q=PG(await pc.new_page());q.on('pageerror',lambda e:errs.append(str(e)));await q.goto(URL);await q.wait_for_timeout(1200);v=await q.evaluate("WEB_VERSION+t('lyrAll')");ok('PC/English opens',v.startswith('5.9.61'),v);print('  ',v)
+    pc=await b.new_context(viewport={'width':1280,'height':800},locale='en-US');q=PG(await pc.new_page());q.on('pageerror',lambda e:errs.append(str(e)));await q.goto(URL);await q.wait_for_timeout(1200);v=await q.evaluate("WEB_VERSION+t('lyrAll')");ok('PC/English opens',v.startswith('5.9.62'),v);print('  ',v)
     ok('no page errors',not errs,errs);await b.close()
 asyncio.run(main());print('fails',F)
