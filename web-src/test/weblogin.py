@@ -40,6 +40,11 @@ async def main():
         q=await c.new_page();q.on('pageerror',lambda e:er.append(str(e)));q.on('console',lambda m:er.append(m.text) if 'Content Security' in m.text and 'raw' not in m.text else None);return q
     app=lambda q:WF(q,'window.__ready===true&&!!document.getElementById("awB")',timeout=15000)
     M=lambda q:q.inner_text('#msg')
+    for w in(300,320,360,390,1360):
+        c=await ctx(w,800);q=await page(c);await q.goto(U);await q.wait_for_selector('#m:not([hidden])');z=[]
+        for m in('tUp','tIn','lost'):
+            await q.click('#'+m);z.append(await q.evaluate("[document.documentElement.scrollWidth-innerWidth,Math.round(innerWidth-document.querySelector('.card').getBoundingClientRect().right-document.querySelector('.card').getBoundingClientRect().left)]"))
+        ok(f'fits a {w}px screen',all(a<=0 and abs(b)<=1 for a,b in z),z)
     c=await ctx();q=await page(c);await q.goto(U);await q.wait_for_selector('#m:not([hidden])');await q.screenshot(path='/tmp/w/l_in.png')
     ok('opens on login; no app content in page',not await q.evaluate("!!document.getElementById('home')") and '보관함' not in await q.content())
     raw=open('/home/claude/site/app.enc','rb').read();ok('app file is unreadable without the key',b'html' not in raw[:4000].lower() and '해피'.encode() not in raw)
