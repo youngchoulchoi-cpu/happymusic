@@ -28,6 +28,14 @@ async function rpc(fn: string, body: unknown) {
   const r = await fetch(env("SUPABASE_URL") + "/rest/v1/rpc/" + fn, { method: "POST", headers: h, body: JSON.stringify(body) });
   if (!r.ok) throw new Error(fn + " " + r.status); const t = await r.text(); return t ? JSON.parse(t) : null;
 }
+// 폰에서 복사하면 긴 줄 중간에 줄바꿈이 끼는 일이 있어 정리하고 읽음. 오류 기록에 내용이 남지 않게 함
+function account() {
+  let j: Record<string, string>;
+  try { j = JSON.parse(env("FCM_SA").replace(/[\u0000-\u001f\ufeff]+/g, "").trim()); } catch (_) { throw new Error("FCM_SA is not valid JSON"); }
+  const c = (v?: string) => (v ?? "").replace(/\s+/g, "");
+  if (!j.private_key || !j.client_email || !j.project_id) throw new Error("FCM_SA is not a service account");
+  return { project_id: c(j.project_id), client_email: c(j.client_email), private_key: j.private_key };
+}
 Deno.serve(async (req: Request) => {
   const out = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json" } });
   if (req.method !== "POST") return out({ err: "method" }, 405);
@@ -35,7 +43,7 @@ Deno.serve(async (req: Request) => {
   if (!Number.isSafeInteger(id) || !/^[0-9a-f]{48}$/.test(key)) return out({ err: "bad" }, 400);
   try {
     if (!env("FCM_SA")) return out({ err: "no_key" }, 503);
-    const sa = JSON.parse(env("FCM_SA")), j = await rpc("hm_push_job", { p_id: id, p_key: key });
+    const sa = account(), j = await rpc("hm_push_job", { p_id: id, p_key: key });
     if (!j) return out({ err: "none" }, 404);
     const at = await google(sa), bad: string[] = []; let ok = 0;
     await Promise.all(j.to.map(async (x: { u: string; t: string }) => {

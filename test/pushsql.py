@@ -23,7 +23,7 @@ q('drop function net.http_post(text,jsonb,jsonb,int)');ok('push trouble never bl
 js=r'''
 import fs from 'fs';import {generateKeyPairSync,createVerify} from 'crypto';import {stripTypeScriptTypes} from 'module';
 const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048,privateKeyEncoding:{type:'pkcs8',format:'pem'},publicKeyEncoding:{type:'spki',format:'pem'}});
-const E={FCM_SA:JSON.stringify({project_id:'happymusic-3c8e2',client_email:'a@b.iam',private_key:privateKey}),SUPABASE_URL:'https://s',SUPABASE_SERVICE_ROLE_KEY:'eyJx'};let H;const L=[];
+const E={FCM_SA:JSON.stringify({project_id:'happymusic-3c8e2',client_email:'a@b.iam',private_key:privateKey},null,2).replace(/.{61}/g,'$&\n'),SUPABASE_URL:'https://s',SUPABASE_SERVICE_ROLE_KEY:'eyJx'};let H;const L=[];
 globalThis.Deno={env:{get:k=>E[k]},serve:h=>{H=h}};
 globalThis.fetch=async(u,o)=>{L.push([u,o]);if(u.includes('oauth2')){const a=new URLSearchParams(o.body).get('assertion').split('.');const v=createVerify('RSA-SHA256');v.update(a[0]+'.'+a[1]);if(!v.verify(publicKey,Buffer.from(a[2],'base64url')))return new Response('bad',{status:400});return Response.json({access_token:'AT',expires_in:3600})}
  if(u.endsWith('hm_push_job'))return Response.json(JSON.parse(o.body).p_key[0]==='a'?{room:'R',title:'보라',body:'안녕',to:[{u:'1',t:'good'},{u:'2',t:'dead'}]}:null);if(u.endsWith('hm_push_bad'))return new Response('');
