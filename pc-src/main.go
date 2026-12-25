@@ -27,7 +27,7 @@ import (
 )
 
 const (
-	AppVersion  = "2.1"
+	AppVersion  = "2.2"
 	Port        = 47831
 	RepoPrefix  = "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/"
 	RepoPrefix2 = "https://github.com/youngchoulchoi-cpu/happymusic/"
@@ -712,19 +712,17 @@ func download(u string) {
 	dl.Unlock()
 }
 
+// 표식을 글자 그대로 쓰면 이 글자가 exe 안에서 먼저 발견돼 버전 확인이 실패하므로 [N]으로 나눠 쓴다
+var exeVerRe = regexp.MustCompile(`HM-APP-VERSIO[N]:(\d+(?:\.\d+)+);`)
+
 func exeVersion(p string) string {
 	b, err := os.ReadFile(p)
 	if err != nil {
 		return ""
 	}
-	i := strings.Index(string(b), "HM-APP-VERSION:")
-	if i < 0 {
+	m := exeVerRe.FindSubmatch(b)
+	if m == nil {
 		return ""
 	}
-	rest := string(b[i+15:])
-	j := strings.IndexByte(rest, ';')
-	if j < 0 || j > 20 {
-		return ""
-	}
-	return rest[:j]
+	return string(m[1])
 }
