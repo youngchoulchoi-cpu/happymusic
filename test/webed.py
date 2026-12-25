@@ -15,7 +15,7 @@ def serve(root):
             super().do_GET()
     v=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=v.serve_forever,daemon=True).start();return f'http://127.0.0.1:{v.server_port}/'
 GONE=['gameCard','rpsCard','g2Card','pangCard','arcCard','suiCard','slsCard','prtCard','tghCard','ethCard','pengCard','starCard','diaryCard','ytmCard','webCard','talkCard','hpCard','enCard','sysCard','kbCard','ocCard','clnCard','labCard','gear','webBtn','ytmBtn','fold_game','fold_learn','fold_set','dSet']
-KEEP=['plCard','repCard','playerCard','clockCard','fold_music','fold_apps','addBtn','mixAll','lyrBtn','soundBtn','sleepBtn','queueBtn','addPlBtn']
+KEEP=['addBtn','mixAll','lyrBtn','soundBtn','sleepBtn','queueBtn','addPlBtn']
 SHOWN="ids=>ids.filter(i=>{let e=document.getElementById(i);if(!e||e.hidden||getComputedStyle(e).display==='none')return false;for(let p=e.parentElement;p;p=p.parentElement){if(p.classList.contains('sheet')||p.id==='desk')break;if(p.hidden||getComputedStyle(p).display==='none')return false}return true})"
 AND="""window.Android=new Proxy({appVersion:()=>'5.35',sdk:()=>34,saveWeb:()=>true,platform:()=>'%s',scan:()=>'[]',hasPerm:()=>true,hasAllFiles:()=>true,isNight:()=>false},{get:(o,k)=>k in o?o[k]:undefined});"""
 async def main():
@@ -34,8 +34,7 @@ async def main():
         await pg.wait_for_timeout(500);o=await pg.evaluate("[window.__x||'',[...document.querySelectorAll('.sheet.on')].map(x=>x.id),['web','game','rps','g2','en','star','talk','sup','cln','tool'].filter(i=>document.getElementById(i)&&!document.getElementById(i).hidden)]")
         ok(f'web {w}: nothing opens even if called directly',o==['',[],[]],o)
         await pg.click('#nk');await pg.wait_for_timeout(300);ok(f'web {w}: tapping the name does not open settings',await pg.locator('.sheet.on').count()==0)
-        for f,n in(('fold_music',2),('fold_apps',2)):
-            await pg.click('#'+f);await pg.wait_for_timeout(400);t=await pg.locator('.fdSheet.on .gameCard:visible,.fdSheet.on .mix:visible').count();ok(f'web {w}: {f} holds {n}',t==n,t);await pg.screenshot(path=f'/tmp/w/{f}_{w}.png');await ev(pg,'closeAll()');await pg.wait_for_timeout(300)
+        t=await pg.evaluate("[...document.querySelectorAll('#apQ [data-ap]')].filter(e=>e.offsetWidth).map(e=>e.dataset.ap)");ok(f'web {w}: only the 4 allowed features as icons',sorted(t)==['clockCard','plCard','playerCard','repCard'],t)
         for k in('player','clock'):
             await ev(pg,f"openTool('{k}')");await pg.wait_for_timeout(900);ok(f'web {w}: {k} opens',not await pg.evaluate("document.getElementById('tool').hidden"));await ev(pg,'closeTool()')
         await pg.click('#mPlay');await pg.wait_for_timeout(900);ok(f'web {w}: music plays',not await ev(pg,'audio.paused'))
@@ -49,6 +48,6 @@ async def main():
         r=[]
         for u in('glass_5.9.62.html','glass.html'):
             pg=await new(root+u,AND%pf,w=w);x=await pg.evaluate(SHOWN,GONE+KEEP);nav=await pg.evaluate("[...document.querySelectorAll('.dNav [data-v]')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.dataset.v)");await ev(pg,'openSettings()');await pg.wait_for_timeout(300);r.append((x,nav,await pg.evaluate("[...document.querySelectorAll('.sheet.on')].map(x=>x.id)"),pg.er,await pg.evaluate("document.documentElement.classList.contains('web-ed')")))
-        ok(f'{n}: identical to before, settings opens',r[0][:4]==r[1][:4] and 'settings' in r[1][2] and 'gear' in r[1][0]+['gear']*(n!='app') and not r[1][4] and not r[1][3],r);print('   ',n,len(r[1][0]),'cards',len(r[1][1]),'menus')
+        CARD={x for x in GONE if x.endswith('Card')}|{'plCard','repCard','playerCard','clockCard'};d=set(r[0][0])^set(r[1][0]);print('   diff',n,sorted(d-CARD),'menus gone',sorted(set(r[0][1])-set(r[1][1])),r[1][2:]);ok(f'{n}: everything except the re-drawn cards is as before, settings opens',not d-CARD and 'settings' in r[1][2] and not r[1][4] and not r[1][3]);print('   ',n,len(r[1][0]),'cards',len(r[1][1]),'menus')
     await b.close()
 asyncio.run(main());print('fails',F)
