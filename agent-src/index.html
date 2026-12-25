@@ -31,41 +31,53 @@ small{color:var(--mute)}
   <div class="row"><span>설치된 해피뮤직</span><b id="vCur">-</b></div>
   <div class="row"><span>최신 해피뮤직</span><b id="vNew">-</b></div>
   <div class="row"><span>최신 화면 버전</span><b id="vWeb">-</b></div>
-  <div class="notes" id="notes"></div>
   <div class="bar" id="bar" hidden><i id="barI"></i></div>
   <p class="msg" id="msg"></p>
   <button class="pri" id="go" disabled>최신 버전 설치</button>
   <button class="sec" id="open">해피뮤직 열기</button>
   <button class="sec" id="recheck">다시 확인</button>
 </div>
-<div class="card">
-  <div class="st"><span>🛠</span><span>설치가 안 될 때</span></div>
-  <ol><li>'출처를 알 수 없는 앱 설치'를 이 앱에 허용해요 (아래 버튼).</li><li>저장 공간이 200MB 이상 남아 있는지 확인해요.</li><li>그래도 안 되면 '브라우저로 받기'로 파일을 받아 직접 열어요.</li><li>"앱이 설치되지 않았습니다"가 나오면 기존 해피뮤직을 삭제하고 설치해요. (설정·기록이 지워지니 해피뮤직의 '백업 · 복원'으로 먼저 백업해요.)</li></ol>
-  <button class="sec" id="perm">설치 권한 허용</button>
-  <button class="sec" id="ext">브라우저로 받기</button>
-</div>
 <div class="card" id="selfCard" hidden>
   <div class="st"><span>⬆</span><span>도우미 앱 새 버전 <small id="selfV"></small></span></div>
   <button class="sec" id="selfGo">도우미 앱 업데이트</button>
 </div>
+<div class="card" id="oldCard" hidden>
+  <div class="st"><span>🧹</span><span>예전 앱 정리</span></div>
+  <p class="msg" id="oldM"></p>
+  <button class="sec" id="oldGo" hidden>예전 해피뮤직 지우기 (앱 정보)</button>
+  <button class="sec" id="oldAg" hidden>예전 업데이트 도우미 지우기 (앱 정보)</button>
+</div>
+<div class="card" id="nCard" hidden>
+  <div class="st"><span>📝</span><span>바뀐 내용</span></div>
+  <div class="notes" id="notes"></div>
+  <button class="sec" id="nMore" hidden>모두 보기</button>
+</div>
+<div class="card">
+  <div class="st"><span>🛠</span><span>설치가 안 될 때</span></div>
+  <ol><li>'출처를 알 수 없는 앱 설치'를 이 앱에 허용해요 (아래 버튼).</li><li>저장 공간이 200MB 이상 남아 있는지 확인해요.</li><li>그래도 안 되면 '브라우저로 받기'로 파일을 받아 직접 열어요.</li><li>"앱이 설치되지 않았습니다"가 나와도 해피뮤직을 바로 지우지 마세요. 지우면 노래 기록·일기·가사가 사라져요. 먼저 폰을 껐다 켜고 다시 해 보세요.</li></ol>
+  <button class="sec" id="perm">설치 권한 허용</button>
+  <button class="sec" id="ext">브라우저로 받기</button>
+</div>
 <p style="text-align:center"><small id="me"></small></p>
 <script>
-const $=i=>document.getElementById(i),A=window.Android||null,PKG='com.turntable.player',RAW=p=>'https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/'+p;
+const $=i=>document.getElementById(i),A=window.Android||null,PKG='com.happymusic.app',OLD='com.turntable.player',OAG='com.turntable.updater',RAW=p=>'https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/'+p;
 let M=null,timer=null,target='';
 function vcmp(a,b){a=String(a||'0').split('.');b=String(b||'0').split('.');for(let i=0;i<Math.max(a.length,b.length);i++){const x=+a[i]||0,y=+b[i]||0;if(x!==y)return x<y?-1:1}return 0}
 function st(cls,txt){$('stCard').className='card '+cls;$('stT').textContent=txt}
-function installed(){try{return A&&A.pkgVersion?A.pkgVersion(PKG):''}catch(e){return ''}}
+function ver(p){try{return A&&A.pkgVersion?A.pkgVersion(p):''}catch(e){return ''}}
 async function check(){
   $('msg').textContent='';st('','확인 중…');$('go').disabled=true;
-  const cur=installed();$('vCur').textContent=cur||'설치 안 됨';$('open').hidden=!cur;
+  const cur=ver(PKG),old=ver(OLD),oag=ver(OAG);$('vCur').textContent=cur||(old?old+' (예전 앱)':'설치 안 됨');
+  $('oldCard').hidden=!((cur&&old)||oag);$('oldGo').hidden=!(cur&&old);$('oldAg').hidden=!oag;$('oldM').textContent=cur&&old?'예전 해피뮤직이 남아 있어요. 새 앱에서 노래 기록·일기·가사가 잘 보이는지 먼저 확인한 뒤 지워 주세요. 지우면 되돌릴 수 없어요.':oag?'이 새 도우미가 있으니 예전 도우미는 지워도 돼요.':'';$('open').hidden=!cur;
   try{const r=await fetch(RAW('update.json')+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;M=await r.json()}
   catch(e){st('bad','인터넷 연결을 확인해 주세요');$('go').disabled=false;$('go').textContent='다시 시도';$('go').onclick=check;return}
-  $('vNew').textContent=M.native||'-';$('vWeb').textContent=M.version||'-';
-  const n=M.notes&&(M.notes.ko||M.notes.en)||'';$('notes').textContent=n;
-  if(!cur){st('new','해피뮤직이 설치되어 있지 않아요');$('go').textContent='해피뮤직 설치';}
-  else if(vcmp(cur,M.native)<0){st('new','새 버전이 있어요 ('+cur+' → '+M.native+')');$('go').textContent='최신 버전 설치';}
+  const LV=M.app6||M.native,LU=M.app6Url||M.apkUrl;$('vNew').textContent=LV||'-';$('vWeb').textContent=M.version||'-';
+  const n=M.notes&&(M.notes.ko||M.notes.en)||'';const nl=(Array.isArray(n)?n:String(n).split('\n')).filter(Boolean);$('nCard').hidden=!nl.length;$('notes').textContent=nl.slice(0,3).join('\n');$('nMore').hidden=nl.length<4;$('nMore').onclick=()=>{$('notes').textContent=nl.join('\n');$('nMore').hidden=true};
+  if(!cur&&old){st('new','새 해피뮤직으로 바꿔 주세요');$('go').textContent='새 해피뮤직 설치';$('msg').textContent='예전 앱은 지우지 마세요. 설치한 뒤 예전 앱의 📦 이사하기로 기록을 옮겨요.'}
+  else if(!cur){st('new','해피뮤직이 설치되어 있지 않아요');$('go').textContent='해피뮤직 설치';}
+  else if(vcmp(cur,LV)<0){st('new','새 버전이 있어요 ('+cur+' → '+LV+')');$('go').textContent='최신 버전 설치';}
   else{st('ok','최신 버전이에요');$('go').textContent='다시 설치 (복구)';}
-  $('go').disabled=false;$('go').onclick=()=>install(M.apkUrl);
+  $('go').disabled=false;$('go').onclick=()=>install(LU);
   const me=A&&A.appVersion?A.appVersion():'';$('me').textContent='업데이트 도우미 '+(me||'');
   if(M.agent&&M.agentUrl&&me&&vcmp(me,M.agent)<0){$('selfCard').hidden=false;$('selfV').textContent=me+' → '+M.agent;$('selfGo').onclick=()=>install(M.agentUrl)}
 }
@@ -82,7 +94,8 @@ function install(url){
 $('open').onclick=()=>{if(!(A&&A.openApp&&A.openApp(PKG)))$('msg').textContent='해피뮤직을 열 수 없어요.'};
 $('recheck').onclick=check;
 $('perm').onclick=()=>{try{A.requestInstallPermission()}catch(e){}};
-$('ext').onclick=()=>{const u=M&&M.apkUrl||RAW('apk/');try{A.openExternal(u)}catch(e){location.href=u}};
+$('oldGo').onclick=()=>{try{A.appInfo(OLD)}catch(e){}};$('oldAg').onclick=()=>{try{A.appInfo(OAG)}catch(e){}};
+$('ext').onclick=()=>{const u=M&&(M.app6Url||M.apkUrl)||RAW('apk/HappyMusic.apk');try{A.openExternal(u)}catch(e){location.href=u}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 try{A&&A.bootOk&&A.bootOk()}catch(e){}
 window.__ready=true;check();
