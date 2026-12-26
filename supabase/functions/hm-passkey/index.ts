@@ -1,7 +1,9 @@
-// 패스키: 만들기·로그인 검사. 해피톡 앱은 웹의 passkey/ 화면을 거쳐 한 번만 쓰는 교환권을 받아 로그인하고, 웹은 바로 로그인함
+// 로그인 도우미: 패스키, 구글, 통합계정. 해피톡 앱은 웹의 passkey/ 화면을 거쳐 한 번만 쓰는 교환권을 받아 로그인하고, 웹은 바로 로그인함
 import { generateAuthenticationOptions, generateRegistrationOptions, verifyAuthenticationResponse, verifyRegistrationResponse } from 'npm:@simplewebauthn/server@14.2.1'
+import { createRemoteJWKSet, jwtVerify } from 'npm:jose@6.3.1'
 
 const SITE = 'https://youngchoulchoi-cpu.github.io', RP = 'youngchoulchoi-cpu.github.io'
+const GID = '1009444822068-ehdnm5na43n4vbaqj8cmkqme1is5bjjj.apps.googleusercontent.com', GKEYS = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'))
 const PC = ['http://127.0.0.1:47831', 'http://localhost:47831'], ORIGINS = [SITE, 'https://appassets.androidplatform.net', ...PC]
 const URL_ = Deno.env.get('SUPABASE_URL')!, enc = new TextEncoder()
 const secret = () => { try { const k = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? ''); if (k.default) return String(k.default) } catch { /* 예전 방식 */ } return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')! }
@@ -51,6 +53,15 @@ const check = async (res: any) => {
   if (!(await rpc('pk_used', { p_ch: chOf(res), p_id: res.id, p_counter: v.authenticationInfo.newCounter }))) return { err: 'old' }
   return { c }
 }
+// 이 이메일의 해피톡 로그인을 만들어 줌 (메일은 보내지 않음)
+const mint = async (email: string) => {
+  const g = await fetch(`${URL_}/auth/v1/admin/generate_link`, { method: 'POST', headers: adm(), body: JSON.stringify({ type: 'magiclink', email }) })
+  if (!g.ok) throw new Error('link ' + g.status)
+  const j = await g.json(), token_hash = j.hashed_token ?? j.properties?.hashed_token
+  const s = await fetch(`${URL_}/auth/v1/verify`, { method: 'POST', headers: { apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? secret(), 'content-type': 'application/json' }, body: JSON.stringify({ type: 'magiclink', token_hash }) })
+  if (!s.ok) throw new Error('verify ' + s.status)
+  return s.json()
+}
 const acts: Record<string, (b: any, req: Request) => Promise<unknown>> = {
   ticket: async (b, q) => { const w = await who(q, b); return w ? rpc('pk_ticket', w) : { ok: false, err: 'out' } },
   list: async (b, q) => { const w = await who(q, b); return w ? rpc('pk_list', w) : { ok: false, err: 'out' } },
@@ -71,23 +82,37 @@ const acts: Record<string, (b: any, req: Request) => Promise<unknown>> = {
   code: async (b) => {
     if (!/^[0-9a-f]{64}$/.test(b.cc)) return { ok: false, err: 'bad' }
     const r = await check(b.res); if (r.err) return { ok: false, err: r.err }
-    if (r.c.kind !== 'talk') return { ok: false, err: 'kind' }
-    const code = await rpc('pk_code', { p_id: b.res.id, p_cc: b.cc }); return code ? { ok: true, code, name: r.c.name } : { ok: false, err: 'bad' }
+    const code = await rpc('pk_code', { p_id: b.res.id, p_cc: b.cc }); return code ? { ok: true, code, name: r.c.name } : { ok: false, err: 'kind' }
   },
   redeem: async (b) => {
     if (!/^[0-9a-f]{48}$/.test(b.code) || !/^[0-9a-f]{64}$/.test(b.v)) return { ok: false, err: 'bad' }
     const email = await rpc('pk_redeem', { p_code: b.code, p_v: b.v }); if (!email) return { ok: false, err: 'old' }
-    const g = await fetch(`${URL_}/auth/v1/admin/generate_link`, { method: 'POST', headers: adm(), body: JSON.stringify({ type: 'magiclink', email }) })
-    if (!g.ok) throw new Error('link ' + g.status)
-    const j = await g.json(), token_hash = j.hashed_token ?? j.properties?.hashed_token
-    const s = await fetch(`${URL_}/auth/v1/verify`, { method: 'POST', headers: { apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? secret(), 'content-type': 'application/json' }, body: JSON.stringify({ type: 'magiclink', token_hash }) })
-    if (!s.ok) throw new Error('verify ' + s.status)
-    return { ok: true, ses: await s.json() }
+    return { ok: true, ses: await mint(email) }
   },
   web: async (b) => {
     const r = await check(b.res); if (r.err) return { ok: false, err: r.err }
-    if (r.c.kind !== 'web') return { ok: false, err: 'kind' }
     return rpc('pk_web_login', { p_id: b.res.id, p_keep: b.keep === true, p_pass: typeof b.pass === 'string' ? b.pass : null })
+  },
+  // 구글이 서명한 로그인 확인서를 검사하고 교환권을 줌. 확인서는 이 요청의 확인값(cc)에 묶여 있어야 함
+  google: async (b) => {
+    if (!/^[0-9a-f]{64}$/.test(b.cc) || typeof b.cred !== 'string') return { ok: false, err: 'bad' }
+    const { payload: p } = await jwtVerify(b.cred, GKEYS, { audience: GID, issuer: ['https://accounts.google.com', 'accounts.google.com'], algorithms: ['RS256'], maxTokenAge: '10m', clockTolerance: 30 })
+    if (p.nonce !== b.cc || !p.sub || p.email_verified !== true || typeof p.email !== 'string') return { ok: false, err: 'bad' }
+    return { ok: true, code: await rpc('uni_google', { p_sub: p.sub, p_email: p.email, p_cc: b.cc }) }
+  },
+  // 구글·웹 아이디로 해피톡 로그인. 처음이면 통합계정 전환을 물어봄
+  talk: async (b) => {
+    if (!/^[0-9a-f]{48}$/.test(b.code) || !/^[0-9a-f]{64}$/.test(b.v)) return { ok: false, err: 'bad' }
+    const act = ['new', 'join', 'same'].includes(b.act) ? b.act : null
+    const r = await rpc('uni_talk', { p_code: b.code, p_v: b.v, p_act: act, p_id: act === 'join' ? String(b.id) : null, p_pw: act === 'join' ? String(b.pw) : null })
+    if (!r.ok) return r
+    if (r.create) {
+      const u = await fetch(`${URL_}/auth/v1/admin/users`, { method: 'POST', headers: adm(), body: JSON.stringify({ email: r.create, password: crypto.randomUUID() + crypto.randomUUID(), email_confirm: true }) })
+      if (!u.ok) throw new Error('create ' + u.status)
+      if (!(await rpc('uni_talk_made', { p_code: b.code, p_v: b.v, p_talk: (await u.json()).id }))) return { ok: false, err: 'taken' }
+      r.email = r.create
+    }
+    return { ok: true, ses: await mint(r.email) }
   },
 }
 Deno.serve(async (req) => {
