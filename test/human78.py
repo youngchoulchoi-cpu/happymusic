@@ -1,0 +1,59 @@
+import asyncio,http.server,threading,json,os,sys
+from playwright.async_api import async_playwright
+KEY=os.environ['K'];F=0
+def ok(n,c,e=''):
+    global F;F+=not c;print('PASS' if c else 'FAIL',n,'' if c else str(e)[:300],flush=True)
+class H(http.server.SimpleHTTPRequestHandler):
+    def __init__(s,*a,**k):super().__init__(*a,directory='/home/claude/site',**k)
+    def log_message(s,*a):pass
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=srv.serve_forever,daemon=True).start();U=f'http://127.0.0.1:{srv.server_port}/'
+CF="window.turnstile={render:function(q,o){var f=document.createElement('iframe');f.src='https://challenges.cloudflare.com/x';f.width=300;f.height=65;document.querySelector(q).appendChild(f);window.__o=o;setTimeout(function(){MODE},500);return 'w1'},remove:function(){}}"
+SES={'ok':True,'uid':'11111111-2222','name':'시험','token':'t','key':KEY,'exp':4102444800}
+async def RDY(g,t=20):
+    for _ in range(t*5):
+        try:
+            if await g.evaluate('()=>window.__ready===true'):return
+        except Exception as e:
+            if 'context' not in str(e) and 'navigat' not in str(e):raise
+        await asyncio.sleep(.2)
+    raise Exception('app did not open '+str(await g.evaluate("()=>document.body.innerText.slice(0,200)")))
+async def main():
+  async with async_playwright() as p:
+    b=await p.chromium.launch()
+    async def new(st):
+        c=await b.new_context(viewport={'width':390,'height':760},locale='ko-KR',color_scheme='dark',service_workers='block');st['calls']=[]
+        async def r_(r):
+            u=r.request.url;h={'access-control-allow-origin':'*','access-control-allow-headers':'*','content-type':'application/json'}
+            if 'turnstile/v0/api.js' in u:
+                if st.get('nojs'):return await r.abort()
+                return await r.fulfill(content_type='text/javascript',body=CF.replace('MODE',st.get('mode',"o.callback('tok')")))
+            if 'challenges.cloudflare.com/x' in u:return await r.fulfill(content_type='text/html',body='<body style="font:14px sans-serif">확인 창</body>')
+            if 'web-human' in u:
+                if r.request.method=='OPTIONS':return await r.fulfill(status=204,headers=h)
+                if st.get('off'):return await r.abort()
+                t=json.loads(r.request.post_data)['t'];st['calls'].append(('human',t));return await r.fulfill(headers=h,body=json.dumps(st['ans'] if t else st.get('ans0',{'ok':False,'err':'none'})))
+            if '/rpc/' in u:
+                if r.request.method=='OPTIONS':return await r.fulfill(status=204,headers=h)
+                if st.get('off'):return await r.abort()
+                d=json.loads(r.request.post_data);st['calls'].append((u.split('/')[-1],d.get('p_pass')));q=st.get('need')
+                if q:st['need']=False;return await r.fulfill(headers=h,body='{"ok":false,"err":"human"}')
+                return await r.fulfill(headers=h,body=json.dumps(SES))
+            if '127.0.0.1' in u or u.startswith('blob:'):return await r.continue_()
+            await r.abort()
+        await c.route('**/*',r_);g=await c.new_page();g.E=[];g.on('pageerror',lambda e:g.E.append(str(e)[:150]));g.on('console',lambda m:g.E.append(m.text[:150]) if 'Security Policy' in m.text else None);return c,g
+    vis=lambda g,i:g.is_visible('#'+i)
+    async def login(g):
+        await g.fill('#id','siheom');await g.fill('#pw','abcd12345');await g.check('#keep');await g.click('#go')
+    st={'ans':{'ok':True,'pass':'P1'}};c,g=await new(st);await g.goto(U);await g.wait_for_selector('#hum:not([hidden])');await g.wait_for_selector('#ts iframe');await g.wait_for_timeout(150);await g.screenshot(path='/tmp/w/h1.png')
+    ok('check screen first, login hidden',not await vis(g,'m'));await g.wait_for_selector('#m:not([hidden])');await login(g);await RDY(g)
+    ok('login sends the pass and app opens',('webacc_login','P1') in st['calls'],st['calls']);ok('no errors, no policy blocks',not g.E,g.E)
+    st['calls'].clear();await g.reload();await g.wait_for_selector('#hum:not([hidden])');ok('checked again on every visit',True);await RDY(g);ok('logged-in visit: check then app',[x[0] for x in st['calls']][:2]==['human','webacc_check'],st['calls'])
+    st['off']=True;st['nojs']=True;await g.reload();await RDY(g,30);ok('no internet: logged-in device still opens',True);await c.close()
+    st={'ans':{'ok':False,'err':'bot'}};c,g=await new(st);await g.goto(U);await g.wait_for_selector('#humR:not([hidden])');ok('bot is refused, login stays hidden',not await vis(g,'m'));await g.screenshot(path='/tmp/w/h2.png');st['ans']={'ok':True,'pass':'P2'};await g.click('#humR');await g.wait_for_selector('#m:not([hidden])');ok('retry works',True)
+    st['need']=True;await login(g);await g.wait_for_selector('#hum:not([hidden])');await g.wait_for_selector('#m:not([hidden])');ok('expired pass: asks again',True,'');await g.click('#go');await RDY(g);ok('then logs in',True);await c.close()
+    st={'nojs':True,'ans':{}};c,g=await new(st);await g.goto(U);await g.wait_for_selector('#humR:not([hidden])',timeout=20000);ok('check window blocked: message + retry','광고' in await g.inner_text('#humS'));st['ans0']={'ok':True,'off':True};await g.click('#humR');await g.wait_for_selector('#m:not([hidden])',timeout=20000);ok('switch off: opens without check',True);await c.close()
+    st={'mode':"o['error-callback']('110200')",'ans':{}};c,g=await new(st);await g.goto(U);await g.wait_for_selector('#humR:not([hidden])');ok('error shows its number','110200' in await g.inner_text('#humS'));await c.close()
+    await b.close()
+  from PIL import Image
+  o=Image.new('RGB',(790,760));[o.paste(Image.open(f'/tmp/w/h{i}.png').convert('RGB'),((i-1)*400,0)) for i in(1,2)];o.save('/tmp/w/m.png')
+asyncio.run(main());print('fails',F)
