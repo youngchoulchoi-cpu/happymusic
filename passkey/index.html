@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ilP/aWH8IKMCvN7RSPoeMFk/xFhqmq9jTLKNPBFjxgE='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://rcntvjtlmrircjcynuiv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
+<title>해피톡 패스키</title><link rel="icon" href="../icon-192.png">
+<style>
+:root{--bg:#eceef3;--card:#fff;--tx:#1b1d23;--sub:#5d6370;--ac:#4b57e0;--on:#fff;--ln:#dfe2ea;--er:#c4213c}
+@media(prefers-color-scheme:dark){:root{--bg:#1f2126;--card:#2a2d34;--tx:#f1f2f5;--sub:#a9afbc;--ac:#8f99ff;--on:#14161c;--ln:#3a3e48;--er:#ff8296}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,"Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;display:grid;place-items:center;padding:20px 16px}
+main{width:100%;max-width:400px;text-align:center}
+img{width:68px;height:68px;border-radius:17px}h1{font-size:22px;line-height:1.35;margin:14px 0 6px}p{margin:0;color:var(--sub)}
+button{width:100%;min-height:52px;border-radius:15px;border:0;background:var(--ac);color:var(--on);font:inherit;font-weight:700;cursor:pointer;margin-top:20px}
+button.g{background:none;color:var(--tx);border:1px solid var(--ln);margin-top:10px}button:disabled{opacity:.55;cursor:default}
+#m{min-height:24px;margin-top:14px;font-size:15px}#m.e{color:var(--er)}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style></head><body><main><img src="../icon-192.png" alt=""><h1 id="h"></h1><p id="d"></p><button type="button" id="go"></button><button type="button" class="g" id="no"></button><p id="m" role="status"></p></main><script>
+(()=>{'use strict';
+const API='https://rcntvjtlmrircjcynuiv.supabase.co/functions/v1/hm-passkey',PC=['http://127.0.0.1:47831','http://localhost:47831'],$=i=>document.getElementById(i),ko=/^ko/i.test(navigator.language||'ko'),L=(a,b)=>ko?a:b;
+document.documentElement.lang=ko?'ko':'en';
+const framed=window.top!==window.self,ao=location.ancestorOrigins;
+// PC 앱 말고 다른 곳이 화면 안에 띄우면 아무것도 안 함
+if(framed&&(!ao||ao.length!==1||!PC.includes(ao[0]))){document.body.textContent='';return}
+const q=new URLSearchParams(location.hash.slice(1)),T=/^[0-9a-f]{64}$/.test(q.get('t')||'')?q.get('t'):'',CC=/^[0-9a-f]{64}$/.test(q.get('c')||'')?q.get('c'):'',S=/^[0-9a-f]{32}$/.test(q.get('s')||'')?q.get('s'):'',mk=!!T;
+try{history.replaceState(null,'',location.pathname)}catch(e){}
+// 브라우저가 열어 둔 같은 탭을 다시 쓰면 새 요청으로 다시 시작
+addEventListener('hashchange',()=>location.reload());
+const E={old:L('시간이 지났어요. 앱에서 다시 시작해 주세요.','This expired. Start again from the app.'),kind:L('웹용 패스키예요. 해피톡용 패스키를 골라 주세요.','That passkey is for the web player. Choose the HappyTalk one.'),unknown:L('서버에서 지운 패스키예요. 다른 방법으로 로그인해 주세요.','This passkey was removed. Sign in another way.'),dup:L('이 기기에는 이미 패스키가 있어요.','This device already has a passkey.'),net:L('서버에 연결할 수 없어요. 인터넷을 확인하고 다시 눌러 주세요.','Can’t reach the server. Check your connection and try again.'),bad:L('확인하지 못했어요. 다시 눌러 주세요.','Couldn’t verify. Please try again.')};
+const say=(x,e)=>{$('m').textContent=x||'';$('m').className=e?'e':''};
+const call=b=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:c.signal,credentials:'omit'}).then(r=>r.json(),()=>({ok:false,err:'net'})).finally(()=>clearTimeout(t))};
+const un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),en=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const list=a=>(a||[]).map(x=>({...x,type:'public-key',id:un(x.id)}));
+const make=async o=>{const c=await navigator.credentials.create({publicKey:{...o,challenge:un(o.challenge),user:{...o.user,id:un(o.user.id)},excludeCredentials:list(o.excludeCredentials)}}),r=c.response;
+  return {id:c.id,rawId:en(c.rawId),type:c.type,authenticatorAttachment:c.authenticatorAttachment||undefined,clientExtensionResults:{},response:{clientDataJSON:en(r.clientDataJSON),attestationObject:en(r.attestationObject),transports:r.getTransports?r.getTransports():[]}}};
+const get=async o=>{const c=await navigator.credentials.get({publicKey:{...o,challenge:un(o.challenge),allowCredentials:list(o.allowCredentials)}}),r=c.response;
+  return {id:c.id,rawId:en(c.rawId),type:c.type,authenticatorAttachment:c.authenticatorAttachment||undefined,clientExtensionResults:{},response:{clientDataJSON:en(r.clientDataJSON),authenticatorData:en(r.authenticatorData),signature:en(r.signature),userHandle:r.userHandle?en(r.userHandle):undefined}}};
+const ua=navigator.userAgent,label=/iPhone/.test(ua)?'아이폰':/iPad/.test(ua)?'아이패드':/Android/.test(ua)?'안드로이드 폰':/Windows/.test(ua)?'윈도우 PC':/Mac/.test(ua)?'맥':'이 기기';
+let back='';
+const home=o=>{if(framed){for(const p of PC)parent.postMessage({hmPk:1,...o},p);return}
+  back='happymusic://passkey?'+new URLSearchParams(o);$('go').textContent=L('해피뮤직으로 돌아가기','Back to HappyMusic');$('go').disabled=false;$('no').hidden=true;location.href=back};
+const okWA=!!(window.PublicKeyCredential&&navigator.credentials),ready=okWA&&(mk||(CC&&S));
+$('h').textContent=mk?L('패스키를 만들까요?','Create a passkey?'):L('패스키로 해피톡 로그인','Sign in to HappyTalk with a passkey');
+$('d').textContent=mk?L('다음부터 비밀번호 대신 지문, 얼굴, 화면 잠금으로 로그인해요','Next time, sign in with your fingerprint, face or screen lock instead of a password'):L('이 기기의 지문, 얼굴, 화면 잠금으로 확인해요','Confirm with this device’s fingerprint, face or screen lock');
+$('go').textContent=mk?L('패스키 만들기','Create passkey'):L('패스키로 로그인','Sign in with passkey');$('no').textContent=L('취소','Cancel');
+$('no').onclick=()=>home({x:'1'});
+if(!ready){$('go').hidden=true;$('no').hidden=!framed;say(okWA?E.old:L('이 브라우저에서는 패스키를 쓸 수 없어요. 크롬이나 삼성 인터넷을 기본 브라우저로 바꿔 주세요.','This browser doesn’t support passkeys. Set Chrome or Samsung Internet as your default browser.'),true);return}
+$('go').onclick=async()=>{if(back){location.href=back;return}
+  $('go').disabled=true;say(L('잠시만요…','One moment…'));let r;
+  try{
+    const o=await call(mk?{a:'reg',ticket:T}:{a:'login'});if(!o.ok)throw o.err;
+    const res=mk?await make(o.opt):await get(o.opt);
+    r=await call(mk?{a:'reg2',ticket:T,res,label}:{a:'code',res,cc:CC});
+    if(!r.ok){if(r.err==='unknown'&&PublicKeyCredential.signalUnknownCredential)PublicKeyCredential.signalUnknownCredential({rpId:location.hostname,credentialId:res.id}).catch(()=>{});throw r.err}
+  }catch(e){$('go').disabled=false;const n=e&&e.name;
+    say(n==='InvalidStateError'?E.dup:n==='NotAllowedError'||n==='AbortError'?(mk?L('만들지 않았어요. 다시 하려면 버튼을 눌러 주세요.','Not created. Tap the button to try again.'):L('확인하지 않았거나 이 기기에 패스키가 없어요.','Not confirmed, or there’s no passkey on this device.')):E[e]||E.bad,true);return}
+  $('h').textContent=mk?L('패스키를 만들었어요','Passkey created'):L('확인했어요','Confirmed');$('d').textContent=L('해피뮤직으로 돌아가고 있어요','Taking you back to HappyMusic');say('');
+  home(mk?{r:'1'}:{k:r.code,s:S})};
+})();
+</script></body></html>
