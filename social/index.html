@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aWNrA84K4MV4lnfQNyfFaBQEWyfgXsDGWaI9VIu5LZ4='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://rcntvjtlmrircjcynuiv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r3x9raitx/Smp1oNcIdtvYbCTvnP3UyHGfujeGn+6hg='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://rcntvjtlmrircjcynuiv.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
-<title>카카오로 계속하기</title><link rel="icon" href="../icon-192.png">
+<title>해피뮤직 로그인</title><link rel="icon" href="../icon-192.png">
 <style>
 :root{--bg:#eceef3;--tx:#1b1d23;--sub:#5d6370;--ac:#4b57e0;--on:#fff;--ln:#cfd3dd;--er:#c4213c}
 @media(prefers-color-scheme:dark){:root{--bg:#1f2126;--tx:#f1f2f5;--sub:#a9afbc;--ac:#8f99ff;--on:#14161c;--ln:#3a3e48;--er:#ff8296}}
@@ -14,27 +14,28 @@ button{width:100%;min-height:52px;border-radius:15px;border:0;background:var(--a
 </style></head><body><main><img src="../icon-192.png" alt=""><h1 id="h"></h1><p id="d"></p><button type="button" id="go" hidden></button><button type="button" class="g" id="no" hidden></button><p id="m" role="status"></p></main><script>
 (()=>{'use strict';
 if(window.top!==window.self){document.body.textContent='';return}
-const API='https://rcntvjtlmrircjcynuiv.supabase.co/functions/v1/hm-passkey',KID='d8dd58ecd47ca3cf48a5d860c6beb02e',ME=location.origin+location.pathname,$=i=>document.getElementById(i),ko=/^ko/i.test(navigator.language||'ko'),L=(a,b)=>ko?a:b;
+const API='https://rcntvjtlmrircjcynuiv.supabase.co/functions/v1/hm-passkey',ID={kakao:'d8dd58ecd47ca3cf48a5d860c6beb02e',naver:'3QBnXcdIHWryc3YtKHtx'},ME=location.origin+location.pathname,$=i=>document.getElementById(i),ko=/^ko/i.test(navigator.language||'ko'),L=(a,b)=>ko?a:b;
 document.documentElement.lang=ko?'ko':'en';
 const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search),ss={get:k=>{try{return JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>sessionStorage.setItem(k,JSON.stringify(v)),del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
 try{history.replaceState(null,'',location.pathname)}catch(e){}addEventListener('hashchange',()=>location.reload());
 const say=(x,e)=>{$('m').textContent=x||'';$('m').className=e?'e':''};
-$('h').textContent=L('카카오로 계속하기','Continue with Kakao');$('d').textContent=L('해피뮤직은 카카오 회원번호만 확인해요','HappyMusic only sees your Kakao member number');
+let N='';const who=k=>{const n=k==='naver';N=n?L('네이버','Naver'):L('카카오','Kakao');document.title=$('h').textContent=L(N+'로 계속하기','Continue with '+N);$('d').textContent=n?L('해피뮤직은 네이버 회원 식별값만 확인해요','HappyMusic only uses your Naver member ID'):L('해피뮤직은 카카오 회원번호만 확인해요','HappyMusic only sees your Kakao member number')};
 const url=(p,k)=>{const a=k?'k='+k+'&s='+p.s:'x=1';return p.x==='app'?'happymusic://google?'+a:p.x==='pc'?'http://127.0.0.1:47831/#hmret?'+a:'../'+(k?'#hmg?'+a:'')};
 const fail=(x,p)=>{say(x,true);if(p){$('no').hidden=false;$('no').textContent=L('해피뮤직으로 돌아가기','Back to HappyMusic');$('no').onclick=()=>{location.href=url(p,'')}}};
 const old=L('시간이 지났어요. 해피뮤직에서 다시 눌러 주세요.','This expired. Start again from HappyMusic.');
-if(h.has('c')){ // 1. 해피뮤직에서 옴 → 카카오로
+if(h.has('c')){ // 1. 해피뮤직에서 옴 → 카카오·네이버로
+  const k=h.get('p')==='naver'?'naver':'kakao';who(k);
   const c=h.get('c'),s=h.get('s'),x=h.get('x');
   if(!/^[0-9a-f]{64}$/.test(c)||!/^[0-9a-f]{32}$/.test(s||'')||!['web','app','pc'].includes(x)){fail(old);return}
   const st=[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');
-  try{ss.set('hm_soc',{c,s,x,st,t:Date.now()+6e5})}catch(e){fail(L('브라우저의 저장 기능이 꺼져 있어요. 시크릿 창이 아닌 창에서 다시 해 주세요.','Browser storage is off. Try again outside private mode.'),{s,x});return}
-  const u='https://kauth.kakao.com/oauth/authorize?'+new URLSearchParams({response_type:'code',client_id:KID,redirect_uri:ME,state:st,nonce:c,scope:'openid'});
-  say(L('카카오로 이동하고 있어요','Taking you to Kakao'));$('go').textContent=L('카카오 열기','Open Kakao');$('go').hidden=false;$('go').onclick=()=>{location.href=u};location.href=u;return}
-const p=ss.get('hm_soc');ss.del('hm_soc'); // 2. 카카오에서 돌아옴
+  try{ss.set('hm_soc',{c,s,x,st,k,t:Date.now()+6e5})}catch(e){fail(L('브라우저의 저장 기능이 꺼져 있어요. 시크릿 창이 아닌 창에서 다시 해 주세요.','Browser storage is off. Try again outside private mode.'),{s,x});return}
+  const u=(k==='naver'?'https://nid.naver.com/oauth2.0/authorize?':'https://kauth.kakao.com/oauth/authorize?')+new URLSearchParams({response_type:'code',client_id:ID[k],redirect_uri:ME,state:st,...(k==='naver'?{}:{nonce:c,scope:'openid'})});
+  say(L(N+'로 이동하고 있어요','Taking you to '+N));$('go').textContent=L(N+' 열기','Open '+N);$('go').hidden=false;$('go').onclick=()=>{location.href=u};location.href=u;return}
+const p=ss.get('hm_soc');ss.del('hm_soc');who(p&&p.k); // 2. 돌아옴
 if(!p||!q.get('state')||q.get('state')!==p.st||p.t<Date.now()){fail(old);return}
-if(!q.get('code')){fail(q.get('error')==='access_denied'?L('카카오 로그인을 취소했어요.','You cancelled Kakao sign-in.'):L('카카오에서 로그인하지 못했어요. 잠시 뒤 다시 해 주세요.','Kakao sign-in didn’t work. Please try again later.'),p);return}
+if(!q.get('code')){fail(q.get('error')==='access_denied'?L(N+' 로그인을 취소했어요.','You cancelled '+N+' sign-in.'):L(N+'에서 로그인하지 못했어요. 잠시 뒤 다시 해 주세요.',N+' sign-in didn’t work. Please try again later.'),p);return}
 say(L('확인하고 있어요…','Checking…'));const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
-fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'kakao',code:q.get('code'),cc:p.c}),signal:ac.signal,credentials:'omit'}).then(r=>r.json()).catch(()=>({})).then(j=>{clearTimeout(tm);
+fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:p.k==='naver'?'naver':'kakao',code:q.get('code'),state:p.st,cc:p.c}),signal:ac.signal,credentials:'omit'}).then(r=>r.json()).catch(()=>({})).then(j=>{clearTimeout(tm);
   if(!j.ok){fail(L('확인하지 못했어요. 해피뮤직으로 돌아가 다시 눌러 주세요.','Couldn’t verify. Go back to HappyMusic and try again.'),p);return}
   const u=url(p,j.code);$('go').hidden=false;$('go').textContent=L('해피뮤직으로 돌아가기','Back to HappyMusic');$('go').onclick=()=>{location.href=u};say(L('해피뮤직으로 돌아가고 있어요','Taking you back to HappyMusic'));location.href=u});
 })();
