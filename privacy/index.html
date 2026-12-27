@@ -18,6 +18,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;v
 <tr><th>해피톡 대화</th><td>보낸 메시지와 파일. 같은 대화방에 있는 사람에게 보여 줘요. 서버를 관리하는 운영자는 기술적으로 볼 수 있어요.</td></tr>
 <tr><th>게임 랭킹</th><td>해피톡 별명과 게임 점수. 해피톡 회원끼리 보는 순위표에 써요.</td></tr>
 <tr><th>구글로 로그인할 때</th><td>구글이 주는 계정 번호와 이메일 주소. 같은 사람인지 확인하고 계정을 연결하는 데만 써요. 이름과 사진은 저장하지 않아요. 구글 비밀번호는 받지 않아요.</td></tr>
+<tr><th>카카오로 로그인할 때</th><td>카카오가 주는 회원번호. 같은 사람인지 확인하고 계정을 연결하는 데만 써요. 카카오톡 이름, 사진, 친구 목록은 받지 않아요.</td></tr>
 <tr><th>패스키</th><td>로그인 확인용 공개 열쇠, 기기 종류, 만든 날과 쓴 날. 지문과 얼굴 정보는 기기 밖으로 나오지 않아요.</td></tr>
 <tr><th>알림</th><td>해피톡 알림을 켜면 휴대폰의 알림 주소를 저장해요.</td></tr>
 <tr><th>보안</th><td>비밀번호를 여러 번 틀리는 것을 막으려고, 알아볼 수 없게 바꾼 접속 주소를 저장해요.</td></tr>
@@ -28,6 +29,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;v
 <ul>
 <li><b>Supabase</b>: 계정과 해피톡 대화를 저장해요.</li>
 <li><b>Google</b>: 구글 로그인, 해피톡 알림, 글꼴에 써요.</li>
+<li><b>Kakao</b>: 카카오 로그인에 써요.</li>
 <li><b>Cloudflare</b>: 웹에 들어온 것이 사람인지 확인해요.</li>
 <li><b>GitHub</b>: 웹 화면과 업데이트 파일을 보내 줘요.</li>
 <li><b>LRCLIB</b>: 가사를 찾을 때 노래 제목과 가수 이름을 보내요.</li>
@@ -38,7 +40,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;v
 <ul>
 <li>계정 정보는 계정을 지울 때까지 보관해요.</li>
 <li>웹 계정은 <b>내 계정 › 계정 삭제</b>에서 바로 지울 수 있어요.</li>
-<li>해피톡 계정 삭제와 구글 연결 해제는 해피톡 관리자에게 요청해 주세요.</li>
+<li>해피톡 계정 삭제와 구글·카카오 연결 해제는 해피톡 관리자에게 요청해 주세요.</li>
 <li>패스키는 웹의 <b>내 계정</b>, 해피톡의 <b>내 정보</b>에서 지울 수 있어요.</li>
 <li>구글 쪽 연결은 구글 계정의 <a href="https://myaccount.google.com/connections" rel="noopener noreferrer">연결된 앱</a>에서 끊을 수 있어요.</li>
 </ul>
