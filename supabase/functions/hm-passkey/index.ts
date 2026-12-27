@@ -1,9 +1,10 @@
-// 로그인 도우미: 패스키, 구글, 통합계정. 해피톡 앱은 웹의 passkey/ 화면을 거쳐 한 번만 쓰는 교환권을 받아 로그인하고, 웹은 바로 로그인함
+// 로그인 도우미: 패스키, 구글, 카카오, 통합계정. 해피톡 앱은 웹의 passkey/ 화면을 거쳐 한 번만 쓰는 교환권을 받아 로그인하고, 웹은 바로 로그인함
 import { generateAuthenticationOptions, generateRegistrationOptions, verifyAuthenticationResponse, verifyRegistrationResponse } from 'npm:@simplewebauthn/server@14.2.1'
 import { createRemoteJWKSet, jwtVerify } from 'npm:jose@6.3.1'
 
 const SITE = 'https://youngchoulchoi-cpu.github.io', RP = 'youngchoulchoi-cpu.github.io'
 const GID = '1009444822068-ehdnm5na43n4vbaqj8cmkqme1is5bjjj.apps.googleusercontent.com', GKEYS = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'))
+const KID = 'd8dd58ecd47ca3cf48a5d860c6beb02e', KKEYS = createRemoteJWKSet(new URL('https://kauth.kakao.com/.well-known/jwks.json'))
 const PC = ['http://127.0.0.1:47831', 'http://localhost:47831'], ORIGINS = [SITE, 'https://appassets.androidplatform.net', ...PC]
 const URL_ = Deno.env.get('SUPABASE_URL')!, enc = new TextEncoder()
 const secret = () => { try { const k = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? ''); if (k.default) return String(k.default) } catch { /* 예전 방식 */ } return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')! }
@@ -100,7 +101,25 @@ const acts: Record<string, (b: any, req: Request) => Promise<unknown>> = {
     if (p.nonce !== b.cc || !p.sub || p.email_verified !== true || typeof p.email !== 'string') return { ok: false, err: 'bad' }
     return { ok: true, code: await rpc('uni_google', { p_sub: p.sub, p_email: p.email, p_cc: b.cc }) }
   },
-  // 구글·웹 아이디로 해피톡 로그인. 처음이면 통합계정 전환을 물어봄
+  // 카카오가 준 코드를 비밀 값(KAKAO_SECRET)으로 바꿔 회원번호를 확인
+  kakao: async (b) => {
+    const sec = (Deno.env.get('KAKAO_SECRET') ?? '').trim(); if (!sec) return { ok: false, err: 'no_key' }
+    if (!/^[0-9a-f]{64}$/.test(b.cc) || typeof b.code !== 'string' || b.code.length > 600) return { ok: false, err: 'bad' }
+    const r = await fetch('https://kauth.kakao.com/oauth/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded;charset=utf-8' }, body: new URLSearchParams({ grant_type: 'authorization_code', client_id: KID, redirect_uri: SITE + '/happymusic/social/', code: b.code, client_secret: sec }) })
+    const j = await r.json(); if (!r.ok) { console.error('kakao', r.status, j.error_code, j.error); return { ok: false, err: 'bad', why: j.error_code } }
+    let sub = ''
+    if (j.id_token) {
+      const { payload: p } = await jwtVerify(j.id_token, KKEYS, { audience: KID, issuer: 'https://kauth.kakao.com', algorithms: ['RS256'], clockTolerance: 30 })
+      if (p.nonce !== b.cc) return { ok: false, err: 'bad' }
+      sub = String(p.sub ?? '')
+    } else {
+      const m = await fetch('https://kapi.kakao.com/v2/user/me', { headers: { authorization: 'Bearer ' + j.access_token } })
+      if (!m.ok) throw new Error('kakao ' + m.status)
+      sub = String((await m.json()).id ?? '')
+    }
+    const code = await rpc('uni_social', { p_kind: 'kakao', p_sub: sub, p_cc: b.cc }); return code ? { ok: true, code } : { ok: false, err: 'bad' }
+  },
+  // 구글·카카오·웹 아이디로 해피톡 로그인. 처음이면 통합계정 전환을 물어봄
   talk: async (b) => {
     if (!/^[0-9a-f]{48}$/.test(b.code) || !/^[0-9a-f]{64}$/.test(b.v)) return { ok: false, err: 'bad' }
     const act = ['new', 'join', 'same'].includes(b.act) ? b.act : null
