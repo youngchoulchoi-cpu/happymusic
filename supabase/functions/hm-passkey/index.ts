@@ -1,10 +1,11 @@
-// 로그인 도우미: 패스키, 구글, 카카오, 통합계정. 해피톡 앱은 웹의 passkey/ 화면을 거쳐 한 번만 쓰는 교환권을 받아 로그인하고, 웹은 바로 로그인함
+// 로그인 도우미: 패스키, 구글, 카카오, 네이버, 통합계정. 해피톡 앱은 웹의 passkey/ 화면을 거쳐 한 번만 쓰는 교환권을 받아 로그인하고, 웹은 바로 로그인함
 import { generateAuthenticationOptions, generateRegistrationOptions, verifyAuthenticationResponse, verifyRegistrationResponse } from 'npm:@simplewebauthn/server@14.2.1'
 import { createRemoteJWKSet, jwtVerify } from 'npm:jose@6.3.1'
 
 const SITE = 'https://youngchoulchoi-cpu.github.io', RP = 'youngchoulchoi-cpu.github.io'
 const GID = '1009444822068-ehdnm5na43n4vbaqj8cmkqme1is5bjjj.apps.googleusercontent.com', GKEYS = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'))
 const KID = 'd8dd58ecd47ca3cf48a5d860c6beb02e', KKEYS = createRemoteJWKSet(new URL('https://kauth.kakao.com/.well-known/jwks.json'))
+const NID = '3QBnXcdIHWryc3YtKHtx'
 const PC = ['http://127.0.0.1:47831', 'http://localhost:47831'], ORIGINS = [SITE, 'https://appassets.androidplatform.net', ...PC]
 const URL_ = Deno.env.get('SUPABASE_URL')!, enc = new TextEncoder()
 const secret = () => { try { const k = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? ''); if (k.default) return String(k.default) } catch { /* 예전 방식 */ } return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')! }
@@ -119,7 +120,18 @@ const acts: Record<string, (b: any, req: Request) => Promise<unknown>> = {
     }
     const code = await rpc('uni_social', { p_kind: 'kakao', p_sub: sub, p_cc: b.cc }); return code ? { ok: true, code } : { ok: false, err: 'bad' }
   },
-  // 구글·카카오·웹 아이디로 해피톡 로그인. 처음이면 통합계정 전환을 물어봄
+  // 네이버도 같은 방식. 이름·이메일은 읽지 않고 회원 식별값만 씀
+  naver: async (b) => {
+    const sec = (Deno.env.get('NAVER_SECRET') ?? '').trim(); if (!sec) return { ok: false, err: 'no_key' }
+    if (!/^[0-9a-f]{64}$/.test(b.cc) || !/^[0-9a-f]{32}$/.test(b.state) || typeof b.code !== 'string' || b.code.length > 600) return { ok: false, err: 'bad' }
+    const r = await fetch('https://nid.naver.com/oauth2.0/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'authorization_code', client_id: NID, client_secret: sec, code: b.code, state: b.state }) })
+    const j = await r.json(); if (!r.ok || !j.access_token) { console.error('naver', r.status, j.error); return { ok: false, err: 'bad', why: j.error } }
+    const m = await fetch('https://openapi.naver.com/v1/nid/me', { headers: { authorization: 'Bearer ' + j.access_token } })
+    if (!m.ok) throw new Error('naver ' + m.status)
+    const u = await m.json(); if (u.resultcode !== '00' || !u.response?.id) return { ok: false, err: 'bad' }
+    const code = await rpc('uni_social', { p_kind: 'naver', p_sub: String(u.response.id), p_cc: b.cc }); return code ? { ok: true, code } : { ok: false, err: 'bad' }
+  },
+  // 구글·카카오·네이버·웹 아이디로 해피톡 로그인. 처음이면 통합계정 전환을 물어봄
   talk: async (b) => {
     if (!/^[0-9a-f]{48}$/.test(b.code) || !/^[0-9a-f]{64}$/.test(b.v)) return { ok: false, err: 'bad' }
     const act = ['new', 'join', 'same'].includes(b.act) ? b.act : null
