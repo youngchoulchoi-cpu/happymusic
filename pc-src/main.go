@@ -27,7 +27,7 @@ import (
 )
 
 const (
-	AppVersion  = "2.2"
+	AppVersion  = "2.3"
 	Port        = 47831
 	RepoPrefix  = "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/"
 	RepoPrefix2 = "https://github.com/youngchoulchoi-cpu/happymusic/"
@@ -72,7 +72,7 @@ func main() {
 	}
 	dataDir = appDataDir()
 	os.MkdirAll(dataDir, 0o755)
-	logf, _ := os.OpenFile(filepath.Join(dataDir, "log.txt"), os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o644)
+	logf, _ := os.OpenFile(filepath.Join(dataDir, "log.txt"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
 	if logf != nil {
 		log.SetOutput(logf)
 	}
@@ -99,12 +99,15 @@ func main() {
 			}
 			allowFocus()
 			if !apiPost("/api/focus", "") && (fileArg == "" || age > 10) {
-				openWindow(false)
+				openWindow(false, false)
 			}
 			return
 		}
 		fatal("해피뮤직을 시작할 수 없어요.\n다른 프로그램이 포트 " + strconv.Itoa(Port) + "을(를) 쓰고 있어요.")
 		return
+	}
+	if logf != nil {
+		logf.Truncate(0)
 	}
 	token = newToken()
 	os.WriteFile(filepath.Join(dataDir, "token"), []byte(token), 0o600)
@@ -116,7 +119,7 @@ func main() {
 	go srv.Serve(ln)
 	log.Printf("HappyMusic PC %s on %s data=%s (%s)", AppVersion, addr, dataDir, versionMarker)
 	if !noOpen && os.Getenv("HM_NOBROWSER") == "" {
-		openWindow(true)
+		openWindow(true, !wait && fileArg == "")
 	}
 	lifecycle()
 	ln.Close()
@@ -173,7 +176,7 @@ func lifecycle() {
 			bDone = true
 		default:
 		}
-		if browserOn && bDone && time.Since(lp) > 12*time.Second && time.Since(start) > 8*time.Second {
+		if browserOn && bDone && (p || time.Since(start) > 40*time.Second) && time.Since(lp) > 12*time.Second && time.Since(start) > 8*time.Second {
 			log.Print("browser closed → exit")
 			return
 		}
@@ -396,6 +399,17 @@ func routes() *http.ServeMux {
 		}
 		io.WriteString(w, "ok")
 		go func() { time.Sleep(400 * time.Millisecond); requestQuit() }()
+	})
+	m.HandleFunc("/api/openask", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == "POST" {
+			b, _ := io.ReadAll(io.LimitReader(r.Body, 8))
+			setOpenAsk(string(b) != "0")
+		}
+		if openAsk() {
+			io.WriteString(w, "1")
+			return
+		}
+		io.WriteString(w, "0")
 	})
 	m.HandleFunc("/api/quit", func(w http.ResponseWriter, r *http.Request) {
 		io.WriteString(w, "ok")

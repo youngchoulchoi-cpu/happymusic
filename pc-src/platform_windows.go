@@ -9,12 +9,14 @@ import (
 	"encoding/binary"
 	"errors"
 	webview2 "github.com/jchv/go-webview2"
+	"github.com/jchv/go-webview2/webviewloader"
 	"io"
 	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"syscall"
 	"time"
 	"unicode/utf16"
@@ -40,6 +42,7 @@ var (
 	pGetSystemMetrics = user32.NewProc("GetSystemMetrics")
 	pShowWindow       = user32.NewProc("ShowWindow")
 	pSetForeground    = user32.NewProc("SetForegroundWindow")
+	pFindWindow       = user32.NewProc("FindWindowW")
 	pIsIconic         = user32.NewProc("IsIconic")
 	pAllowSetFg       = user32.NewProc("AllowSetForegroundWindow")
 	dwmapi            = syscall.NewLazyDLL("dwmapi.dll")
@@ -327,34 +330,24 @@ func installUpdate(newExe string) error {
 	return exec.Command(self, flag).Start()
 }
 
-func findBrowser() string {
-	cands := []string{}
-	for _, env := range []string{"ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA"} {
-		if b := os.Getenv(env); b != "" {
-			cands = append(cands, filepath.Join(b, `Microsoft\Edge\Application\msedge.exe`))
-		}
-	}
-	for _, env := range []string{"ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA"} {
-		if b := os.Getenv(env); b != "" {
-			cands = append(cands, filepath.Join(b, `Google\Chrome\Application\chrome.exe`))
-		}
-	}
-	for _, c := range cands {
-		if _, err := os.Stat(c); err == nil {
-			return c
-		}
-	}
-	return ""
-}
-
-// 진짜 프로그램 창: WebView2를 창 안에 넣는다 (주소창·브라우저 흔적 없음).
-// WebView2가 없는 PC에서만 Edge 앱 창으로 대신 연다.
-func openWindow(first bool) {
-	if first && os.Getenv("HM_EDGE") == "" && runWebView() {
+// 처음 열 때 무엇으로 열지 물어보고 그걸로 연다. 해피뮤직 창 = WebView2를 넣은 진짜 프로그램 창
+func openWindow(first, ask bool) {
+	o, ok := pickOpener(first && ask)
+	if !ok {
+		os.Remove(filepath.Join(appDataDir(), "booting"))
 		requestQuit()
 		return
 	}
-	openEdge(first)
+	if o.Exe == "" {
+		if first && runWebView() {
+			requestQuit()
+			return
+		}
+		if l := findBrowsers(); len(l) > 0 {
+			o = l[0]
+		}
+	}
+	openBrowser(o.Exe, first)
 }
 
 func scale(v int) uintptr {
@@ -375,15 +368,32 @@ func runWebView() bool {
 	if sh > 0 && h > sh*88/100 {
 		h = sh * 88 / 100
 	}
-	v := webview2.NewWithOptions(webview2.WebViewOptions{
-		AutoFocus: true,
-		DataPath:  filepath.Join(appDataDir(), "webview"),
-		WindowOptions: webview2.WindowOptions{
-			Title: appName, Width: uint(w), Height: uint(h), IconId: 1, Center: true,
-		},
-	})
+	open := func() webview2.WebView {
+		return webview2.NewWithOptions(webview2.WebViewOptions{
+			AutoFocus: true,
+			DataPath:  filepath.Join(appDataDir(), "webview"),
+			WindowOptions: webview2.WindowOptions{
+				Title: appName, Width: uint(w), Height: uint(h), IconId: 1, Center: true,
+			},
+		})
+	}
+	// 엔진이 안 보이면 바로 창을 만들지 않는다. 업데이트 중이면 잠깐 안 켜질 수 있어 조금 기다렸다 다시 해 본다
+	var v webview2.WebView
+	for i := 0; i < 4 && v == nil; i++ {
+		if i > 0 {
+			time.Sleep(700 * time.Millisecond)
+		}
+		ver, err := webviewloader.GetInstalledVersion()
+		if err != nil || ver == "" {
+			log.Printf("WebView2 runtime check %d: %q %v", i, ver, err)
+			if i < 3 {
+				continue
+			}
+		}
+		v = open()
+	}
 	if v == nil {
-		log.Print("WebView2 not available → Edge app window")
+		log.Print("WebView2 not available → browser window")
 		return false
 	}
 	wv = v
@@ -454,7 +464,14 @@ func uiTitleBar(dark bool, color string) {
 	}
 }
 
+var lastTitle atomic.Value
+
+func init() { lastTitle.Store(appName) }
+
 func uiTitle(title string) {
+	if title != "" {
+		lastTitle.Store(title)
+	}
 	if v := wv; v != nil {
 		v.Dispatch(func() { v.SetTitle(title) })
 	}
@@ -464,16 +481,28 @@ func uiTitle(title string) {
 func uiFocus() bool {
 	v := wv
 	if v == nil {
-		return false
-	}
-	v.Dispatch(func() {
-		hwnd := uintptr(v.Window())
-		if r, _, _ := pIsIconic.Call(hwnd); r != 0 {
-			pShowWindow.Call(hwnd, 9) // SW_RESTORE
+		// 고르는 창이나 브라우저로 이미 열려 있으면 새로 열지 않고 앞으로 가져온다
+		var hwnd uintptr
+		if choosing.Load() {
+			hwnd, _, _ = pFindWindow.Call(uintptr(unsafe.Pointer(u16("#32770"))), uintptr(unsafe.Pointer(u16(appName))))
+		} else {
+			hwnd = findAppWindow()
 		}
-		pSetForeground.Call(hwnd)
-	})
+		if hwnd == 0 {
+			return false
+		}
+		raise(hwnd)
+		return true
+	}
+	v.Dispatch(func() { raise(uintptr(v.Window())) })
 	return true
+}
+
+func raise(hwnd uintptr) {
+	if r, _, _ := pIsIconic.Call(hwnd); r != 0 {
+		pShowWindow.Call(hwnd, 9) // SW_RESTORE
+	}
+	pSetForeground.Call(hwnd)
 }
 
 func uiQuit() {
@@ -486,22 +515,29 @@ func allowFocus() { pAllowSetFg.Call(^uintptr(0)) } // ASFW_ANY
 
 func webviewActive() bool { return wv != nil }
 
-// WebView2가 없을 때: Edge 앱 창 (전용 프로필)
-func openEdge(first bool) {
-	b := findBrowser()
+// 고른 브라우저로 열기. 크롬 계열은 주소창 없는 앱 창 + 전용 프로필
+func openBrowser(b string, first bool) {
 	if b == "" {
 		pShellExecute.Call(0, uintptr(unsafe.Pointer(u16("open"))), uintptr(unsafe.Pointer(u16(localURL()))), 0, 0, 1)
 		return
 	}
-	c := exec.Command(b, "--app="+localURL(), "--user-data-dir="+filepath.Join(appDataDir(), "browser"),
-		"--no-first-run", "--no-default-browser-check", "--disable-features=Translate", "--window-size=1280,820",
-		"--autoplay-policy=no-user-gesture-required")
+	arg, app := []string{localURL()}, isChromium(b)
+	if app {
+		dir := "browser" // Edge 는 예전부터 쓰던 자리
+		if n := exeBase(b); n != "msedge" {
+			dir += "-" + n
+		}
+		arg = []string{"--app=" + localURL(), "--user-data-dir=" + filepath.Join(appDataDir(), dir),
+			"--no-first-run", "--no-default-browser-check", "--disable-features=Translate", "--window-size=1280,820",
+			"--autoplay-policy=no-user-gesture-required"}
+	}
+	c := exec.Command(b, arg...)
 	if err := c.Start(); err != nil {
 		log.Print("browser: ", err)
-		pShellExecute.Call(0, uintptr(unsafe.Pointer(u16("open"))), uintptr(unsafe.Pointer(u16(localURL()))), 0, 0, 1)
+		openBrowser("", first)
 		return
 	}
-	if first {
+	if first && app {
 		browserOn = true
 		go func() { c.Wait(); close(browserDone) }()
 	} else {

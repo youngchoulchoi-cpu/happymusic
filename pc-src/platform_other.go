@@ -31,7 +31,9 @@ func scanRoots() []string {
 	return []string{filepath.Join(h, "Music")}
 }
 
-func openWindow(first bool)              {}
+func openWindow(first, ask bool)         {}
+func openAsk() bool                      { return true }
+func setOpenAsk(on bool)                 {}
 func uiTitleBar(dark bool, color string) {}
 func uiTitle(title string)               {}
 func uiFocus() bool                      { return false }

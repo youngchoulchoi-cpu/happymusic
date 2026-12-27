@@ -344,6 +344,11 @@ func (w *webview) CreateWithOptions(opts WindowOptions) bool {
 	_, _, _ = w32.User32SetFocus.Call(w.hwnd)
 
 	if !w.browser.Embed(w.hwnd) {
+		// 해피뮤직: 엔진을 못 켜면 빈 창을 남기지 않는다 (남으면 '응답 없음' 창이 된다)
+		windowContextSync.Lock()
+		delete(windowContext, w.hwnd)
+		windowContextSync.Unlock()
+		_, _, _ = w32.User32DestroyWindow.Call(w.hwnd)
 		return false
 	}
 	w.browser.Resize()

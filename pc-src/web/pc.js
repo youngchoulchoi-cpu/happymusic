@@ -29,6 +29,8 @@ var A={platform:'pc',
  brCmd:function(n){f('/api/br/cmd',{method:'POST',body:String(n)}).catch(function(){})},
  openExternal:function(u){x('POST','/api/openurl',u)},
  openSys:function(u){return x('POST','/api/opensys',u)==='1'},
+ /* 열 때 브라우저를 고르는 창: 값을 주면 바꾸고, 지금 값을 돌려줌 */
+ openAsk:function(v){return x(v==null?'GET':'POST','/api/openask',v==null?null:v?'1':'0')==='1'},
  installUpdate:function(){return x('POST','/api/install','')==='ok'}
 };
 window.Android=A;
