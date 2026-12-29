@@ -761,6 +761,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let prog={max:1,stars:{},coins:100,items:{hammer:2,cross:2,shuffle:2,moves:2},tips:{},theme:'basic'};
 try{const p=JSON.parse(localStorage.getItem(KEY));if(p&&p.max>=1)prog={...prog,...p,max:Math.min(TOTAL,p.max|0),stars:p.stars||{},items:{...prog.items,...(p.items||{})},tips:p.tips||{}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+/* 해피톡 관리자(서버가 알려 준 역할): 모든 스테이지 열림, 코인·아이템 무한. 저장된 원래 기록은 바꾸지 않음 */
+const isAdm=()=>!!ME&&ME.role==='admin',topStage=()=>isAdm()?TOTAL:prog.max,hasIt=k=>isAdm()||prog.items[k]>0,itN=k=>isAdm()?'∞':prog.items[k]||0,coinN=()=>isAdm()?'∞':prog.coins,useOne=k=>{if(!isAdm())prog.items[k]--};
 
 /* ---------- art ---------- */
 const COL=['#ff8fbd','#ffa23a','#b5784a','#ffd93b','#6fd16b','#4d8dff'];
@@ -1093,7 +1095,7 @@ async function win(){
     await resolve(null,null,new Set(picks));
   }
   const st=G.score>=G.thr[2]?3:G.score>=G.thr[1]?2:1,n=G.n;
-  prog.stars[n]=Math.max(prog.stars[n]||0,st);prog.max=Math.max(prog.max,Math.min(TOTAL,n+1));prog.best=Math.max(prog.best||0,G.score);save();netSubmit();
+  if(n<=prog.max){prog.stars[n]=Math.max(prog.stars[n]||0,st);prog.max=Math.max(prog.max,Math.min(TOTAL,n+1))}if(!isAdm())prog.best=Math.max(prog.best||0,G.score);save();netSubmit();
   const last=n>=TOTAL,earn=10+st*5+(G.cfg.boss?20:0);prog.coins+=earn;let gift='';
   if(st===3&&(G.cfg.boss||Math.random()<.25)){const ks=Object.keys(ITEMS),k=ks[(Math.random()*ks.length)|0];prog.items[k]++;gift=`<p>선물: ${ITEMS[k].name} 1개!</p>`}
   save();
@@ -1104,7 +1106,7 @@ async function win(){
 }
 function lose(){
   G.over=true;setDanger(false);SND.tense(false);SND.duck(true);SND.fx('lose');setTimeout(()=>VOX.lose(),900);
-  modal(`<h2>아쉬워요!</h2><p>이동 횟수를 모두 썼어요<br>${G.goals.filter(g=>!(g.k==='ice'?countIce()===0:g.k==='score'?G.score>=g.need:g.have>=g.need)).map(goalLine).join(', ')}</p>${prog.items.moves>0?`<div class="row" style="margin-bottom:10px"><button class="go" data-a="cont">+5 이동으로 계속 (${prog.items.moves}개)</button></div>`:prog.coins>=ITEMS.moves.price?`<div class="row" style="margin-bottom:10px"><button class="go" data-a="buycont"><span class="coin"></span>${ITEMS.moves.price}으로 +5 이동</button></div>`:''}<div class="row"><button data-a="map">지도</button><button data-a="retry">다시 하기</button></div>`);
+  modal(`<h2>아쉬워요!</h2><p>이동 횟수를 모두 썼어요<br>${G.goals.filter(g=>!(g.k==='ice'?countIce()===0:g.k==='score'?G.score>=g.need:g.have>=g.need)).map(goalLine).join(', ')}</p>${hasIt('moves')?`<div class="row" style="margin-bottom:10px"><button class="go" data-a="cont">+5 이동으로 계속 (${itN('moves')}개)</button></div>`:prog.coins>=ITEMS.moves.price?`<div class="row" style="margin-bottom:10px"><button class="go" data-a="buycont"><span class="coin"></span>${ITEMS.moves.price}으로 +5 이동</button></div>`:''}<div class="row"><button data-a="map">지도</button><button data-a="retry">다시 하기</button></div>`);
 }
 
 /* ---------- HUD ---------- */
@@ -1167,24 +1169,25 @@ $('#card').addEventListener('click',e=>{const bt=e.target.closest('button');if(!
   if(a==='shop')openShop();if(a==='help')openHelp();
   if(a==='close')ADM=null;if(a==='rkre')openRank();if(a==='adm')admLogin();if(a==='alog')admDoLogin();if(a==='aadd')admEdit('');if(a==='asave')admSave();if(a==='alist')renderAdm();if(a==='adel')admDel();if(a==='aback'){ADM=null;openRank()}if(a==='bq')btGo('quick');if(a==='bc')btGo('create');if(a==='bj')btGo('join');
   if(a==='bcancel'){btLeave();if(G&&G.battle)showMap();openLobby()}if(a==='bexit'){btLeave();BT=null;closeModal();showMap()}if(a==='bagain'){const k=BT&&BT.kind==='create'?'create':'quick';BT=null;if(G&&G.battle)showMap();btGo(k)}if(a==='blobby'){BT=null;openLobby()}
-  if(a==='cont'||a==='buycont'){if(a==='cont')prog.items.moves--;else prog.coins-=ITEMS.moves.price;save();
+  if(a==='cont'||a==='buycont'){if(a==='cont')useOne('moves');else prog.coins-=ITEMS.moves.price;save();
     closeModal();G.over=false;G.busy=false;G.moves+=5;SND.mode('game');SND.fx('special');hud();renderItems();armHint();toast('이동 +5! 힘내요');G.dLast=null;G.wasDanger=true;VOX.more();setTimeout(dangerCheck,50)}});
 $('#back').addEventListener('click',()=>{
   if(G&&G.battle&&BT&&(BT.phase==='cd'||BT.phase==='play')){modal(`<h2>대결을 포기할까요?</h2><p>지금 나가면 상대가 이긴 걸로 기록될 수 있어요</p><div class="row"><button data-a="bexit">나가기</button><button class="go" data-a="close">계속하기</button></div>`);return}
   if(G&&G.busy&&!G.over)return;showMap()});
 function showMap(p){
   if(BT&&BT.phase!=='result')btLeave();BT=null;$('#cd').hidden=true;
+  const at0=Math.floor(((isAdm()&&G&&!G.battle?G.n:prog.max)-1)/PER);
   G=null;setDanger(false);clearHint();tilesEl.innerHTML='';
-  page=p!=null?p:Math.floor((prog.max-1)/PER);
+  page=p!=null?p:at0;
   const total=Object.values(prog.stars).reduce((a,b)=>a+b,0);
-  $('#tot').textContent=`클리어 ${Math.min(prog.max-1,TOTAL).toLocaleString()} / ${TOTAL.toLocaleString()} 스테이지 · 별 ${total.toLocaleString()}개`;
+  $('#tot').textContent=(isAdm()?'👑 관리자: 모든 스테이지·코인·아이템 무제한 · ':'')+`클리어 ${Math.min(prog.max-1,TOTAL).toLocaleString()} / ${TOTAL.toLocaleString()} 스테이지 · 별 ${total.toLocaleString()}개`;
   $('#cont').textContent=prog.max>TOTAL||prog.stars[TOTAL]?'다시 도전':`이어하기 · 스테이지 ${prog.max}`;
   const grp=Math.floor(page*PER/GRP),pp=GRP/PER;
-  $('#groups').innerHTML=Array.from({length:TOTAL/GRP},(_,g)=>`<button data-g="${g}" class="${g===grp?'on':''}${g*GRP+1>prog.max?' lk':''}">${(g*GRP+1).toLocaleString()}~</button>`).join('');
-  $('#chips').innerHTML=Array.from({length:pp},(_,j)=>{const i=grp*pp+j;return`<button data-p="${i}" class="${i===page?'on':''}${i*PER+1>prog.max?' lk':''}">${(i*PER+1).toLocaleString()}–${((i+1)*PER).toLocaleString()}</button>`}).join('');
-  $('#coinM').textContent=prog.coins;
+  $('#groups').innerHTML=Array.from({length:TOTAL/GRP},(_,g)=>`<button data-g="${g}" class="${g===grp?'on':''}${g*GRP+1>topStage()?' lk':''}">${(g*GRP+1).toLocaleString()}~</button>`).join('');
+  $('#chips').innerHTML=Array.from({length:pp},(_,j)=>{const i=grp*pp+j;return`<button data-p="${i}" class="${i===page?'on':''}${i*PER+1>topStage()?' lk':''}">${(i*PER+1).toLocaleString()}–${((i+1)*PER).toLocaleString()}</button>`}).join('');
+  $('#coinM').textContent=coinN();
   const s=page*PER;
-  $('#grid').innerHTML=Array.from({length:PER},(_,i)=>{const n=s+i+1,st=prog.stars[n]||0,lock=n>prog.max;
+  $('#grid').innerHTML=Array.from({length:PER},(_,i)=>{const n=s+i+1,st=prog.stars[n]||0,lock=n>topStage();
     return `<button class="lv${n===prog.max?' cur':''}${n%10===0?' boss':''}" data-n="${n}" ${lock?'disabled':''}>${n}<small>${st?'★'.repeat(st):''}</small></button>`}).join('');
   show('map');SND.title();SND.mode('map');syncSnd();
   $('#chips .on')?.scrollIntoView({inline:'center',block:'nearest'});
@@ -1212,30 +1215,31 @@ const ITEMS={
   moves:{name:'+5 이동',price:60,desc:'이동 횟수를 5번 늘려요. 졌을 때 이어하기에도 써요',icon:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#ff4f7b" stroke="#8a1c3c" stroke-width="5"/><ellipse cx="38" cy="30" rx="13" ry="7" fill="#fff" opacity=".45" transform="rotate(-25 38 30)"/><text x="50" y="65" text-anchor="middle" font-size="40" fill="#fff" font-family="Jua,sans-serif">+5</text></svg>'}
 };
 function renderItems(){
-  $('#items').innerHTML=Object.entries(ITEMS).map(([k,it])=>`<button data-it="${k}" class="${G&&G.aim===k?'on':''}" aria-label="${it.name} ${prog.items[k]||0}개">${it.icon}<b class="${prog.items[k]?'':'z'}">${prog.items[k]||'+'}</b></button>`).join('');
+  $('#items').innerHTML=Object.entries(ITEMS).map(([k,it])=>`<button data-it="${k}" class="${G&&G.aim===k?'on':''}" aria-label="${it.name} ${isAdm()?'무제한':itN(k)+'개'}">${it.icon}<b class="${hasIt(k)?'':'z'}">${itN(k)||'+'}</b></button>`).join('');
   boardEl.classList.toggle('aiming',!!(G&&G.aim));
 }
 async function useItem(id){
   if(!G||G.busy||G.over)return;
-  if(!(prog.items[id]>0)){openShop();return}
+  if(!hasIt(id)){openShop();return}
   if(id==='hammer'||id==='cross'){G.aim=G.aim===id?null:id;renderItems();toast(G.aim?(id==='hammer'?'깨뜨릴 블록을 누르세요':'터뜨릴 칸을 누르세요'):'취소했어요');return}
-  prog.items[id]--;save();renderItems();clearHint();
+  useOne(id);save();renderItems();clearHint();
   if(id==='shuffle'){G.busy=true;await shuffle(true);G.busy=false;armHint()}
   if(id==='moves'){const was=G.danger;G.moves+=5;G.dLast=null;hud();dangerCheck();SND.fx('special');toast('이동 +5!');if(was)VOX.more()}
 }
 async function aimAt(k){
-  const id=G.aim;G.aim=null;prog.items[id]--;save();renderItems();G.busy=true;clearHint();
+  const id=G.aim;G.aim=null;useOne(id);save();renderItems();G.busy=true;clearHint();
   const N=G.size,[r,c]=rc(k),pre=new Set([k]);
   if(id==='hammer'){SND.fx('b');ring(k,2.4)}
   else{for(let i=0;i<N;i++){pre.add(r*N+i);pre.add(i*N+c)}fx(k,'h');fx(k,'v')}
   await resolve(null,null,pre);await endCheck();
 }
 function buy(id){
+  if(isAdm()){toast('관리자는 코인과 아이템이 무제한이라 안 사도 돼요');return}
   const it=ITEMS[id];if(prog.coins<it.price){toast('코인이 부족해요. 스테이지를 깨면 코인을 받아요');return}
-  prog.coins-=it.price;prog.items[id]=(prog.items[id]||0)+1;save();SND.bonus(4);renderItems();$('#coinM').textContent=prog.coins;openShop();
+  prog.coins-=it.price;prog.items[id]=(prog.items[id]||0)+1;save();SND.bonus(4);renderItems();$('#coinM').textContent=coinN();openShop();
 }
 function openShop(){
-  modal(`<h2>상점</h2><p><span class="coin"></span>${prog.coins} 코인</p><div class="shop">${Object.entries(ITEMS).map(([k,it])=>`<div>${it.icon}<span>${it.name} <small>(보유 ${prog.items[k]||0})</small><br><small>${it.desc}</small></span><button data-buy="${k}"><span class="coin"></span>${it.price}</button></div>`).join('')}</div><p><small>스테이지를 깨면 코인을 받아요. 별 3개와 보스 스테이지는 더 많이!</small></p><div class="row"><button class="go" data-a="close">닫기</button></div>`);
+  modal(`<h2>상점</h2><p><span class="coin"></span>${coinN()} 코인</p><div class="shop">${Object.entries(ITEMS).map(([k,it])=>`<div>${it.icon}<span>${it.name} <small>(보유 ${itN(k)})</small><br><small>${it.desc}</small></span><button data-buy="${k}"><span class="coin"></span>${it.price}</button></div>`).join('')}</div><p><small>스테이지를 깨면 코인을 받아요. 별 3개와 보스 스테이지는 더 많이!</small></p><div class="row"><button class="go" data-a="close">닫기</button></div>`);
 }
 /* ---------- help / guide ---------- */
 function openHelp(first){
@@ -1435,14 +1439,14 @@ function auth(){
     const N=net();let me=null,err='';$('#gMsg').textContent='확인 중…';
     if(N&&typeof N.me==='function'){try{me=await N.me()}catch(e){err=e&&e.code==='offline'?'인터넷 연결을 확인해 주세요':''}}
     else err='해피뮤직 앱 안에서 해피톡에 로그인하면 플레이할 수 있어요';
-    if(me&&me.nick){ME={id:me.id,nick:String(me.nick),role:me.role||''};$('#gate').hidden=true;$('#who').hidden=false;$('#who').textContent='🙂 '+ME.nick;return true}
+    if(me&&me.nick){ME={id:me.id,nick:String(me.nick),role:me.role||''};$('#gate').hidden=true;$('#who').hidden=false;$('#who').textContent=(isAdm()?'👑 ':'🙂 ')+ME.nick;if(isAdm()&&!G)showMap();return true}
     ME=null;$('#who').hidden=true;if(G)showMap();showGate(err);return false;
   })().finally(()=>{authing=null});
   return authing;
 }
 window.__pangRecheck=()=>{if(!ME&&!$('#gate').hidden)auth().then(ok=>{if(ok)netSubmit()})};
 function netSubmit(){
-  const N=net();if(!N||!ME||typeof N.submit!=='function')return;
+  const N=net();if(!N||!ME||isAdm()||typeof N.submit!=='function')return;
   const keys=Object.keys(prog.stars).map(Number).filter(n=>n>0),maxStage=keys.length?Math.max(...keys):0,total=Object.values(prog.stars).reduce((a,b)=>a+(b|0),0);
   try{Promise.resolve(N.submit(maxStage,total,prog.best|0)).catch(()=>{})}catch(e){}
 }
@@ -1633,7 +1637,7 @@ window.__pangDbg={bomb:async(s1,s2)=>{if(!G||G.busy)return false;const n=G.size,
 
 function snap(){window.claude?.hot?.snapshot?.(()=>({view:G?'game':'map',n:G?.n,page}))}
 const start=d=>{d=d||{};setTheme(prog.theme,true);showMap(d.page);showGate('확인 중…');
-  auth().then(ok=>{if(!ok)return;netSubmit();if(d.view==='game'&&d.n&&d.n<=prog.max)startLevel(d.n);else if(!prog.tips.help){prog.tips.help=1;save();openHelp(true)}})};
+  auth().then(ok=>{if(!ok)return;netSubmit();if(d.view==='game'&&d.n&&d.n<=topStage())startLevel(d.n);else if(!prog.tips.help){prog.tips.help=1;save();openHelp(true)}})};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
