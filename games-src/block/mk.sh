@@ -1,0 +1,2 @@
+cd /home/claude/blk && npx esbuild main.js --bundle --minify --format=iife --target=es2021 --charset=utf8 --outfile=out.js --log-level=warning && python3 -c "
+j=open('out.js',encoding='utf8').read().replace('</script','<\\\\/script').replace('<!--','<\\\\!--');h=open('shell.html',encoding='utf8').read().replace('@@JS@@',j);open('/home/claude/happymusic/games/block.html','w',encoding='utf8').write(h);print(len(h))"

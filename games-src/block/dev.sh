@@ -1,0 +1,2 @@
+cd /home/claude/blk && sed 's/^window.__none//' main.js > dev.js && echo ';window.__t=c=>eval(c);void[enter,start,leave,vset,setIt,take,ask,setRoom,send,spawn,step,animWorld,HW,net,inv];' >> dev.js && npx esbuild dev.js --bundle --format=iife --target=es2021 --charset=utf8 --outfile=devout.js --log-level=error && python3 -c "
+j=open('devout.js',encoding='utf8').read().replace('</script','<\\\\/script').replace('<!--','<\\\\!--');open('dev.html','w',encoding='utf8').write(open('shell.html',encoding='utf8').read().replace('@@JS@@',j))"
