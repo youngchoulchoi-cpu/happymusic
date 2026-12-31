@@ -1,0 +1,29 @@
+name: Publish signed HappyMusic 6.5
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release65.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'youngchoulchoi-cpu/happymusic'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: HappyMusic-6.5-unsigned
+          run-id: 52968377830
+          github-token: ${{ github.token }}
+      - name: Verify exact offline-signed APK and publish atomically
+        run: |
+          echo '99230b3eee5dd7eefd6c0d6352db6010d69119a2793f7f8ffd13688079ed831e  android6/release65.py' | sha256sum -c -
+          python3 -I android6/release65.py
+          echo 'fedae8338a595c4742ad20bfda5156d754b0a5742185ece93f5df61c49ab8eef  apk/HappyMusic-v6.5.apk' | sha256sum -c -
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apk/HappyMusic-v6.5.apk update.json
+          git commit -m 'Android 6.5: 해피 문서 인쇄 기능 배포'
+          git push origin HEAD:main
