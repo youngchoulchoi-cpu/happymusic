@@ -1,0 +1,2 @@
+-- 웹에서 해피 블록 월드 같이 하기 (라이브 마이그레이션 web_blk_bridge). web_talk.sql 의 web_pang 과 같은 방식:
+-- 웹 로그인 표로 사람을 확인하고, 연결된 해피톡 회원 자격으로 blk_home/enter/beat/world/relay/invite/req/ans/leave, hm_friend_add 만 실행

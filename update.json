@@ -1,11 +1,11 @@
 {
-  "version": "5.10.2",
+  "version": "5.10.3",
   "native": "7.0",
-  "web": "web/5.10.2.html",
+  "web": "web/5.10.3.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.0.apk",
   "notes": {
-    "ko": "🎤 도파민 팡팡 응원 목소리를 새로 녹음했어요. 이길 때는 신나게 환호하고 질 때는 따뜻하게 위로해요 (AI 목소리)\n📮 고객지원의 [관리자에게 메일 문의]를 누르면 질문과 기기 정보가 채워진 메일이 열려요",
-    "en": "🎤 New, far more expressive cheering voice in Dopamine Pang (AI voice)\n📮 Support now opens an email to the admin with your question and device details filled in"
+    "ko": "🔧 업데이트를 받아도 예전 화면으로 되돌아가던 문제를 고쳤어요\n🧱 웹에서도 해피 블록 월드를 친구와 같이 할 수 있어요\n🎤 도파민 팡팡 목소리를 조금 천천히 나오게 했어요",
+    "en": "🔧 Fixed updates reverting to the previous screen\n🧱 Play Happy Block World with friends on the web too\n🎤 Slower voice in Dopamine Pang"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,7 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.0.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "02B7EC31A77AC4C11C93300AB15202F6EEDE749FCF95FF5B35D052B0BB4C9AF1",
+  "webSha": "A0D70F64191FCBCAE6FADE5F870F69B09D34195F2A558C76631EE1743D0B1397",
   "apkSha": "B9036B93B700E85E85BA8F47FA11B3830E81D4E5088AFFFCFB1368A144B990AA",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045"
 }

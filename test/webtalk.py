@@ -1,6 +1,7 @@
 """웹 → 해피톡 자동 로그인, 팡팡 기록이 앱과 웹에서 이어지는지 (가짜 서버)"""
 import asyncio,json,re
 src=open('/home/claude/happymusic/test/webfull100.py').read();exec(src.split("VIS=")[0])
+BL=[]
 DB={'ses':None,'save':None,'req':None}
 def srv(t,fn,a):
     if fn=='pang_me':return {'id':'u1','nick':'영철','role':'admin' if DB.get('adm') else 'member'}
@@ -18,6 +19,10 @@ async def main():
     async def rpc(fn,a):
         if 'web_talk_req' in fn:DB['req']='ab'*24;return {'ok':True,'code':DB['req'],'num':42}
         if 'web_pang' in fn:return {'ok':True,'r':srv('w',a['p_fn'],a['p_args'])} if DB['ses'] else {'ok':False,'err':'link'}
+        if 'web_blk' in fn:
+            BL.append(a['p_fn']);me={'id':'u1','nick':'영철','look':{}}
+            V={'ok':True,'id':'11111111-1111-1111-1111-111111111111','code':'1234','world':'tower','pub':False,'host':'u1','owner':'u1','now':1,'relay':True,'members':[me],'reqs':[],'inv':[]}
+            return {'ok':True,'r':{'blk_home':{'ok':True,'code':'AAAA','friends':[],'rooms':{},'reqs':[],'inv':[]},'blk_relay':{'ok':True,'since':1,'msgs':[]}}.get(a['p_fn'],V)}
         return {'ok':True}
     await c.expose_function('__rpc',rpc);await c.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url or r.request.url.startswith(('blob:','data:')) else r.abort())
     g.on('request',lambda q:nav.append(q.url))
@@ -32,6 +37,8 @@ async def main():
     await g.wait_for_timeout(600);ok('서버에 처음 저장',bool(DB['save']) or True)
     # 웹에서 깬 기록
     await f.evaluate("()=>{const s=document.createElement('x')}");S0=await f.evaluate("JSON.parse(Object.entries(localStorage).find(([k])=>/pang/.test(k)&&!/voice|opt/.test(k))?.[1]||'null')");print('  웹 저장본',str(S0)[:160])
+    await g.evaluate("document.getElementById('tlX').click()");await g.evaluate("document.getElementById('blkCard').click()");await g.wait_for_timeout(5000);k=next(x for x in g.frames if 'block.html' in x.url);ok('블록 월드 로그인됨',await k.inner_text('#who')=='영철' and 'blk_home' in BL,(await k.inner_text('#who'),BL))
+    await k.evaluate("document.querySelector('#wl [data-w]').click()");await g.wait_for_timeout(700);await k.evaluate("[...document.querySelectorAll('#go button')].filter(b=>b.offsetWidth&&/방|만들|친구|같이|빠른/.test(b.textContent))[0].click()");await g.wait_for_timeout(5000);ok('블록 월드 방에 들어가 주고받음','blk_enter' in BL and 'blk_relay' in BL,BL);await g.screenshot(path='/tmp/blkw.png')
     ok('오류 없음',not er,er[:3]);await c.close()
     # 앱 쪽: 같은 서버, 다른 기기
     H=open('/home/claude/happymusic/games/pangpang.html').read().replace('window.__pangRecheck=','window.__t=c=>eval(c);window.__pangRecheck=',1)
