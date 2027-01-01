@@ -36,6 +36,8 @@ var A={platform:'pc',
 window.Android=A;
 /* 광고 차단: 바꾸면 해피뮤직을 다시 열 때 적용 */
 window.AdB={pc:1,get:function(){return JSON.stringify({on:x('GET','/api/adblock')!=='0',n:0,ok:true})},set:function(v){x('POST','/api/adblock',v?'1':'0')}};
+/* 해피 백신: 누를 때만 Windows Defender 빠른 검사 */
+window.AV={pc:1,webSha:function(v){return this.st('self?v='+v).then(function(j){return j.web||''}).catch(function(){return ''})},st:function(u){return f('/api/av/'+u,{cache:'no-store'}).then(function(r){return r.ok?r.json():{}})},scan:function(){return f('/api/av/scan',{method:'POST'})},cancel:function(){f('/api/av/stop',{method:'POST'})},open:function(){f('/api/av/open',{method:'POST'})}};
 var openBusy=false;
 function ping(){f('/api/ping',{cache:'no-store'}).then(function(r){if(r.status===403){location.reload();return ''}return r.text()}).then(function(t){if(t==='open'&&window.onAndroidOpen&&!openBusy){openBusy=true;Promise.resolve(window.onAndroidOpen()).finally(function(){openBusy=false})}}).catch(function(){})}
 ping();setInterval(ping,3000);

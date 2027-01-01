@@ -27,7 +27,7 @@ import (
 )
 
 const (
-	AppVersion  = "2.4"
+	AppVersion  = "2.5"
 	Port        = 47831
 	RepoPrefix  = "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/"
 	RepoPrefix2 = "https://github.com/youngchoulchoi-cpu/happymusic/"
@@ -500,6 +500,7 @@ func routes() *http.ServeMux {
 			io.WriteString(w, "0")
 		}
 	})
+	avRoutes(m)
 	m.HandleFunc("/api/opensys", func(w http.ResponseWriter, r *http.Request) {
 		b, _ := io.ReadAll(io.LimitReader(r.Body, 512))
 		if openSysSettings(strings.TrimSpace(string(b))) {
