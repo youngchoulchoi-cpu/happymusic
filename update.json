@@ -1,11 +1,11 @@
 {
-  "version": "5.10.0",
-  "native": "6.9",
-  "web": "web/5.10.0.html",
-  "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v6.9.apk",
+  "version": "5.10.1",
+  "native": "7.0",
+  "web": "web/5.10.1.html",
+  "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.0.apk",
   "notes": {
-    "ko": "🌐 웹에서도 게임 11개, 해피플레이어, 음악 일기, 음악 리포트, 설정을 쓸 수 있어요 (해피톡은 앱에서만)\n📰 업데이트 창에는 방금 바뀐 것만 나와요. 지난 내용은 설정의 [지난 업데이트 모두 보기]에서 볼 수 있어요",
-    "en": "🌐 11 games, HappyPlayer, diary, report and settings are now on the web edition (HappyTalk stays in the app)\n📰 Update notes now show only what just changed. See everything in Settings, All past updates"
+    "ko": "🔓 웹에서 [해피톡으로 자동 로그인]을 누르면 해피톡이 열리고, 확인 한 번이면 웹에 로그인돼요 (앱 7.0)\n☁️ 도파민 팡팡 기록이 계정에 저장돼요. 스테이지·별·코인·아이템·테마가 앱과 웹에서 이어져요\n⚔️ 웹에서도 도파민 팡팡 랭킹과 대결을 할 수 있어요",
+    "en": "🔓 Tap [Sign in with HappyTalk] on the web, confirm once in the app, and you are in (app 7.0)\n☁️ Dopamine Pang progress is saved to your account and shared by the app and the web\n⚔️ Ranking and battles in Dopamine Pang now work on the web"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -17,11 +17,11 @@
   "talkApkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyTalk-v1.0.apk",
   "cleaner": "1.0",
   "cleanerApkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyCleaner-v1.0.apk",
-  "app6": "6.9",
-  "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v6.9.apk",
+  "app6": "7.0",
+  "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.0.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "71064F84ADB5FCB72D453F7F63E937E1D7AADBCFF8A4BF047F32573CB15A6025",
-  "apkSha": "9F29B94D55F80D1AA7E7FDDE299FD553F6EA71D54852FF3929280EF756240F02",
+  "webSha": "9C178CC8184B51969E9938D1D4D731A9216507A5628802E8AB2C4DE4FC37A807",
+  "apkSha": "B9036B93B700E85E85BA8F47FA11B3830E81D4E5088AFFFCFB1368A144B990AA",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045"
 }

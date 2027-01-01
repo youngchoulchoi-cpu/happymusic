@@ -221,5 +221,7 @@ public class Guard {
     @JavascriptInterface public void trust(String id, boolean on) {
         Set<String> t = trust(c); if (on) { t.add(tkey(c, id)); JSONObject f = found(c); f.remove(id); keep(c, f); } else t.remove(id); sp(c).edit().putStringSet("trust", t).apply();
     }
+    /** 웹 자동 로그인 뒤 보던 화면(브라우저)으로 돌아가기 */
+    @JavascriptInterface public boolean toBack() { final MainActivity m = MainActivity.inst; if (m == null) return false; m.runOnUiThread(new Runnable() { public void run() { m.moveTaskToBack(true); } }); return true; }
     @JavascriptInterface public boolean files() { return Build.VERSION.SDK_INT >= 30 && open(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + c.getPackageName()))); }
 }
