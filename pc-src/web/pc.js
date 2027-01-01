@@ -34,6 +34,8 @@ var A={platform:'pc',
  installUpdate:function(){return x('POST','/api/install','')==='ok'}
 };
 window.Android=A;
+/* 광고 차단: 바꾸면 해피뮤직을 다시 열 때 적용 */
+window.AdB={pc:1,get:function(){return JSON.stringify({on:x('GET','/api/adblock')!=='0',n:0,ok:true})},set:function(v){x('POST','/api/adblock',v?'1':'0')}};
 var openBusy=false;
 function ping(){f('/api/ping',{cache:'no-store'}).then(function(r){if(r.status===403){location.reload();return ''}return r.text()}).then(function(t){if(t==='open'&&window.onAndroidOpen&&!openBusy){openBusy=true;Promise.resolve(window.onAndroidOpen()).finally(function(){openBusy=false})}}).catch(function(){})}
 ping();setInterval(ping,3000);

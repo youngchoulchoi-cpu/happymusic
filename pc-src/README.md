@@ -11,6 +11,6 @@
 - 의존성: github.com/jchv/go-webview2, go-winloader, golang.org/x/sys v0.30.0 (`third_party/`에 넣고 go.mod replace로 빌드)
 - `third_party/go-webview2-webview.go.patched`: 확대/축소·상태 표시줄·브라우저 단축키를 끈 수정본
 
-## 2.3
-- 처음 열 때 "무슨 브라우저로 열까요?" 창 (`chooser_windows.go`): 레지스트리 `Clients\StartMenuInternet`에 등록된 브라우저를 모두 보여 줌
-- `third_party/go-webview2-chromium.go.patched`: 엔진을 못 켜면 프로그램을 끝내지 않고 실패로 돌려줌. 빈 창을 남기지 않음
+## 2.4
+- 광고 차단 (`adblock.go`): 광고 회사 주소를 `--host-resolver-rules`로 못 찾게 함. 해피뮤직 창과 크롬 계열 앱 창 모두 적용, 켜고 끄기는 다시 열 때 적용
+- 받은 화면을 지우고 내장 화면으로 돌아가는 조건을 "세 번 내보냈는데 한 번도 안 떴을 때"로 바꿈

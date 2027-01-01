@@ -128,13 +128,6 @@ func findBrowsers() []opener {
 	return out
 }
 
-func prefPath(n string) string { return filepath.Join(appDataDir(), n) }
-
-func readPref(n string) (string, bool) {
-	b, err := os.ReadFile(prefPath(n))
-	return strings.TrimSpace(string(b)), err == nil
-}
-
 func openAsk() bool { v, ok := readPref("open_ask"); return !ok || v != "0" }
 
 func setOpenAsk(on bool) {

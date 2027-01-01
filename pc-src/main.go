@@ -27,7 +27,7 @@ import (
 )
 
 const (
-	AppVersion  = "2.3"
+	AppVersion  = "2.4"
 	Port        = 47831
 	RepoPrefix  = "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/"
 	RepoPrefix2 = "https://github.com/youngchoulchoi-cpu/happymusic/"
@@ -247,13 +247,23 @@ func currentIndex() string {
 	return embeddedIndex
 }
 
+// 받은 화면을 세 번 내보냈는데 한 번도 끝까지 안 떴을 때만 내장 화면으로 되돌린다.
+// 브라우저 고르는 창만 열고 닫은 것은 세지 않는다
 func bootCheck() {
 	flag := filepath.Join(dataDir, "booting")
-	if _, err := os.Stat(flag); err == nil {
-		log.Print("last boot did not finish → reset web")
+	b, err := os.ReadFile(flag)
+	if n, _ := strconv.Atoi(strings.TrimSpace(string(b))); err == nil && n >= 3 {
+		log.Print("web did not finish 3 times → reset web")
 		os.Remove(filepath.Join(dataDir, "web_index.html"))
+		os.Remove(flag)
 	}
-	os.WriteFile(flag, []byte("1"), 0o644)
+}
+
+func bootMark() {
+	flag := filepath.Join(dataDir, "booting")
+	b, _ := os.ReadFile(flag)
+	n, _ := strconv.Atoi(strings.TrimSpace(string(b)))
+	os.WriteFile(flag, []byte(strconv.Itoa(n+1)), 0o644)
 }
 
 func routes() *http.ServeMux {
@@ -264,6 +274,7 @@ func routes() *http.ServeMux {
 			return
 		}
 		h := currentIndex()
+		bootMark()
 		shim := "<script>window.__HM_TOKEN=" + strconv.Quote(token) + ";</script><script>" + shimJS + "</script>"
 		if i := strings.Index(h, "<head>"); i >= 0 {
 			h = h[:i+6] + shim + h[i+6:]
@@ -473,6 +484,17 @@ func routes() *http.ServeMux {
 	m.HandleFunc("/api/openurl", func(w http.ResponseWriter, r *http.Request) {
 		b, _ := io.ReadAll(io.LimitReader(r.Body, 8192))
 		if openURL(strings.TrimSpace(string(b))) {
+			io.WriteString(w, "1")
+		} else {
+			io.WriteString(w, "0")
+		}
+	})
+	m.HandleFunc("/api/adblock", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == "POST" {
+			b, _ := io.ReadAll(io.LimitReader(r.Body, 8))
+			setAdOn(strings.TrimSpace(string(b)) == "1")
+		}
+		if adOn() {
 			io.WriteString(w, "1")
 		} else {
 			io.WriteString(w, "0")

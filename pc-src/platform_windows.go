@@ -368,6 +368,10 @@ func runWebView() bool {
 	if sh > 0 && h > sh*88/100 {
 		h = sh * 88 / 100
 	}
+	// 값에 빈칸이 있어 따옴표로 감싼다: --이름="값"
+	if a := adArg(); a != "" {
+		os.Setenv("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", strings.Replace(a, "=", `="`, 1)+`"`)
+	}
 	open := func() webview2.WebView {
 		return webview2.NewWithOptions(webview2.WebViewOptions{
 			AutoFocus: true,
@@ -530,6 +534,9 @@ func openBrowser(b string, first bool) {
 		arg = []string{"--app=" + localURL(), "--user-data-dir=" + filepath.Join(appDataDir(), dir),
 			"--no-first-run", "--no-default-browser-check", "--disable-features=Translate", "--window-size=1280,820",
 			"--autoplay-policy=no-user-gesture-required"}
+		if a := adArg(); a != "" {
+			arg = append(arg, a)
+		}
 	}
 	c := exec.Command(b, arg...)
 	if err := c.Start(); err != nil {

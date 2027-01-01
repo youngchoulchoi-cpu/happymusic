@@ -35,6 +35,7 @@ addEventListener('DOMContentLoaded',function(){post('title');var t=document.quer
 addEventListener('popstate',function(){post('hist')});addEventListener('hashchange',function(){post('hist')});
 var ps=history.pushState,rs=history.replaceState;history.pushState=function(){var r=ps.apply(this,arguments);post('hist');return r};history.replaceState=function(){var r=rs.apply(this,arguments);post('hist');return r};
 document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest&&ev.target.closest('a[target]');if(a&&a.target!=='_self'&&a.href&&/^https?:/i.test(a.href)){a.target='_self'}},true);
+if(window.__hmAd){var st=function(){var d=document,r=d.head||d.documentElement;if(!r||d.getElementById('hm-adb'))return;var s=d.createElement('style');s.id='hm-adb';s.textContent="ins.adsbygoogle,ins.kakao_ad_area,[id^=google_ads_iframe],[id^=div-gpt-ad],iframe[src*='doubleclick.net'],iframe[src*='googlesyndication.com'],iframe[src*='ad.daum.net'],[id^=dablewidget],[id^=taboola-],.OUTBRAIN{display:none!important}";r.appendChild(s)};st();addEventListener('DOMContentLoaded',st)}
 var wo=window.open;window.open=function(u){if(u){try{location.href=new URL(u,location.href).href}catch(_){}return null}return wo.apply(window,arguments)};
 })();`
 
@@ -111,6 +112,9 @@ func brCreate() bool {
 	if s, err := c.GetSettings(); err == nil {
 		_ = s.PutAreDevToolsEnabled(false)
 		_ = s.PutIsStatusBarEnabled(true)
+	}
+	if adOn() {
+		c.Init("window.__hmAd=1;")
 	}
 	c.Init(brInject)
 	br, brHwnd = c, h
