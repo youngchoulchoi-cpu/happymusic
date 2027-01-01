@@ -1,23 +1,14 @@
 name: Happy Guard DB
 on:
-  workflow_dispatch:
-  schedule:
-    - cron: '23 18 * * *'
   push:
     branches: [main]
-    paths: [tools-src/avdb.py, .github/workflows/avdb.yml]
+    paths: [.github/workflows/avdb.yml]
 permissions:
   contents: write
-concurrency: avdb
 jobs:
-  build:
+  cleanup:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q pyyaml && python3 tools-src/avdb.py out
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view av-db >/dev/null 2>&1 || gh release create av-db --prerelease --title "해피 백신 자료" --notes "매일 자동으로 새로 만들어요. 출처: AssoEchap/stalkerware-indicators (CC-BY 4.0), eset/malware-ioc (BSD-2-Clause), Phishing-Database/Phishing.Database (MIT)"
-          gh release upload av-db out/db.json out/phish.bin out/info.json --clobber
+        run: gh release delete av-db --repo "$GITHUB_REPOSITORY" --cleanup-tag -y
