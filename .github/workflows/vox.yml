@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: sudo apt-get update -qq && sudo apt-get install -qqy ffmpeg
-      - run: pip install -q 'torch==2.8.0' 'torchaudio==2.8.0' --index-url https://download.pytorch.org/whl/cpu && pip install -q voxcpm soundfile librosa faster-whisper 'av<15' 'torch==2.8.0' 'torchaudio==2.8.0' --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q 'torch==2.8.0' 'torchaudio==2.8.0' --index-url https://download.pytorch.org/whl/cpu && pip install -q voxcpm soundfile librosa faster-whisper 'torch==2.8.0' 'torchaudio==2.8.0' --extra-index-url https://download.pytorch.org/whl/cpu
       - run: python tools-src/vox_gen.py ${{ matrix.k }} 18
       - uses: actions/upload-artifact@v4
         with: {name: 'v-${{ matrix.k }}', path: out}
