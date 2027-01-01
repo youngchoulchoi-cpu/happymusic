@@ -164,7 +164,7 @@ button.bad{background:#ff4f6d!important;color:#fff!important}
     <div class="stg" id="stg"></div><button class="back" id="helpG" aria-label="게임 방법">?</button>
     <div class="mv" id="mvBox"><b id="moves">0</b><span id="mvL">남은 이동</span></div>
   </div>
-  <div id="vs" hidden><div class="vr"><div class="p"><span id="vsMe">나</span><b id="vsMs">0</b></div><div class="x">VS</div><div class="p r"><span id="vsOp">상대</span><b id="vsOs">0</b></div></div><div class="tug"><i id="vsT"></i></div></div>
+  <div id="vs" hidden><div class="vr"><div class="p"><span id="vsMe">나</span><b id="vsMs">0</b></div><div class="x" id="vsX">VS</div><div class="p r"><span id="vsOp">상대</span><b id="vsOs">0</b></div></div><div class="tug"><i id="vsT"></i></div></div>
   <div class="hud" id="hudBox">
     <div class="sc"><span>점수 <b id="score">0</b></span><span id="tgt"></span></div>
     <div class="bar"><i id="barf"></i><em id="st1">★</em><em id="st2">★</em><em id="st3">★</em></div>
@@ -291,6 +291,7 @@ button.bad{background:#ff4f6d!important;color:#fff!important}
 .lobby{display:grid;gap:10px;margin:12px 0}
 .lobby>button{border-radius:18px;padding:12px;min-height:54px;font-size:19px;background:light-dark(#e6ecf8,#244782)}
 .lobby>button.go{background:var(--hot);color:#fff}
+#gbB h3{margin:14px 0 6px;font-size:17px}#gbE+.row{position:sticky;bottom:-2px;background:var(--panel);padding:8px 0 4px;margin-bottom:0;z-index:1;box-shadow:0 26px 0 var(--panel)}.gv,.gp{padding:4px}#gbB p{margin:6px 0}.gv,.gp{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;max-height:150px;overflow-y:auto;overscroll-behavior:contain}.gv button,.gp button,.gp span{border-radius:99px;padding:6px 14px;font-size:15px;background:light-dark(#e6ecf8,#244782);color:var(--ink);min-height:36px;line-height:24px;box-sizing:border-box}.gv button,.gp button{min-height:44px}.gv .on{box-shadow:0 0 0 3px #ff4f7b}.gp .on{background:#ffd23f;color:#4a3000}.gev{width:100%;min-height:48px;border-radius:16px;background:#ffd23f;color:#4a3000;font-size:16px;padding:8px}.gift{background:#ffd23f;color:#4a3000;border-radius:14px;padding:8px 12px}.gf{max-height:180px;overflow-y:auto;overscroll-behavior:contain}.gf div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px;text-align:left}.gf span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gf button{flex:none;min-height:44px;border-radius:14px;padding:6px 16px;background:#2f7bff;color:#fff}.gf button:disabled,#gbS:disabled,#gbA:disabled{opacity:.55}.gr{max-height:42vh;overflow-y:auto}
 .join{display:flex;gap:8px}
 .join input{flex:1;font:inherit;font-size:22px;text-align:center;letter-spacing:8px;border-radius:14px;border:2px solid light-dark(#c6d3ee,#355a9a);padding:8px;background:light-dark(#fff,#0f2650);color:var(--ink);min-width:0}
 .join input::placeholder{letter-spacing:1px;font-size:17px;opacity:.6}
@@ -762,7 +763,7 @@ let prog={max:1,stars:{},coins:100,items:{hammer:2,cross:2,shuffle:2,moves:2},ti
 try{const p=JSON.parse(localStorage.getItem(KEY));if(p&&p.max>=1)prog={...prog,...p,max:Math.min(TOTAL,p.max|0),stars:p.stars||{},items:{...prog.items,...(p.items||{})},tips:p.tips||{}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
 /* 해피톡 관리자(서버가 알려 준 역할): 모든 스테이지 열림, 코인·아이템 무한. 저장된 원래 기록은 바꾸지 않음 */
-const isAdm=()=>!!ME&&ME.role==='admin',topStage=()=>isAdm()?TOTAL:prog.max,hasIt=k=>isAdm()||prog.items[k]>0,itN=k=>isAdm()?'∞':prog.items[k]||0,coinN=()=>isAdm()?'∞':prog.coins,useOne=k=>{if(!isAdm())prog.items[k]--};
+const isAdm=()=>!!ME&&ME.role==='admin',topStage=()=>isAdm()?TOTAL:prog.max,hasIt=k=>inf()||prog.items[k]>0,evInf=()=>!!(G&&G.battle&&BT&&BT.g&&BT.room&&BT.room.inf),inf=()=>isAdm()||evInf(),itN=k=>inf()?'∞':prog.items[k]||0,coinN=()=>isAdm()?'∞':prog.coins,useOne=k=>{if(!inf())prog.items[k]--};
 
 /* ---------- art ---------- */
 const COL=['#ff8fbd','#ffa23a','#b5784a','#ffd93b','#6fd16b','#4d8dff'];
@@ -1113,7 +1114,7 @@ function lose(){
 function goalLine(g){return g.k==='boss'?`보스 HP ${Math.max(0,g.need-g.have)} 남음`:g.k==='collect'?`${NAMES[g.t]} ${Math.max(0,g.need-g.have)}마리 남음`:g.k==='ice'?`얼음 ${countIce()}칸 남음`:g.k==='box'?`상자 ${g.need-g.have}개 남음`:`점수 ${(g.need-G.score).toLocaleString()} 부족`}
 function goalText(){return G.goals.map(g=>g.k==='boss'?`보스 HP ${g.need}`:g.k==='collect'?`${NAMES[g.t]} ${g.need}`:g.k==='ice'?`얼음 ${g.need}칸`:g.k==='box'?`상자 ${g.need}개`:`${g.need.toLocaleString()}점`).join(' · ')}
 function hud(){
-  if(G.battle){$('#stg').textContent='⚔️ 대결';$('#score').textContent=G.score.toLocaleString();vsHud();return}
+  if(G.battle){$('#stg').textContent='⚔️ 스테이지 '+G.n.toLocaleString();$('#score').textContent=G.score.toLocaleString();vsHud();return}
   SND.tense(G.moves<=5&&!G.over);if(G.boss)bossHud();
   $('#stg').textContent=`스테이지 ${G.n}`;$('#moves').textContent=G.moves;$('#score').textContent=G.score.toLocaleString();
   $('#tgt').textContent=`★★★ ${G.thr[2].toLocaleString()}`;
@@ -1163,7 +1164,9 @@ $('#card').addEventListener('click',e=>{const bt=e.target.closest('button');if(!
   if(bt.dataset.th){setTheme(bt.dataset.th);return}
   if(bt.dataset.rt){rkTab=bt.dataset.rt;renderRank();return}
   if(bt.dataset.ae){admEdit(bt.dataset.ae);return}if(bt.dataset.ad){admAskDel(bt.dataset.ad);return}
+  if(bt.dataset.gi){gbInvite(bt.dataset.gi,bt);return}if(bt.dataset.ge){gbEvent(bt.dataset.ge);return}if(bt.dataset.gj){const id=bt.dataset.gj;gbGo(()=>net().gb.go(id));return}if(bt.dataset.gv!=null&&bt.dataset.gv!==''){gbVote(+bt.dataset.gv);return}
   const a=bt.dataset.a;if(!a)return;
+  if(a==='gnew')gbGo(()=>net().gb.create());if(a==='gstart')gbStart(bt);if(a==='gagain')gbAgain();if(a==='gvote')gbVote(+$('#gvIn').value);if(a==='gall')gbEvent('');
   if(a==='close'){closeModal();if(G&&!G.over)armHint();if(!G||(G.battle&&G.over))showMap(page)}
   if(a==='map'){closeModal();showMap()}if(a==='retry'){const wasLose=G&&G.over&&!goalsDone();startLevel(G.n);if(wasLose)setTimeout(()=>VOX.retry(),500)}if(a==='next')startLevel(G.n+1);
   if(a==='shop')openShop();if(a==='help')openHelp();
@@ -1172,7 +1175,7 @@ $('#card').addEventListener('click',e=>{const bt=e.target.closest('button');if(!
   if(a==='cont'||a==='buycont'){if(a==='cont')useOne('moves');else prog.coins-=ITEMS.moves.price;save();
     closeModal();G.over=false;G.busy=false;G.moves+=5;SND.mode('game');SND.fx('special');hud();renderItems();armHint();toast('이동 +5! 힘내요');G.dLast=null;G.wasDanger=true;VOX.more();setTimeout(dangerCheck,50)}});
 $('#back').addEventListener('click',()=>{
-  if(G&&G.battle&&BT&&(BT.phase==='cd'||BT.phase==='play')){modal(`<h2>대결을 포기할까요?</h2><p>지금 나가면 상대가 이긴 걸로 기록될 수 있어요</p><div class="row"><button data-a="bexit">나가기</button><button class="go" data-a="close">계속하기</button></div>`);return}
+  if(G&&G.battle&&BT&&(BT.phase==='cd'||BT.phase==='play')){modal(`<h2>대결을 포기할까요?</h2><p>${BT.g?'지금 나가면 이번 판에는 다시 들어올 수 없어요':'지금 나가면 상대가 이긴 걸로 기록될 수 있어요'}</p><div class="row"><button data-a="bexit">나가기</button><button class="go" data-a="close">계속하기</button></div>`);return}
   if(G&&G.busy&&!G.over)return;showMap()});
 function showMap(p){
   if(BT&&BT.phase!=='result')btLeave();BT=null;$('#cd').hidden=true;
@@ -1215,7 +1218,7 @@ const ITEMS={
   moves:{name:'+5 이동',price:60,desc:'이동 횟수를 5번 늘려요. 졌을 때 이어하기에도 써요',icon:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#ff4f7b" stroke="#8a1c3c" stroke-width="5"/><ellipse cx="38" cy="30" rx="13" ry="7" fill="#fff" opacity=".45" transform="rotate(-25 38 30)"/><text x="50" y="65" text-anchor="middle" font-size="40" fill="#fff" font-family="Jua,sans-serif">+5</text></svg>'}
 };
 function renderItems(){
-  $('#items').innerHTML=Object.entries(ITEMS).filter(([k])=>!(G&&G.battle&&k==='moves')).map(([k,it])=>`<button data-it="${k}" class="${G&&G.aim===k?'on':''}" aria-label="${it.name} ${isAdm()?'무제한':itN(k)+'개'}">${it.icon}<b class="${hasIt(k)?'':'z'}">${itN(k)||'+'}</b></button>`).join('');
+  $('#items').innerHTML=Object.entries(ITEMS).filter(([k])=>!(G&&G.battle&&k==='moves')).map(([k,it])=>`<button data-it="${k}" class="${G&&G.aim===k?'on':''}" aria-label="${it.name} ${inf()?'무제한':itN(k)+'개'}">${it.icon}<b class="${hasIt(k)?'':'z'}">${itN(k)||'+'}</b></button>`).join('');
   boardEl.classList.toggle('aiming',!!(G&&G.aim));
 }
 async function useItem(id){
@@ -1521,20 +1524,73 @@ const BT_LEN=60000;
 function btClear(){if(!BT)return;clearInterval(BT.poll);clearInterval(BT.push);clearInterval(BT.tick);clearInterval(BT.cdT);BT.poll=BT.push=BT.tick=BT.cdT=0}
 function btLeave(){
   if(!BT)return;const id=BT.room&&BT.room.id,ph=BT.phase;btClear();BT.phase='left';$('#cd').hidden=true;setDanger(false);
-  if(id&&(ph==='wait'||ph==='cd'||ph==='play')){try{const N=net();N&&N.bt&&Promise.resolve(N.bt.leave(id)).catch(()=>{})}catch(e){}}
+  if(id&&(ph==='wait'||ph==='cd'||ph==='play')){try{const N=net(),A=N&&(BT.g?N.gb:N.bt);A&&Promise.resolve(A.leave(id)).catch(()=>{})}catch(e){}}
   BT=null;
 }
 function openLobby(msg){
   if(!ME)return showGate();
   if(BT&&BT.phase!=='result')btLeave();BT=null;
-  modal(`<h2>⚔️ 1:1 대결</h2><p>60초 동안 <b>똑같은 보드</b>에서 누가 더 많이 터뜨릴까?<br>가진 <b>아이템</b>도 쓸 수 있어요!<br>이기면 대결 랭킹이 쑥쑥 올라가요!</p><div class="lobby"><button class="go" data-a="bq">⚡ 빠른 대결</button><button data-a="bc">🏠 방 만들기</button><div class="join"><input id="bcode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="코드 4자리" aria-label="방 코드" autocomplete="off"><button data-a="bj">참가</button></div></div><p class="err" id="berr">${esc(msg||'')}</p><div class="row"><button data-a="close">닫기</button></div>`);
-  const inp=$('#bcode');inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,4)});inp.addEventListener('keydown',e=>{if(e.key==='Enter')btGo('join')});
+  modal(`<h2>⚔️ 대결</h2><p>60초 동안 <b>똑같은 보드</b>에서 누가 더 많이 터뜨릴까?<br>가진 <b>아이템</b>도 쓸 수 있어요!<br>이기면 대결 랭킹이 쑥쑥 올라가요!</p><div class="lobby"><button class="go" data-a="gnew">👥 여럿이 대결 (친구 1~100명)</button><button data-a="bq">⚡ 빠른 1:1</button><button data-a="bc">🏠 1:1 방 만들기</button><div class="join"><input id="bcode" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="방 코드" aria-label="방 코드 4자리 또는 6자리" autocomplete="off"><button data-a="bj">참가</button></div></div><p class="err" id="berr">${esc(msg||'')}</p><div class="row"><button data-a="close">닫기</button></div>`);
+  const inp=$('#bcode');inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,6)});inp.addEventListener('keydown',e=>{if(e.key==='Enter')btGo('join')});
 }
+/* ---------- 단체 대결: 나 + 친구 1~100명, 스테이지 투표, 관리자 이벤트 ---------- */
+const gbMs=()=>{const n=BT&&BT.room&&BT.room.n|0;return n>50?4000:n>20?2800:1500};
+const gbErr=e=>({playing:'이미 대결이 시작됐어요. 끝난 뒤에 들어와 주세요',full:'방이 꽉 찼어요. 나까지 101명까지 할 수 있어요',alone:'친구가 한 명 이상 들어와야 시작할 수 있어요',not_host:'방장만 시작할 수 있어요',not_admin:'관리자만 할 수 있어요'}[e&&e.code]||errMsg(e));
+async function gbGo(f){
+  if(!ME)return showGate();const N=net();if(!N||!N.gb){openLobby('해피뮤직을 껐다 켠 뒤 다시 해 주세요');return}
+  if(BT&&BT.phase!=='result')btLeave();$('#card').querySelectorAll('button').forEach(b=>b.disabled=true);if($('#berr'))$('#berr').textContent='연결 중…';
+  const my={g:true,kind:'group',phase:'wait',t0:Date.now(),fr:null,inv:{}};BT=my;
+  try{const r=await f();if(BT!==my)return;my.room=r;gbRoom();gbFriends();my.poll=setInterval(btPoll,1800);gbUpdate(r)}
+  catch(e){if(BT===my){BT=null;openLobby(gbErr(e))}}}
+function gbFriends(){const my=BT;net().gb.home().then(h=>{if(BT===my&&my.phase==='wait'){my.fr=h.friends||[];gbDraw()}}).catch(()=>{})}
+function gbRoom(){
+  const r=BT.room;
+  modal(`<h2>👥 여럿이 대결</h2><p>친구에게 이 코드를 알려 주세요</p><div class="code">${esc(r.code)}</div><div id="gbB"></div><p class="err" id="gbE" role="status"></p><div class="row"><button data-a="bcancel">나가기</button><button class="go" data-a="gstart" id="gbS">시작하기</button></div>`);
+  $('#gbB').innerHTML=`<h3>🗳️ 스테이지 투표 <small>1~10,000</small></h3><div class="join"><input id="gvIn" type="number" inputmode="numeric" min="1" max="10000" placeholder="번호" aria-label="투표할 스테이지 번호"><button data-a="gvote">투표</button></div><div id="gbV"></div><h3 id="gbN"></h3><div id="gbEv"></div><div id="gbP" class="gp"></div><div id="gbF"></div>`;
+  $('#gvIn').addEventListener('keydown',e=>{if(e.key==='Enter')gbVote(+e.target.value)});gbDraw()}
+function gbDraw(){
+  if(!BT||!BT.g||BT.phase!=='wait'||!$('#gbB'))return;const r=BT.room,ps=r.players||[],set=(q,h)=>{const e=$(q);if(e.__h!==h){e.__h=h;e.innerHTML=h}},top=r.votes&&r.votes[0]&&r.votes[0][1];
+  set('#gbV',(r.votes||[]).length?`<div class="gv">${r.votes.map(([s,c])=>`<button data-gv="${s|0}" class="${s===r.vote?'on':''}" aria-label="스테이지 ${s} ${c}표">${c===top?'👑 ':''}${(s|0).toLocaleString()} <b>${c|0}표</b></button>`).join('')}</div><p><small>표가 가장 많은 스테이지로 시작해요. 같으면 그중에서 무작위예요</small></p>`:'<p><small>아직 표가 없어요. 아무도 투표하지 않으면 무작위로 시작해요</small></p>');
+  set('#gbN',`🙂 참가한 사람 ${r.n|0}명`);
+  set('#gbEv',isAdm()?`<button class="gev" data-a="gall" aria-pressed="${!!r.inf_all}">🎁 이벤트: 모두 아이템 무한 ${r.inf_all?'끄기':'주기'}</button><p><small>한 명만 주려면 아래에서 이름을 누르세요</small></p>`:r.inf?'<p class="gift">🎁 관리자 이벤트! 이번 대결은 아이템이 무한이에요</p>':'');
+  set('#gbP',ps.map(p=>{const h=`${p.host?'👑 ':''}${esc(p.nick)}${p.me?' (나)':''}${p.inf?' <b>∞</b>':''}${p.vote?` <small>${(p.vote|0).toLocaleString()}</small>`:''}`;return isAdm()?`<button data-ge="${esc(p.id)}" aria-pressed="${!!p.inf}" class="${p.inf?'on':''}">${h}</button>`:`<span class="${p.inf?'on':''}">${h}</span>`}).join(''));
+  const inr=new Set(ps.map(p=>p.id)),fr=(BT.fr||[]).filter(f=>!inr.has(f.id));
+  set('#gbF',BT.fr?`<h3>📨 친구 초대</h3>`+(fr.length?`<div class="gf">${fr.map(f=>`<div><span>${esc(f.nick)}</span><button data-gi="${esc(f.id)}" ${BT.inv[f.id]?'disabled':''}>${BT.inv[f.id]?'보냈어요':'초대'}</button></div>`).join('')}</div>`:`<p><small>${BT.fr.length?'친구가 모두 들어왔어요':'해피톡에서 친구를 추가하면 여기서 초대할 수 있어요'}</small></p>`):'');
+  const b=$('#gbS');b.disabled=!r.host||r.n<2;b.textContent=!r.host?'방장이 시작해요':r.n<2?'친구를 기다려요':`${r.n}명 시작하기`}
+const gbSay=x=>{const e=$('#gbE');if(e)e.textContent=x||''};
+async function gbDo(f){const my=BT;if(!my||!my.g)return;gbSay('');try{const r=await f(my.room.id);if(BT===my&&r&&r.g)gbUpdate(r);return r}catch(e){if(BT===my)gbSay(gbErr(e))}}
+function gbVote(n){n=Math.floor(n);if(!(n>=1&&n<=10000)){gbSay('1부터 10,000 사이 숫자를 넣어 주세요');return}gbDo(id=>net().gb.vote(id,n)).then(r=>{if(r&&$('#gvIn'))$('#gvIn').value=''})}
+function gbStart(b){b.disabled=true;gbDo(id=>net().gb.start(id)).then(()=>gbDraw())}
+function gbInvite(u){if(!BT||!BT.g)return;BT.inv[u]=1;gbDraw();gbDo(id=>net().gb.invite(id,u)).then(ok=>{if(ok!==true&&BT&&BT.inv){delete BT.inv[u];gbSay('초대를 보내지 못했어요');gbDraw()}})}
+function gbEvent(u){if(!isAdm()||!BT||!BT.g)return;const r=BT.room,on=u?!(r.players.find(p=>p.id===u)||{}).inf:!r.inf_all;gbDo(id=>net().gb.event(id,u||null,on))}
+function gbAgain(){const id=BT&&BT.room&&BT.room.id,c=BT&&BT.room&&BT.room.code;if(!id)return openLobby();if(G&&G.battle){BT=null;showMap()}gbGo(()=>net().gb.go(id).catch(()=>net().gb.join(c)))}
+function gbUpdate(r){
+  const my=BT,was=my.room&&my.room.inf;my.room=r;
+  if(my.phase==='wait'){if(r.status==='play')btBegin();else if(r.status==='done')gbResult(r);else{gbDraw();if(r.inf&&!was&&!isAdm())SND.bonus(4)}return}
+  if(my.phase==='cd'||my.phase==='play'){gbHud();if(!!was!==!!r.inf)renderItems();if(r.status==='done')btTimeUp(true);return}
+  if(my.phase==='end'&&(r.status==='done'||Date.now()-my.endT>100000))gbResult(r)}
+function gbHud(){
+  const r=BT.room,my=G?G.score:r.score|0,o=(r.players||[]).filter(p=>!p.me)[0],op=o?o.score|0:0,rk=r.rank|0;
+  $('#vsMe').textContent='🙂 '+(ME?ME.nick:'나');$('#vsMs').textContent=my.toLocaleString();$('#vsX').textContent=`${rk||1}위 / ${r.n|0}명`;
+  $('#vsOp').textContent=(o?o.nick:'친구')+(r.rank>1?' 👑':' 😎');$('#vsOs').textContent=op.toLocaleString();
+  $('#vsMs').classList.toggle('lead',my>op);$('#vsOs').classList.toggle('lead',op>my);$('#vsT').style.width=(my+op?Math.max(6,Math.min(94,my/(my+op)*100)):50)+'%'}
+function gbResult(r){
+  if(!BT)return;const my=BT;btClear();my.phase='result';my.room=r;const ps=(r.players||[]).slice().sort((a,b)=>b.score-a.score),rank=p=>1+ps.filter(x=>x.score>p.score).length,me=ps.find(p=>p.me),k=me?rank(me):r.rank|0;
+  modal(`<div class="res ${k===1?'w':'d'}">${{1:'🏆',2:'🥈',3:'🥉'}[k]||'🎉'} ${k}위!</div><p>${ps.length}명이 함께 했어요 · 스테이지 ${(r.stage|0).toLocaleString()}</p><ol class="rk gr">${ps.map(p=>`<li class="${p.me?'me':''}"><span class="no">${{1:'🥇',2:'🥈',3:'🥉'}[rank(p)]||rank(p)}</span><span class="nm">${esc(p.nick)}${p.inf?' <small>∞</small>':''}${p.gone?' <small>나감</small>':''}</span><span class="v">${(p.score|0).toLocaleString()}</span></li>`).join('')}</ol><div class="row"><button data-a="bexit">나가기</button><button class="go" data-a="gagain" id="gbA" disabled>👥 한 번 더</button></div>`,k===1?'wincard':'');
+  setTimeout(()=>{const b=$('#gbA');if(b)b.disabled=false},3500);SND.duck(true);
+  if(k===1){SND.win(3);setTimeout(()=>SND.applause(2),900);confetti(160);setTimeout(()=>VOX.battle('bwin'),350)}else{SND.win(1);confetti(60)}}
+/* 받은 초대: 지도 화면일 때만 가끔 확인 */
+let gbSeen=0;
+async function gbCheck(){
+  if(!ME||BT||G||document.hidden||!$('#modal').hidden)return;const N=net();if(!N||!N.gb)return;
+  try{const h=await N.gb.home(),i=(h.inv||[])[0];if(!i||i.at<=gbSeen||BT||G||!$('#modal').hidden)return;gbSeen=i.at;SND.bonus(4);
+    modal(`<h2>📨 대결 초대</h2><p><b>${esc(i.nick)}</b>님이 여럿이 대결에 초대했어요</p><div class="row"><button data-a="close">나중에</button><button class="go" data-gj="${esc(i.room)}">들어가기</button></div>`)}catch(e){}}
+setInterval(gbCheck,20000);setTimeout(gbCheck,4000);
 async function btGo(kind){
   if(!ME)return showGate();
   const N=net();if(!N||!N.bt){openLobby('인터넷 연결을 확인해 주세요');return}
   let code='';
-  if(kind==='join'){const inp=$('#bcode');code=(inp&&inp.value||'').trim();if(!/^\d{4}$/.test(code)){$('#berr').textContent='4자리 숫자 코드를 넣어 주세요';return}}
+  if(kind==='join'){const inp=$('#bcode');code=(inp&&inp.value||'').trim();if(/^\d{6}$/.test(code)){gbGo(()=>N.gb.join(code));return}if(!/^\d{4}$/.test(code)){$('#berr').textContent='방 코드 숫자를 모두 넣어 주세요';return}}
   if($('#berr'))$('#berr').textContent='연결 중…';
   $('#card').querySelectorAll('button').forEach(b=>b.disabled=true);
   const my={kind,phase:'wait',t0:Date.now(),lead:0,leadT:0};BT=my;
@@ -1550,13 +1606,13 @@ function showWait(){
 }
 async function btPoll(){
   if(!BT||BT.busy||!BT.room)return;const my=BT;BT.busy=true;
-  try{const r=await net().bt.get(my.room.id);if(BT===my)btUpdate(r)}
-  catch(e){if(BT===my&&e&&e.code==='no_room'){if(my.phase==='wait'){btClear();BT=null;openLobby('대결이 취소됐어요')}else if(my.phase==='end')btResult(my.room)}}
+  try{const r=await (my.g?net().gb:net().bt).get(my.room.id);if(BT===my)btUpdate(r)}
+  catch(e){if(BT===my&&e&&e.code==='no_room'){if(my.g&&my.phase==='end')gbResult(my.room);else if(my.phase==='wait'){btClear();BT=null;openLobby('대결이 취소됐어요')}else if(my.phase==='end')btResult(my.room)}}
   finally{my.busy=false}
 }
 const opp=r=>r&&r.me==='b'?'a':'b';
 function btUpdate(r){
-  if(!BT||!r)return;BT.room=r;
+  if(!BT||!r)return;if(BT.g)return gbUpdate(r);BT.room=r;
   if(BT.phase==='wait'){
     const w=$('#wsec');if(w)w.textContent=`${Math.round((Date.now()-BT.t0)/1000)}초 기다리는 중`;
     if(r.status==='play')btBegin();
@@ -1574,7 +1630,7 @@ function btUpdate(r){
   if(BT.phase==='end'){const o=opp(r);if(r.status==='done'||r.status==='cancel'||r[o+'_done']||Date.now()-BT.endT>100000)btResult(r)}
 }
 function vsHud(){
-  if(!BT||!BT.room||$('#vs').hidden)return;const r=BT.room,o=opp(r),my=G?G.score:(r[r.me+'_score']|0),op=r[o+'_score']|0;
+  if(!BT||!BT.room||$('#vs').hidden)return;if(BT.g)return gbHud();$('#vsX').textContent='VS';const r=BT.room,o=opp(r),my=G?G.score:(r[r.me+'_score']|0),op=r[o+'_score']|0;
   $('#vsMe').textContent='🙂 '+(ME?ME.nick:'나');$('#vsOp').textContent=(r[o+'_nick']||'상대')+' 😎';
   $('#vsMs').textContent=my.toLocaleString();$('#vsOs').textContent=op.toLocaleString();
   $('#vsMs').classList.toggle('lead',my>op);$('#vsOs').classList.toggle('lead',op>my);
@@ -1592,14 +1648,14 @@ function btBegin(){
     if(rem>0){const n=Math.ceil(rem/1000),t=n>3?'준비!':String(n);if(t!==lastN){lastN=t;$('#cdN').textContent=t;const b=$('#cdN');b.style.animation='none';void b.offsetWidth;b.style.animation='';if(n<=3)SND.fx('warn')}return}
     clearInterval(BT.cdT);BT.cdT=0;$('#cdN').textContent='GO!';setTimeout(()=>{$('#cd').hidden=true},650);
     BT.phase='play';G.busy=false;armHint();SND.fx('start');VOX.battle('bstart');
-    BT.tick=setInterval(btTick,200);BT.push=setInterval(()=>btPush(false).catch(()=>{}),1500);btTick();
+    BT.tick=setInterval(btTick,200);BT.push=setInterval(()=>btPush(false).catch(()=>{}),BT.g?gbMs():1500);btTick();
   };
   BT.cdT=setInterval(step,100);step();
 }
 function btPush(done){
   if(!BT||!BT.room)return Promise.resolve();const my=BT;if(!done&&my.pushing)return Promise.resolve();my.pushing=true;
   const sc=G&&G.battle?G.score:(my.score|0);my.score=sc;
-  return Promise.resolve(net().bt.push(my.room.id,sc,!!done)).then(r=>{if(BT===my)btUpdate(r)}).finally(()=>{my.pushing=false});
+  return Promise.resolve((my.g?net().gb:net().bt).push(my.room.id,sc,!!done)).then(r=>{if(BT===my)btUpdate(r)}).finally(()=>{my.pushing=false});
 }
 function btTick(){
   if(!BT||BT.phase!=='play'||!G)return;
@@ -1617,7 +1673,7 @@ async function btTimeUp(serverEnded){
   for(let i=0;i<60&&G&&G.busy;i++)await wait(100);
   if(BT!==my)return;
   my.score=G?G.score:my.score;
-  modal(`<h2>⏱️ 타임 업!</h2><p>내 점수 <b>${(my.score|0).toLocaleString()}</b></p><div class="waitani">${ART.slice(3,6).map(a=>`<span>${a}</span>`).join('')}</div><p>상대 결과를 기다리는 중…</p><div class="row"><button data-a="bexit">나가기</button></div>`);
+  modal(`<h2>⏱️ 타임 업!</h2><p>내 점수 <b>${(my.score|0).toLocaleString()}</b></p><div class="waitani">${ART.slice(3,6).map(a=>`<span>${a}</span>`).join('')}</div><p>${my.g?'친구들':'상대'} 결과를 기다리는 중…</p><div class="row"><button data-a="bexit">나가기</button></div>`);
   for(let i=0;i<3;i++){try{await btPush(true);break}catch(e){await wait(800)}}
   if(BT!==my||my.phase!=='end')return;
   my.poll=setInterval(btPoll,1200);btUpdate(my.room);
