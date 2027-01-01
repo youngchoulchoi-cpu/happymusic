@@ -2,7 +2,7 @@ name: Pang Voice
 on:
   push:
     branches: [vox-work]
-    paths: [tools-src/vox_*.py, .github/workflows/vox.yml]
+    paths: [tools-src/vox_run.json]
 permissions:
   contents: write
 jobs:
@@ -12,7 +12,48 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        include:
+          - {v: mc, k: 0, n: 20, per: 99}
+          - {v: mc, k: 1, n: 20, per: 99}
+          - {v: mc, k: 2, n: 20, per: 99}
+          - {v: mc, k: 3, n: 20, per: 99}
+          - {v: mc, k: 4, n: 20, per: 99}
+          - {v: mc, k: 5, n: 20, per: 99}
+          - {v: mc, k: 6, n: 20, per: 99}
+          - {v: mc, k: 7, n: 20, per: 99}
+          - {v: mc, k: 8, n: 20, per: 99}
+          - {v: mc, k: 9, n: 20, per: 99}
+          - {v: mc, k: 10, n: 20, per: 99}
+          - {v: mc, k: 11, n: 20, per: 99}
+          - {v: mc, k: 12, n: 20, per: 99}
+          - {v: mc, k: 13, n: 20, per: 99}
+          - {v: mc, k: 14, n: 20, per: 99}
+          - {v: mc, k: 15, n: 20, per: 99}
+          - {v: mc, k: 16, n: 20, per: 99}
+          - {v: mc, k: 17, n: 20, per: 99}
+          - {v: mc, k: 18, n: 20, per: 99}
+          - {v: mc, k: 19, n: 20, per: 99}
+          - {v: friend, k: 0, n: 7, per: 5}
+          - {v: friend, k: 1, n: 7, per: 5}
+          - {v: friend, k: 2, n: 7, per: 5}
+          - {v: friend, k: 3, n: 7, per: 5}
+          - {v: friend, k: 4, n: 7, per: 5}
+          - {v: friend, k: 5, n: 7, per: 5}
+          - {v: friend, k: 6, n: 7, per: 5}
+          - {v: fairy, k: 0, n: 7, per: 5}
+          - {v: fairy, k: 1, n: 7, per: 5}
+          - {v: fairy, k: 2, n: 7, per: 5}
+          - {v: fairy, k: 3, n: 7, per: 5}
+          - {v: fairy, k: 4, n: 7, per: 5}
+          - {v: fairy, k: 5, n: 7, per: 5}
+          - {v: fairy, k: 6, n: 7, per: 5}
+          - {v: guy, k: 0, n: 7, per: 5}
+          - {v: guy, k: 1, n: 7, per: 5}
+          - {v: guy, k: 2, n: 7, per: 5}
+          - {v: guy, k: 3, n: 7, per: 5}
+          - {v: guy, k: 4, n: 7, per: 5}
+          - {v: guy, k: 5, n: 7, per: 5}
+          - {v: guy, k: 6, n: 7, per: 5}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,17 +62,6 @@ jobs:
         with: {path: ~/.cache/huggingface, key: voxcpm2-hf}
       - run: sudo apt-get update -qq && sudo apt-get install -qqy ffmpeg
       - run: pip install -q 'torch==2.8.0' 'torchaudio==2.8.0' --index-url https://download.pytorch.org/whl/cpu && pip install -q voxcpm soundfile librosa faster-whisper 'torch==2.8.0' 'torchaudio==2.8.0' --extra-index-url https://download.pytorch.org/whl/cpu
-      - run: python tools-src/vox_gen.py ${{ matrix.k }} 20
+      - run: python tools-src/vox_gen.py ${{ matrix.v }} ${{ matrix.k }} ${{ matrix.n }} ${{ matrix.per }}
       - uses: actions/upload-artifact@v4
-        with: {name: 'v-${{ matrix.k }}', path: out}
-  put:
-    needs: gen
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: {path: voxout, merge-multiple: true, pattern: 'v-*'}
-      - run: |
-          git config user.name youngchoulchoi-cpu; git config user.email youngchoulchoi-cpu@users.noreply.github.com
-          git add voxout; git commit -qm "voice output"; git push -q
+        with: {name: 'v-${{ matrix.v }}-${{ matrix.k }}', path: out}
