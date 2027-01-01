@@ -1,11 +1,11 @@
 {
-  "version": "5.10.1",
+  "version": "5.10.2",
   "native": "7.0",
-  "web": "web/5.10.1.html",
+  "web": "web/5.10.2.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.0.apk",
   "notes": {
-    "ko": "🔓 웹에서 [해피톡으로 자동 로그인]을 누르면 해피톡이 열리고, 확인 한 번이면 웹에 로그인돼요 (앱 7.0)\n☁️ 도파민 팡팡 기록이 계정에 저장돼요. 스테이지·별·코인·아이템·테마가 앱과 웹에서 이어져요\n⚔️ 웹에서도 도파민 팡팡 랭킹과 대결을 할 수 있어요",
-    "en": "🔓 Tap [Sign in with HappyTalk] on the web, confirm once in the app, and you are in (app 7.0)\n☁️ Dopamine Pang progress is saved to your account and shared by the app and the web\n⚔️ Ranking and battles in Dopamine Pang now work on the web"
+    "ko": "🎤 도파민 팡팡 응원 목소리를 새로 녹음했어요. 이길 때는 신나게 환호하고 질 때는 따뜻하게 위로해요 (AI 목소리)\n📮 고객지원의 [관리자에게 메일 문의]를 누르면 질문과 기기 정보가 채워진 메일이 열려요",
+    "en": "🎤 New, far more expressive cheering voice in Dopamine Pang (AI voice)\n📮 Support now opens an email to the admin with your question and device details filled in"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,7 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.0.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "9C178CC8184B51969E9938D1D4D731A9216507A5628802E8AB2C4DE4FC37A807",
+  "webSha": "02B7EC31A77AC4C11C93300AB15202F6EEDE749FCF95FF5B35D052B0BB4C9AF1",
   "apkSha": "B9036B93B700E85E85BA8F47FA11B3830E81D4E5088AFFFCFB1368A144B990AA",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045"
 }
