@@ -716,7 +716,7 @@ window.VOX=(()=>{
     if(head(C.l[i])===lastLine&&C.l.length>1){i=(i+1)%C.l.length}
     lastLine=head(C.l[i]);return C.l[i]}
   /* 사람처럼 들리는 녹음 목소리 (Supertonic 음성으로 미리 만든 파일). 없거나 못 받으면 폰 음성으로 */
-  const VB='https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/games/vox2/',VV='2';
+  const VB=window.__pangGuest?'vox/':'https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/games/vox2/',VV='2';
   let man=null,manP=null;const ab={},abP={};
   const clean=t=>t.replace(/@clap/g,'').split('|').map(x=>x.trim()).filter(Boolean).join(' ');
   const cacheGet=async u=>{try{if(!window.caches)return null;const c=await caches.open('pang-vox-'+VV);const r=await c.match(u);return r?await r.arrayBuffer():null}catch(e){return null}};
@@ -1436,7 +1436,9 @@ function dangerSpark(done){
 }
 /* ---------- 해피톡 로그인 · 서버 ---------- */
 let ME=null;
-const net=()=>{try{return parent!==window&&parent.__pangNet||null}catch(e){return null}};
+/* 웹 버전: 웹에 이미 로그인했으므로 따로 묻지 않음. 랭킹·대결은 앱에서만 */
+const GUEST=!!window.__pangGuest;if(GUEST)for(const i of['#rankBtn','#vsBtn'])$(i).style.display='none';
+const net=()=>{if(GUEST)return{me:async()=>({id:'web',nick:'웹'})};try{return parent!==window&&parent.__pangNet||null}catch(e){return null}};
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const seedNum=v=>{if(typeof v==='number'&&isFinite(v))return v|0;let h=2166136261;for(const c of String(v))h=Math.imul(h^c.charCodeAt(0),16777619);return h|0};
 function errMsg(e){const c=e&&e.code;return c==='offline'?'인터넷 연결을 확인해 주세요':c==='not_member'||c==='auth'?'해피톡 로그인(승인된 회원)이 필요해요':c==='no_room'?'그런 방이 없어요. 코드를 다시 확인해 주세요':c==='own_room'?'내가 만든 방에는 참가할 수 없어요':'잠시 후 다시 시도해 주세요'}
@@ -1448,7 +1450,7 @@ function auth(){
     const N=net();let me=null,err='';$('#gMsg').textContent='확인 중…';
     if(N&&typeof N.me==='function'){try{me=await N.me()}catch(e){err=e&&e.code==='offline'?'인터넷 연결을 확인해 주세요':''}}
     else err='해피뮤직 앱 안에서 해피톡에 로그인하면 플레이할 수 있어요';
-    if(me&&me.nick){ME={id:me.id,nick:String(me.nick),role:me.role||''};$('#gate').hidden=true;$('#who').hidden=false;$('#who').textContent=(isAdm()?'👑 ':'🙂 ')+ME.nick;if(isAdm()&&!G)showMap();return true}
+    if(me&&me.nick){ME={id:me.id,nick:String(me.nick),role:me.role||''};$('#gate').hidden=true;$('#who').hidden=GUEST;$('#who').textContent=(isAdm()?'👑 ':'🙂 ')+ME.nick;if(isAdm()&&!G)showMap();return true}
     ME=null;$('#who').hidden=true;if(G)showMap();showGate(err);return false;
   })().finally(()=>{authing=null});
   return authing;
