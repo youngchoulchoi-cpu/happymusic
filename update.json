@@ -1,11 +1,11 @@
 {
-  "version": "5.10.5",
+  "version": "5.10.6",
   "native": "7.0",
-  "web": "web/5.10.5.html",
+  "web": "web/5.10.6.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.0.apk",
   "notes": {
-    "ko": "🛡️ 켤 때 해피뮤직이 변조됐다고 잘못 뜨던 경고를 고쳤어요",
-    "en": "🛡️ Fixed a false tampering warning at launch"
+    "ko": "🗣️ 도파민 팡팡 목소리 4명의 보스전·콤보·마지막 한 번·승리·실패 대사를 새 녹음으로 바꿨어요",
+    "en": "🗣️ New recordings for boss, combo, last-move, win and lose lines in all four Dopamine Pang voices"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,7 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.0.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "2ED447E4594DC38E5D2DE272A3AF43ED9F7E14392A23BDCFA58873203344CDDB",
+  "webSha": "8343703EB4B18F99BEA8E09988821B038C3D6EF435CE81E7AE972026DF71D1AE",
   "apkSha": "B9036B93B700E85E85BA8F47FA11B3830E81D4E5088AFFFCFB1368A144B990AA",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045"
 }
