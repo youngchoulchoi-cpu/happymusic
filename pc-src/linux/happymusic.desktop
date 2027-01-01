@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=HappyMusic
+Name[ko]=해피뮤직
+Comment=Music player, chat and games
+Comment[ko]=음악 플레이어, 해피톡, 게임
+Exec=happymusic %F
+Icon=happymusic
+Terminal=false
+Categories=AudioVideo;Audio;Player;Music;
+Keywords=music;음악;노래;
+MimeType=audio/mpeg;audio/mp4;audio/x-m4a;audio/aac;audio/flac;audio/x-flac;audio/wav;audio/x-wav;audio/ogg;audio/x-vorbis+ogg;audio/opus;audio/webm;
+StartupWMClass=happymusic
+StartupNotify=true

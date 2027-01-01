@@ -27,7 +27,6 @@ import (
 )
 
 const (
-	AppVersion  = "2.5"
 	Port        = 47831
 	RepoPrefix  = "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/"
 	RepoPrefix2 = "https://github.com/youngchoulchoi-cpu/happymusic/"
@@ -275,7 +274,7 @@ func routes() *http.ServeMux {
 		}
 		h := currentIndex()
 		bootMark()
-		shim := "<script>window.__HM_TOKEN=" + strconv.Quote(token) + ";</script><script>" + shimJS + "</script>"
+		shim := "<script>window.__HM_TOKEN=" + strconv.Quote(token) + ";window.__HM_OS=" + strconv.Quote(osName) + ";</script><script>" + shimJS + "</script>"
 		if i := strings.Index(h, "<head>"); i >= 0 {
 			h = h[:i+6] + shim + h[i+6:]
 		} else {
@@ -403,7 +402,7 @@ func routes() *http.ServeMux {
 			io.WriteString(w, "no")
 			return
 		}
-		if err := installUpdate(filepath.Join(dataDir, "update.exe")); err != nil {
+		if err := installUpdate(filepath.Join(dataDir, updateName)); err != nil {
 			log.Print("install: ", err)
 			io.WriteString(w, "no")
 			return
@@ -646,7 +645,10 @@ func deepScan() []scanItem {
 			if d.Type()&fs.ModeSymlink != 0 || !audioExt[strings.ToLower(filepath.Ext(name))] {
 				return nil
 			}
-			key := strings.ToLower(p)
+			key := p
+			if osName == "win" {
+				key = strings.ToLower(p)
+			}
 			if seen[key] {
 				return nil
 			}
@@ -727,9 +729,9 @@ func download(u string) {
 	dl.Lock()
 	got := dl.got
 	dl.Unlock()
-	if got < 1<<20 || len(head) < 2 || head[0] != 'M' || head[1] != 'Z' {
+	if got < 1<<20 || len(head) < 2 || string(head[:2]) != exeMagic {
 		os.Remove(part)
-		fail(errors.New("not an exe"))
+		fail(errors.New("not a program file"))
 		return
 	}
 	// 같은(또는 예전) 버전을 받으면 설치하지 않는다 → 업데이트 창이 계속 뜨는 일 방지
@@ -738,7 +740,7 @@ func download(u string) {
 		fail(fmt.Errorf("downloaded version %q is not newer than %s", v, AppVersion))
 		return
 	}
-	dst := filepath.Join(dataDir, "update.exe")
+	dst := filepath.Join(dataDir, updateName)
 	os.Remove(dst)
 	if err := os.Rename(part, dst); err != nil {
 		fail(err)

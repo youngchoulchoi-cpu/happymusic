@@ -1,11 +1,11 @@
 {
-  "version": "5.10.7",
+  "version": "5.10.8",
   "native": "7.0",
-  "web": "web/5.10.7.html",
+  "web": "web/5.10.8.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.0.apk",
   "notes": {
-    "ko": "🎙️ 도파민 팡팡의 응원 목소리를 새로 녹음한 대사로 전부 바꿨어요. 목소리 4명 모두 적용돼요\n💬 얼음, 상자, 폭탄, 무지개, 아이템, 상점, 힌트처럼 지금 벌어진 일에 딱 맞는 말을 해 줘요\n🔇 말이 겹치거나 쉴 새 없이 떠들지 않게, 중요한 말부터 하나씩 나와요",
-    "en": "🎙️ All cheering lines in Dopamine Pang are replaced with newly recorded ones, for all 4 voices\n💬 Voices now react to ice, boxes, bombs, rainbows, items, the shop and hints\n🔇 Lines no longer overlap: the important one plays first"
+    "ko": "🐧 해피뮤직 리눅스 버전이 나왔어요. 우분투, 민트, 데비안, 페도라, 아치 등 64비트 PC에서 쓸 수 있고, 좋아하던 화면 그대로예요\n✉️ 컴퓨터에서 고객지원 메일을 눌러도 메일 앱이 안 열리던 문제를 고쳤어요",
+    "en": "🐧 HappyMusic for Linux is here, for 64-bit Ubuntu, Mint, Debian, Fedora, Arch and more, with the same screens you know\n✉️ Fixed the support email link not opening a mail app on computers"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,10 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.0.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "3A76CC40320E25B1050FA0A84233F6B90843F653E31A9883F7A277458FF482F4",
+  "webSha": "5CB8668539363D6F7643C5E63FAB3D0D216CF3279DAFBE9EADA7FA53BA8E0E32",
   "apkSha": "B9036B93B700E85E85BA8F47FA11B3830E81D4E5088AFFFCFB1368A144B990AA",
-  "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045"
+  "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045",
+  "linux": "1.0",
+  "linuxUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/linux/happymusic-1.0-x86_64",
+  "linuxSha": "4D6D61D6CCF5CB49189BE25B04312153882DCA43D932CD579D594DD394B84555"
 }

@@ -5,7 +5,7 @@ function x(m,u,b){try{var r=new XMLHttpRequest();r.open(m,u,false);r.setRequestH
 function f(u,o){o=o||{};o.headers=Object.assign({'X-HM-Token':TK},o.headers||{});return fetch(u,o)}
 var ver=null;
 /* 프로그램이 새로 시작되면(업데이트 등) 토큰이 바뀌므로 화면을 다시 불러온다 */
-var A={platform:'pc',
+var A={platform:'pc',os:window.__HM_OS||'win',
  sdk:function(){return 0},hasPerm:function(){return true},hasAllFiles:function(){return true},
  requestPerm:function(){},requestAllFiles:function(){},openSettings:function(){},
  scan:function(){return '[]'},
