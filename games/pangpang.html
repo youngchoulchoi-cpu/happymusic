@@ -3,7 +3,7 @@
 <head><script>window.__pangGuest=1;try{parent!==window&&parent.__hmwWrap(window)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="hm-version" content="hm-game-v14">
+<meta name="hm-version" content="hm-game-v15">
 <title>도파민 팡팡</title>
 <meta name="claude:search" content="도파민 팡팡: 동글동글한 동물 블록 3개를 맞춰 터뜨리는 10,000 스테이지 퍼즐. 아이템, 상점, 계절·귀신·할로윈·크리스마스 테마. 귀여운 동물 블록 3개를 맞춰 터뜨리는 매치-3 퍼즐 게임. 스테이지마다 다른 곡을 자동 작곡해 들려주는 신나는 배경음악과 콤보마다 음이 올라가는 효과음이 있다. 1000개의 스테이지를 지도에서 골라 플레이하며, 점수·동물 모으기·얼음 깨기·나무상자 부수기 목표를 제한된 이동 횟수 안에 달성한다. 하늘색 바탕에 파란 보드와 귀여운 토끼, 고양이, 곰, 병아리, 개구리, 펭귄 블록. 애니팡, 캔디크러시 같은 퍼즐 게임 장르.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -763,7 +763,27 @@ const TOTAL=10000,PER=50,GRP=1000,KEY='pangpang-v1';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let prog={max:1,stars:{},coins:100,items:{hammer:2,cross:2,shuffle:2,moves:2},tips:{},theme:'basic'};
 try{const p=JSON.parse(localStorage.getItem(KEY));if(p&&p.max>=1)prog={...prog,...p,max:Math.min(TOTAL,p.max|0),stars:p.stars||{},items:{...prog.items,...(p.items||{})},tips:p.tips||{}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+const sigOf=()=>JSON.stringify([prog.max,prog.best|0,prog.stars,prog.coins,prog.items,prog.theme]);let sig0=sigOf();
+if(prog.ts==null)prog.ts=prog.max>1||prog.coins!==100?1:0;
+const wrSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+const save=()=>{const s=sigOf();if(s!==sig0){sig0=s;prog.ts=Date.now();cloudSoon()}wrSave()};
+/* 서버 저장: 해피톡 계정마다 하나. 앱과 웹이 같은 기록을 씀 */
+let clT=0,clBusy=false,clAgain=false,clOn=false;
+function cloudSoon(ms){if(!clOn)return;clearTimeout(clT);clT=setTimeout(cloudPush,ms||4000)}
+async function cloudPush(){clearTimeout(clT);const N=net();if(!clOn||!ME||ME.solo||!N||!N.save)return;if(clBusy){clAgain=true;return}clBusy=true;
+  try{takeCloud(await N.save({max:prog.max,best:prog.best|0,stars:prog.stars,coins:prog.coins,items:prog.items,theme:prog.theme,tips:prog.tips,ts:prog.ts||0}))}catch(e){}
+  clBusy=false;if(clAgain){clAgain=false;cloudSoon()}}
+function takeCloud(d){if(!d||!(d.max>=1))return false;const was=sigOf();
+  prog.max=Math.min(TOTAL,Math.max(prog.max,d.max|0));prog.best=Math.max(prog.best||0,+d.best||0);for(const k in d.stars||{})prog.stars[k]=Math.max(prog.stars[k]||0,d.stars[k]|0);prog.tips=Object.assign({},d.tips,prog.tips);
+  if((+d.ts||0)>(prog.ts||0)){prog.coins=Math.max(0,+d.coins||0);prog.items={hammer:0,cross:0,shuffle:0,moves:0,...d.items};if(d.theme&&d.theme!==prog.theme&&(d.theme==='auto'||THEMES[d.theme])){prog.theme=d.theme;setTheme(d.theme,true)}prog.ts=+d.ts}
+  sig0=sigOf();wrSave();return sig0!==was}
+/* 로그인하면: 다른 사람 기록이면 따로 치워 두고, 서버 기록을 불러와 합침 */
+async function cloudStart(){if(!ME||ME.solo)return;const N=net();if(!N||!N.save)return;
+  if(prog.uid&&prog.uid!==ME.id){try{localStorage.setItem(KEY+'.'+prog.uid,JSON.stringify(prog))}catch(e){}let o=null;try{o=JSON.parse(localStorage.getItem(KEY+'.'+ME.id))}catch(e){}
+    prog=Object.assign({max:1,stars:{},coins:100,items:{hammer:2,cross:2,shuffle:2,moves:2},tips:{},theme:'auto',thA:1,ts:0},o||{});setTheme(prog.theme,true)}
+  prog.uid=ME.id;sig0=sigOf();wrSave();clOn=true;
+  try{const d=await N.save(null);const ch=takeCloud(d);if(ch&&!G&&!$('#map').hidden)showMap();if(!d||JSON.stringify(d.stars)!==JSON.stringify(prog.stars)||(prog.ts||0)>(+d.ts||0))cloudSoon(300)}catch(e){cloudSoon(20000)}}
+addEventListener('visibilitychange',()=>{if(document.hidden&&clOn&&clT)cloudPush()});
 /* 해피톡 관리자(서버가 알려 준 역할): 모든 스테이지 열림, 코인·아이템 무한. 저장된 원래 기록은 바꾸지 않음 */
 const isAdm=()=>!!ME&&ME.role==='admin',topStage=()=>isAdm()?TOTAL:prog.max,hasIt=k=>inf()||prog.items[k]>0,evInf=()=>!!(G&&G.battle&&BT&&BT.g&&BT.room&&BT.room.inf),inf=()=>isAdm()||evInf(),itN=k=>inf()?'∞':prog.items[k]||0,coinN=()=>isAdm()?'∞':prog.coins,useOne=k=>{if(!inf())prog.items[k]--};
 
@@ -1208,7 +1228,7 @@ $('#coachB').addEventListener('click',()=>{hideCoach()});
 $('#items').addEventListener('click',e=>{const b=e.target.closest('button');if(b)useItem(b.dataset.it)});
 $('#grid').addEventListener('click',e=>{const n=e.target.closest('button')?.dataset.n;if(n)startLevel(+n)});
 $('#cont').addEventListener('click',()=>startLevel(Math.min(prog.max,TOTAL)));
-$('#rankBtn').addEventListener('click',()=>openRank());$('#vsBtn').addEventListener('click',()=>openLobby());
+$('#rankBtn').addEventListener('click',()=>needLink(openRank)||openRank());$('#vsBtn').addEventListener('click',()=>needLink(openLobby)||openLobby());
 $('#gLogin').addEventListener('click',()=>{const N=net();if(N&&N.login){try{Promise.resolve(N.login()).catch(()=>{})}catch(e){}$('#gMsg').textContent='로그인 화면으로 이동해요…'}else $('#gMsg').textContent='해피뮤직 앱 안에서 해피톡에 로그인해 주세요'});
 $('#gRetry').addEventListener('click',()=>auth().then(ok=>{if(ok){showMap();netSubmit()}}));
 
@@ -1320,7 +1340,7 @@ const autoTh=(d=new Date())=>{const m=d.getMonth()+1,a=d.getDate();return m===12
 const thTick=()=>{if(prog.theme==='auto'&&!document.hidden&&autoTh()!==TH)setTheme('auto')};
 document.addEventListener('visibilitychange',thTick);setInterval(thTick,60000);
 function setTheme(id,init){
-  const au=id==='auto';if(!au&&!THEMES[id])id='basic';prog.theme=id;prog.thA=1;save();if(au)id=autoTh();TH=id;buildArt();
+  const au=id==='auto';if(!au&&!THEMES[id])id='basic';prog.theme=id;prog.thA=1;if(init){sig0=sigOf();wrSave()}else save();if(au)id=autoTh();TH=id;buildArt();
   const T=THEMES[id],root=document.documentElement.style;
   for(const[k,v]of[['--bg',T.bg],['--board',T.board],['--c1',T.c1],['--c2',T.c2],['--edge',T.edge],['--onbg',T.onbg],['--acc',T.acc]])v?root.setProperty(k,v):root.removeProperty(k);
   $('#parade').innerHTML=ART.map(a=>`<span>${a}</span>`).join('');
@@ -1436,9 +1456,10 @@ function dangerSpark(done){
 }
 /* ---------- 해피톡 로그인 · 서버 ---------- */
 let ME=null;
-/* 웹 버전: 웹에 이미 로그인했으므로 따로 묻지 않음. 랭킹·대결은 앱에서만 */
-const GUEST=!!window.__pangGuest;if(GUEST)for(const i of['#rankBtn','#vsBtn'])$(i).style.display='none';
-const net=()=>{if(GUEST)return{me:async()=>({id:'web',nick:'웹'})};try{return parent!==window&&parent.__pangNet||null}catch(e){return null}};
+/* 웹 버전: 웹에 이미 로그인했으므로 따로 묻지 않음. 랭킹·대결은 웹 계정이 해피톡 계정과 연결돼 있으면 됨 */
+const GUEST=!!window.__pangGuest;
+const needLink=go=>{if(!ME||!ME.solo)return false;const W=parent.__webTalk;if(ME.solo!=='off'&&W){auth().then(()=>{if(ME&&!ME.solo)go();else W().then(r=>{if(r)auth().then(()=>{if(ME&&!ME.solo)go()})})});return true}modal(ME.solo==='off'?'<h2>인터넷 연결을 확인해 주세요</h2><p>랭킹과 대결은 인터넷이 필요해요.</p><div class="row"><button class="go" data-a="close">확인</button></div>':'<h2>계정을 한 번만 연결해 주세요</h2><p>랭킹과 대결은 닉네임이 필요해서 해피톡 계정과 연결해야 해요. 한 번만 하면 돼요.</p><p><b>1.</b> 홈 오른쪽 위 사람 그림<br><b>2.</b> 통합계정<br><b>3.</b> 해피톡 계정 연결</p><div class="row"><button class="go" data-a="close">확인</button></div>');auth();return true};
+const net=()=>{try{return parent!==window&&parent.__pangNet||null}catch(e){return null}};
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const seedNum=v=>{if(typeof v==='number'&&isFinite(v))return v|0;let h=2166136261;for(const c of String(v))h=Math.imul(h^c.charCodeAt(0),16777619);return h|0};
 function errMsg(e){const c=e&&e.code;return c==='offline'?'인터넷 연결을 확인해 주세요':c==='not_member'||c==='auth'?'해피톡 로그인(승인된 회원)이 필요해요':c==='no_room'?'그런 방이 없어요. 코드를 다시 확인해 주세요':c==='own_room'?'내가 만든 방에는 참가할 수 없어요':'잠시 후 다시 시도해 주세요'}
@@ -1447,17 +1468,17 @@ let authing=null;
 function auth(){
   if(authing)return authing;
   authing=(async()=>{
-    const N=net();let me=null,err='';$('#gMsg').textContent='확인 중…';
+    let N=net(),me=null,err='';if(GUEST&&!N)N={me:async()=>({id:'web',nick:'웹',solo:'link'})};$('#gMsg').textContent='확인 중…';
     if(N&&typeof N.me==='function'){try{me=await N.me()}catch(e){err=e&&e.code==='offline'?'인터넷 연결을 확인해 주세요':''}}
     else err='해피뮤직 앱 안에서 해피톡에 로그인하면 플레이할 수 있어요';
-    if(me&&me.nick){ME={id:me.id,nick:String(me.nick),role:me.role||''};$('#gate').hidden=true;$('#who').hidden=GUEST;$('#who').textContent=(isAdm()?'👑 ':'🙂 ')+ME.nick;if(isAdm()&&!G)showMap();return true}
+    if(me&&me.nick){ME={id:me.id,nick:String(me.nick),role:me.role||'',solo:me.solo||''};$('#gate').hidden=true;$('#who').hidden=!!ME.solo;$('#who').textContent=(isAdm()?'👑 ':'🙂 ')+ME.nick;cloudStart();if(isAdm()&&!G)showMap();return true}
     ME=null;$('#who').hidden=true;if(G)showMap();showGate(err);return false;
   })().finally(()=>{authing=null});
   return authing;
 }
 window.__pangRecheck=()=>{if(!ME&&!$('#gate').hidden)auth().then(ok=>{if(ok)netSubmit()})};
 function netSubmit(){
-  const N=net();if(!N||!ME||isAdm()||typeof N.submit!=='function')return;
+  const N=net();if(!N||!ME||ME.solo||isAdm()||typeof N.submit!=='function')return;
   const keys=Object.keys(prog.stars).map(Number).filter(n=>n>0),maxStage=keys.length?Math.max(...keys):0,total=Object.values(prog.stars).reduce((a,b)=>a+(b|0),0);
   try{Promise.resolve(N.submit(maxStage,total,prog.best|0)).catch(()=>{})}catch(e){}
 }
