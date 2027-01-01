@@ -1,0 +1,35 @@
+name: Pang Voice
+on:
+  push:
+    branches: [vox-work]
+    paths: [tools-src/vox_*.py, .github/workflows/vox.yml]
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [a, b, c, d]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q voxcpm soundfile
+      - run: python tools-src/vox_ref.py ${{ matrix.k }}
+      - run: for f in out/*.wav; do ffmpeg -v error -y -i $f -c:a libopus -b:a 64k ${f%.wav}.ogg || (sudo apt-get install -qy ffmpeg && ffmpeg -v error -y -i $f -c:a libopus -b:a 64k ${f%.wav}.ogg); done; rm out/*.wav
+      - uses: actions/upload-artifact@v4
+        with: {name: 'v-${{ matrix.k }}', path: out}
+  put:
+    needs: gen
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: voxout, merge-multiple: true}
+      - run: |
+          git config user.name youngchoulchoi-cpu; git config user.email youngchoulchoi-cpu@users.noreply.github.com
+          git add voxout; git commit -qm "voice output"; git push -q
