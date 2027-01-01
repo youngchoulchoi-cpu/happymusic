@@ -28,7 +28,7 @@ async def main():
         for i in range(3):await j(i,"prog.tips=new Proxy({},{get:()=>1});closeModal()")
         await f[0].click('#vsBtn');await W[0].screenshot(path='/tmp/g0.png');await f[0].click('[data-a=gnew]');await W8(0,"!!$('#gbS')",'방 화면');code=await j(0,'BT.room.code')
         ok('혼자면 시작 못 함',await f[0].is_disabled('#gbS'))
-        await W8(0,"!!document.querySelector('[data-gi]')",'친구 목록');await f[0].click('.gf div:has-text("윤우") button')
+        await f[0].click('[data-a=ginv]');await W8(0,"!!document.querySelector('[data-gi]')",'친구 목록');ok('친구 이름이 화면 안에 보임',await j(0,"(()=>{const c=$('#card').getBoundingClientRect(),r=document.querySelector('.gf div span').getBoundingClientRect();return r.top>c.top&&r.bottom<c.bottom-70&&r.width>40})()"));await W[0].screenshot(path='/tmp/g6.png');await f[0].click('.gf div:has-text("윤우") button');await f[0].click('[data-a=ginv]')
         await asyncio.sleep(.6);await j(1,"gbCheck()");await W8(1,"!!document.querySelector('[data-gj]')",'초대 창');await W[1].screenshot(path='/tmp/g1.png');await f[1].click('[data-gj]')
         await f[2].click('#vsBtn');await f[2].fill('#bcode',code);await f[2].click('[data-a=bj]');await W8(2,"!!$('#gbS')",'코드로 참가');await W8(0,"BT.room.n===3",'3명')
         for i,v in((0,'5'),(1,'777'),(2,'777')):await f[i].fill('#gvIn',v);await f[i].click('[data-a=gvote]')

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="hm-version" content="hm-game-v12">
+<meta name="hm-version" content="hm-game-v13">
 <title>도파민 팡팡</title>
 <meta name="claude:search" content="도파민 팡팡: 동글동글한 동물 블록 3개를 맞춰 터뜨리는 10,000 스테이지 퍼즐. 아이템, 상점, 계절·귀신·할로윈·크리스마스 테마. 귀여운 동물 블록 3개를 맞춰 터뜨리는 매치-3 퍼즐 게임. 스테이지마다 다른 곡을 자동 작곡해 들려주는 신나는 배경음악과 콤보마다 음이 올라가는 효과음이 있다. 1000개의 스테이지를 지도에서 골라 플레이하며, 점수·동물 모으기·얼음 깨기·나무상자 부수기 목표를 제한된 이동 횟수 안에 달성한다. 하늘색 바탕에 파란 보드와 귀여운 토끼, 고양이, 곰, 병아리, 개구리, 펭귄 블록. 애니팡, 캔디크러시 같은 퍼즐 게임 장르.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -181,6 +181,7 @@ button.bad{background:#ff4f6d!important;color:#fff!important}
 </section>
 
 <style>
+body:has(#modal:not([hidden])){overflow:hidden}
 #modal{position:fixed;inset:0;background:rgba(5,15,40,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
 .card{background:var(--panel);border-radius:28px;padding:24px 20px;text-align:center;width:min(420px,100%);max-height:88vh;overflow-y:auto;box-shadow:0 10px 0 rgba(0,0,0,.2);animation:born .35s}
 .card h2{margin:0 0 6px;font-size:32px;font-weight:400;line-height:1.1}
@@ -292,7 +293,7 @@ button.bad{background:#ff4f6d!important;color:#fff!important}
 .lobby{display:grid;gap:10px;margin:12px 0}
 .lobby>button{border-radius:18px;padding:12px;min-height:54px;font-size:19px;background:light-dark(#e6ecf8,#244782)}
 .lobby>button.go{background:var(--hot);color:#fff}
-#gbB h3{margin:14px 0 6px;font-size:17px}#gbE+.row{position:sticky;bottom:-2px;background:var(--panel);padding:8px 0 4px;margin-bottom:0;z-index:1;box-shadow:0 26px 0 var(--panel)}.gv,.gp{padding:4px}#gbB p{margin:6px 0}.gv,.gp{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;max-height:150px;overflow-y:auto;overscroll-behavior:contain}.gv button,.gp button,.gp span{border-radius:99px;padding:6px 14px;font-size:15px;background:light-dark(#e6ecf8,#244782);color:var(--ink);min-height:36px;line-height:24px;box-sizing:border-box}.gv button,.gp button{min-height:44px}.gv .on{box-shadow:0 0 0 3px #ff4f7b}.gp .on{background:#ffd23f;color:#4a3000}.gev{width:100%;min-height:48px;border-radius:16px;background:#ffd23f;color:#4a3000;font-size:16px;padding:8px}.gift{background:#ffd23f;color:#4a3000;border-radius:14px;padding:8px 12px}.gf{max-height:180px;overflow-y:auto;overscroll-behavior:contain}.gf div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px;text-align:left}.gf span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gf button{flex:none;min-height:44px;border-radius:14px;padding:6px 16px;background:#2f7bff;color:#fff}.gf button:disabled,#gbS:disabled,#gbA:disabled{opacity:.55}.gr{max-height:42vh;overflow-y:auto}
+#gbB h3{margin:14px 0 6px;font-size:17px}#gbE+.row{position:sticky;bottom:-2px;background:var(--panel);padding:8px 0 4px;margin-bottom:0;z-index:1;box-shadow:0 26px 0 var(--panel)}.gv,.gp{padding:4px}#gbB p{margin:6px 0}.gv,.gp{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;max-height:150px;overflow-y:auto;}.gv button,.gp button,.gp span{border-radius:99px;padding:6px 14px;font-size:15px;background:light-dark(#e6ecf8,#244782);color:var(--ink);min-height:36px;line-height:24px;box-sizing:border-box}.gv button,.gp button{min-height:44px}.gv .on{box-shadow:0 0 0 3px #ff4f7b}.gp .on{background:#ffd23f;color:#4a3000}.gev{width:100%;min-height:48px;border-radius:16px;background:#ffd23f;color:#4a3000;font-size:16px;padding:8px}.gift{background:#ffd23f;color:#4a3000;border-radius:14px;padding:8px 12px}.gf{max-height:none}.gf div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px;text-align:left}.gf span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gf button{flex:none;min-height:44px;border-radius:14px;padding:6px 16px;background:#2f7bff;color:#fff}.gf button:disabled,#gbS:disabled,#gbA:disabled{opacity:.55}.gr{max-height:42vh;overflow-y:auto}#gbB{padding-bottom:6px}#gbB.inv>:not(#gbF):not(#gbI){display:none}#gbB:not(.inv)>#gbF{display:none}.ginv{width:100%;min-height:50px;border-radius:16px;background:#2f7bff;color:#fff;font-size:17px;margin-top:10px}.gf div{min-height:48px;font-size:17px}.gf span{flex:1;min-width:0}
 .join{display:flex;gap:8px}
 .join input{flex:1;font:inherit;font-size:22px;text-align:center;letter-spacing:8px;border-radius:14px;border:2px solid light-dark(#c6d3ee,#355a9a);padding:8px;background:light-dark(#fff,#0f2650);color:var(--ink);min-width:0}
 .join input::placeholder{letter-spacing:1px;font-size:17px;opacity:.6}
@@ -1167,7 +1168,7 @@ $('#card').addEventListener('click',e=>{const bt=e.target.closest('button');if(!
   if(bt.dataset.ae){admEdit(bt.dataset.ae);return}if(bt.dataset.ad){admAskDel(bt.dataset.ad);return}
   if(bt.dataset.gi){gbInvite(bt.dataset.gi,bt);return}if(bt.dataset.ge){gbEvent(bt.dataset.ge);return}if(bt.dataset.gj){const id=bt.dataset.gj;gbGo(()=>net().gb.go(id));return}if(bt.dataset.gv!=null&&bt.dataset.gv!==''){gbVote(+bt.dataset.gv);return}
   const a=bt.dataset.a;if(!a)return;
-  if(a==='gnew')gbGo(()=>net().gb.create());if(a==='gstart')gbStart(bt);if(a==='gagain')gbAgain();if(a==='gvote')gbVote(+$('#gvIn').value);if(a==='gall')gbEvent('');
+  if(a==='gnew')gbGo(()=>net().gb.create());if(a==='gstart')gbStart(bt);if(a==='gagain')gbAgain();if(a==='gvote')gbVote(+$('#gvIn').value);if(a==='gall')gbEvent('');if(a==='ginv'){const b=$('#gbB');if(b.classList.toggle('inv'))gbFriends();gbDraw();$('#card').scrollTop=0}
   if(a==='close'){closeModal();if(G&&!G.over)armHint();if(!G||(G.battle&&G.over))showMap(page)}
   if(a==='map'){closeModal();showMap()}if(a==='retry'){const wasLose=G&&G.over&&!goalsDone();startLevel(G.n);if(wasLose)setTimeout(()=>VOX.retry(),500)}if(a==='next')startLevel(G.n+1);
   if(a==='shop')openShop();if(a==='help')openHelp();
@@ -1547,16 +1548,17 @@ function gbFriends(){const my=BT;net().gb.home().then(h=>{if(BT===my&&my.phase==
 function gbRoom(){
   const r=BT.room;
   modal(`<h2>👥 여럿이 대결</h2><p>친구에게 이 코드를 알려 주세요</p><div class="code">${esc(r.code)}</div><div id="gbB"></div><p class="err" id="gbE" role="status"></p><div class="row"><button data-a="bcancel">나가기</button><button class="go" data-a="gstart" id="gbS">시작하기</button></div>`);
-  $('#gbB').innerHTML=`<h3>🗳️ 스테이지 투표 <small>1~10,000</small></h3><div class="join"><input id="gvIn" type="number" inputmode="numeric" min="1" max="10000" placeholder="번호" aria-label="투표할 스테이지 번호"><button data-a="gvote">투표</button></div><div id="gbV"></div><h3 id="gbN"></h3><div id="gbEv"></div><div id="gbP" class="gp"></div><div id="gbF"></div>`;
+  $('#gbB').innerHTML=`<div id="gbI"></div><h3>🗳️ 스테이지 투표 <small>1~10,000</small></h3><div class="join"><input id="gvIn" type="number" inputmode="numeric" min="1" max="10000" placeholder="번호" aria-label="투표할 스테이지 번호"><button data-a="gvote">투표</button></div><div id="gbV"></div><h3 id="gbN"></h3><div id="gbEv"></div><div id="gbP" class="gp"></div><div id="gbF"></div>`;
   $('#gvIn').addEventListener('keydown',e=>{if(e.key==='Enter')gbVote(+e.target.value)});gbDraw()}
 function gbDraw(){
   if(!BT||!BT.g||BT.phase!=='wait'||!$('#gbB'))return;const r=BT.room,ps=r.players||[],set=(q,h)=>{const e=$(q);if(e.__h!==h){e.__h=h;e.innerHTML=h}},top=r.votes&&r.votes[0]&&r.votes[0][1];
   set('#gbV',(r.votes||[]).length?`<div class="gv">${r.votes.map(([s,c])=>`<button data-gv="${s|0}" class="${s===r.vote?'on':''}" aria-label="스테이지 ${s} ${c}표">${c===top?'👑 ':''}${(s|0).toLocaleString()} <b>${c|0}표</b></button>`).join('')}</div><p><small>표가 가장 많은 스테이지로 시작해요. 같으면 그중에서 무작위예요</small></p>`:'<p><small>아직 표가 없어요. 아무도 투표하지 않으면 무작위로 시작해요</small></p>');
+  const nf=(BT.fr||[]).filter(f=>!ps.some(p=>p.id===f.id)).length,inv=$('#gbB').classList.contains('inv');set('#gbI',`<button class="ginv" data-a="ginv" aria-expanded="${inv}">${inv?'◀ 방으로 돌아가기':'📨 친구 초대하기'+(nf?` (${nf}명)`:'')}</button>`);
   set('#gbN',`🙂 참가한 사람 ${r.n|0}명`);
   set('#gbEv',isAdm()?`<button class="gev" data-a="gall" aria-pressed="${!!r.inf_all}">🎁 이벤트: 모두 아이템 무한 ${r.inf_all?'끄기':'주기'}</button><p><small>한 명만 주려면 아래에서 이름을 누르세요</small></p>`:r.inf?'<p class="gift">🎁 관리자 이벤트! 이번 대결은 아이템이 무한이에요</p>':'');
   set('#gbP',ps.map(p=>{const h=`${p.host?'👑 ':''}${esc(p.nick)}${p.me?' (나)':''}${p.inf?' <b>∞</b>':''}${p.vote?` <small>${(p.vote|0).toLocaleString()}</small>`:''}`;return isAdm()?`<button data-ge="${esc(p.id)}" aria-pressed="${!!p.inf}" class="${p.inf?'on':''}">${h}</button>`:`<span class="${p.inf?'on':''}">${h}</span>`}).join(''));
   const inr=new Set(ps.map(p=>p.id)),fr=(BT.fr||[]).filter(f=>!inr.has(f.id));
-  set('#gbF',BT.fr?`<h3>📨 친구 초대</h3>`+(fr.length?`<div class="gf">${fr.map(f=>`<div><span>${esc(f.nick)}</span><button data-gi="${esc(f.id)}" ${BT.inv[f.id]?'disabled':''}>${BT.inv[f.id]?'보냈어요':'초대'}</button></div>`).join('')}</div>`:`<p><small>${BT.fr.length?'친구가 모두 들어왔어요':'해피톡에서 친구를 추가하면 여기서 초대할 수 있어요'}</small></p>`):'');
+  set('#gbF',BT.fr?`<h3>📨 초대할 친구를 고르세요</h3>`+(fr.length?`<div class="gf">${fr.map(f=>`<div><span>${esc(f.nick)}</span><button data-gi="${esc(f.id)}" ${BT.inv[f.id]?'disabled':''}>${BT.inv[f.id]?'보냈어요':'초대'}</button></div>`).join('')}</div><p><small>초대는 친구가 도파민 팡팡 첫 화면에 있을 때 떠요. 안 보이면 코드를 알려 주세요</small></p>`:`<p><small>${BT.fr.length?'친구가 모두 들어왔어요':'해피톡에서 친구를 추가하면 여기서 초대할 수 있어요'}</small></p>`):'');
   const b=$('#gbS');b.disabled=!r.host||r.n<2;b.textContent=!r.host?'방장이 시작해요':r.n<2?'친구를 기다려요':`${r.n}명 시작하기`}
 const gbSay=x=>{const e=$('#gbE');if(e)e.textContent=x||''};
 async function gbDo(f){const my=BT;if(!my||!my.g)return;gbSay('');try{const r=await f(my.room.id);if(BT===my&&r&&r.g)gbUpdate(r);return r}catch(e){if(BT===my)gbSay(gbErr(e))}}
