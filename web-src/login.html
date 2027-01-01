@@ -6,6 +6,7 @@
 <title>해피뮤직</title>
 __CSP__
 __HEAD__
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async></script>
 <style>
 :root{color-scheme:light;--bg1:#f2f3f7;--bg2:#e4e7f0;--ink:#121318;--sub:#5a5e6b;--blue:#1f5eff;--card:rgba(255,255,255,.72);--field:#fff;--line:rgba(0,0,0,.14);--err:#c4213c;--ok:#0b7a4b}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg1:#12141b;--bg2:#0a0b0f;--ink:#eef0f6;--sub:#a9afbd;--blue:#5b83ff;--card:rgba(34,38,51,.72);--field:#1a1d27;--line:rgba(255,255,255,.18);--err:#ff8296;--ok:#55d6a0}}
@@ -27,32 +28,54 @@ label.f{display:block;font-weight:700;font-size:14px;margin:0 2px 14px}
 .hint{display:block;font-weight:400;font-size:13px;color:var(--sub);margin-top:5px}
 .keep{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}.keep input{width:20px;height:20px;accent-color:var(--blue)}
 .go{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-family:inherit;font-weight:800;font-size:17px;cursor:pointer;margin-top:6px}
-.go:disabled{opacity:.55}.ln{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--sub);font-family:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+.pk{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:10px;border:1.5px solid var(--line);border-radius:16px;background:none;color:var(--ink);font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}.pk svg{width:22px;height:22px;fill:currentColor}.pk.kk{background:#fee500;border-color:#fee500;color:#191600}.pk.nv{background:#037b40;border-color:#037b40;color:#fff}.pk.nv svg{width:16px;height:16px}.pk:disabled{opacity:.55}.go:disabled{opacity:.55}.ln{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--sub);font-family:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .msg{min-height:22px;margin:10px 2px 0;font-size:14.5px;color:var(--err)}.msg.ok{color:var(--ok)}
 .code{font:700 19px ui-monospace,Consolas,monospace;letter-spacing:.02em;text-align:center;padding:16px 8px;border:1.5px dashed var(--line);border-radius:14px;margin:14px 0;user-select:all;overflow-wrap:anywhere}
+.ft{display:flex;flex-wrap:wrap;justify-content:center;margin-top:12px}.ft a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:13px;color:var(--sub);text-decoration:none}.ft a:hover{text-decoration:underline}.ft a:focus-visible{outline:2px solid var(--blue);border-radius:10px}
 .foot{margin:16px 6px 0;font-size:13px;color:var(--sub)}
 @media(max-width:340px){.code{font-size:16px}}
+#hum{width:100%;text-align:center}#hum .disc{margin:0 auto 18px;animation:sp 3s linear infinite}#hum h1{font-size:21px}#hum p{color:var(--sub);margin:8px 0 18px;font-size:15px}#ts{min-height:66px;display:flex;justify-content:center}#hum .go{max-width:300px}@keyframes sp{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){#hum .disc{animation:none}}
+#capS{width:100%;text-align:center}#capS .disc{margin:0 auto 18px}#capS h1{font-size:21px}#capS p{color:var(--sub);margin:8px 0 20px;font-size:15px}.cw{display:flex;justify-content:center;min-height:62px}cap-widget{--cap-widget-width:290px;--cap-background:var(--field);--cap-color:var(--ink);--cap-border-color:var(--line);--cap-border-radius:16px;--cap-focus-ring:var(--blue);--cap-font-size:16px;--cap-font:inherit}
+altcha-widget{display:block;margin:4px 0 12px;--altcha-max-width:100%;--altcha-border-radius:14px;--altcha-color-base:var(--field);--altcha-color-base-content:var(--ink);--altcha-color-border:var(--line);--altcha-border-color:var(--line);--altcha-color-primary:var(--blue);--altcha-color-text:var(--ink)}
 #dev{max-width:400px;text-align:center}#dev p{color:var(--sub);margin:10px 0 0}
 </style>
 </head>
 <body>
+<section id="hum" hidden aria-live="polite"><div class="disc" aria-hidden="true"></div><h1 id="humT">사람인지 확인하고 있어요</h1><p id="humS">잠깐이면 돼요. 네모 칸이 보이면 한 번 눌러 주세요.</p><div id="ts"></div><button type="button" class="go" id="humR" hidden>다시 확인하기</button></section>
 <main id="m" hidden>
   <div class="top"><div class="disc" aria-hidden="true"></div><div><h1>해피뮤직</h1><p id="sub">로그인하고 내 음악을 들으세요</p></div></div>
   <div class="card">
     <div id="forms">
       <div class="tabs" role="tablist" id="tabs"><button type="button" role="tab" id="tIn" aria-selected="true">로그인</button><button type="button" role="tab" id="tUp" aria-selected="false">가입</button></div>
       <form id="f" novalidate>
-        <label class="f">아이디<span class="in"><input id="id" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20"></span><span class="hint" id="idH">영어 소문자·숫자·_ 로 4~20자</span></label>
+        <label class="f"><span id="idT">아이디 또는 해피톡 이메일</span><span class="in"><input id="id" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="200"></span><span class="hint" id="idH">영어 소문자·숫자·_ 로 4~20자</span></label>
         <label class="f" id="codeL" hidden>복구 코드<span class="in"><input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"></span></label>
         <label class="f"><span id="pwT">비밀번호</span><span class="in"><input id="pw" name="password" type="password" autocomplete="current-password" maxlength="100"><button type="button" id="eye" aria-label="비밀번호 보기">보기</button></span><span class="hint" id="pwH">8자 이상, 글자와 숫자를 함께</span></label>
         <label class="f" id="pw2L" hidden>비밀번호 한 번 더<span class="in"><input id="pw2" type="password" autocomplete="new-password" maxlength="100"></span></label>
         <label class="keep" id="keepL"><input type="checkbox" id="keep"><span>이 기기에서 로그인 유지 (30일)</span></label>
+        <altcha-widget id="alt" auto="off" type="checkbox" language="ko" name="altcha" challenge="__API__/functions/v1/web-altcha" configuration='{"hideFooter":false,"disableAutoFocus":true}'></altcha-widget>
         <button class="go" id="go">로그인</button>
+        <button type="button" class="pk" id="gg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.3-.2-1.9H12v3.7h5.400a4.6 4.6 0 0 1-2 3v2.500h3.200c1.9-1.700 3-4.300 3-7.300z" fill="#4285f4"/><path d="M12 22c2.700 0 5-.9 6.6-2.500L15.400 17c-.9.6-2 1-3.400 1-2.6 0-4.800-1.800-5.6-4.100H3.100v2.6A10 10 0 0 0 12 22z" fill="#34a853"/><path d="M6.400 13.900a6 6 0 0 1 0-3.800V7.500H3.100a10 10 0 0 0 0 9z" fill="#fbbc05"/><path d="M12 6c1.500 0 2.800.5 3.800 1.500l2.800-2.800A10 10 0 0 0 3.100 7.500l3.300 2.6C7.200 7.800 9.400 6 12 6z" fill="#ea4335"/></svg>Google로 계속하기</button>
+        <button type="button" class="pk kk" id="kk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C6.5 3.5 2 7 2 11.3c0 2.8 1.9 5.2 4.7 6.6l-1 3.6c-.1.4.3.6.6.4l4.3-2.9 1.4.1c5.5 0 10-3.5 10-7.8S17.5 3.5 12 3.5z" fill="#191600"/></svg>카카오로 계속하기</button>
+        <button type="button" class="pk nv" id="nv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 12.7 8.4 3H3v18h5.6v-9.7l7 9.7H21V3h-5.6z" fill="#fff"/></svg>네이버로 계속하기</button>
+        <button type="button" class="pk" id="pk" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a4 4 0 1 1 3.9-5H21v4h-2v3h-4v-3h-3.1A4 4 0 0 1 8 11zm0-2.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM2 20v-1.5C2 15.500 5 14 8 14s6 1.5 6 4.500V20z"/></svg>패스키로 로그인</button>
         <p class="msg" id="msg" role="alert"></p>
         <button type="button" class="ln" id="lost">비밀번호를 잊으셨나요?</button>
       </form>
     </div>
+    <form id="uni" hidden novalidate>
+      <h1 style="font-size:21px" id="uT"></h1>
+      <p style="margin:8px 0 14px" id="uP"></p>
+      <div id="uA"><button type="button" class="go" id="uN"></button><button type="button" class="pk" id="uJ">쓰던 웹 계정과 합치기</button></div>
+      <div id="uF" hidden>
+        <label class="f">쓰던 웹 아이디<span class="in"><input id="uI" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20"></span></label>
+        <label class="f">비밀번호<span class="in"><input id="uW" type="password" autocomplete="current-password" maxlength="100"></span></label>
+        <button class="go" id="uG">합치고 로그인</button>
+      </div>
+      <p class="msg" id="uM" role="alert"></p>
+      <button type="button" class="ln" id="uX">취소</button>
+    </form>
     <div id="rec" hidden>
       <h1 style="font-size:21px">복구 코드를 적어 두세요</h1>
       <p style="margin:8px 0 0">비밀번호를 잊었을 때 필요한 코드예요. <b>지금 한 번만</b> 보여 드려요.</p>
@@ -63,49 +86,123 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
     </div>
   </div>
   <p class="foot">비밀번호는 암호로 바꿔 저장해서 운영자도 볼 수 없어요. 추가한 음악 파일은 이 기기에만 저장되고 서버로 보내지 않아요.</p>
+  <nav class="ft"><a href="terms/">이용약관</a><a href="privacy/">개인정보처리방침</a><a id="ml" href="mailto:dev.happymusic.app@outlook.kr">고객지원 메일</a></nav>
 </main>
+<section id="capS" hidden aria-live="polite"><div class="disc" aria-hidden="true"></div><h1 id="capT">마지막 확인이에요</h1><p id="capP">아래 칸을 한 번 누르면 해피뮤직이 열려요.</p><div class="cw"><cap-widget id="capW" data-cap-api-endpoint="__API__/functions/v1/web-cap/" data-cap-lang="ko" data-cap-disable-haptics data-cap-i18n-initial-state="사람이에요" data-cap-i18n-verifying-label="확인하고 있어요…" data-cap-i18n-slow-label="조금만 더 기다려 주세요…" data-cap-i18n-solved-label="확인했어요" data-cap-i18n-failed-label="확인 못 했어요" data-cap-i18n-error-label="확인 못 했어요" data-cap-i18n-offline-label="인터넷을 확인해 주세요" data-cap-i18n-timeout-label="시간이 지났어요. 다시 눌러 주세요" data-cap-i18n-retry-label="다시 하기" data-cap-i18n-expired-label="시간이 지났어요. 다시 눌러 주세요" data-cap-i18n-verify-again-label="다시 확인하기" data-cap-i18n-blocked-label="확인하지 못했어요" data-cap-i18n-unavailable-label="잠시 뒤에 다시 해 주세요" data-cap-i18n-required-label="사람인지 확인해 주세요" data-cap-i18n-troubleshooting-label="도움말" data-cap-i18n-group-aria-label="Cap 확인" data-cap-i18n-verify-aria-label="눌러서 사람인지 확인하기" data-cap-i18n-verifying-aria-label="확인하고 있어요. 잠시 기다려 주세요" data-cap-i18n-verified-aria-label="확인했어요" data-cap-i18n-error-aria-label="확인하지 못했어요. 다시 눌러 주세요" data-cap-i18n-expired-aria-label="시간이 지났어요. 다시 눌러 주세요"></cap-widget></div><button type="button" class="ln" id="capX">다른 아이디로 로그인</button></section>
 <section id="dev" hidden role="alert"><h1>보안을 위해 잠갔어요</h1><p>개발자 도구가 열려 있어요. 닫으면 자동으로 다시 열려요.</p></section>
 <noscript>자바스크립트를 켜야 쓸 수 있어요.</noscript>
 <script>__GUARD__</script>
+<script>@@ALTCHA@@</script>
+<script>window.CAP_CUSTOM_WASM_URL=new URL('cap-sha-0.0.8.wasm',location.href).href;window.CAP_CUSTOM_HASHWX_URL=new URL('cap-hashwx-0.0.8.wasm',location.href).href;window.CAP_CUSTOM_FETCH=function(u,c){c=Object.assign({},c);if(String(u).indexOf('__API__/functions/v1/web-cap/')===0){c.headers=Object.assign({},c.headers,{'x-hm-ses':window.__capSes||''});c.credentials='omit';c.referrerPolicy='no-referrer'}return fetch(u,c)}</script>
+<script>@@CAP@@</script>
 <script>
 (function(){'use strict';
 // 다른 사이트가 화면 안에 몰래 띄워 비밀번호를 받는 것 막기
 if(window.top!==window.self){document.body.textContent='';return}
-var G=window.__hmwG;function lock(){$('m').hidden=true;$('dev').hidden=false;$('pw').value=$('pw2').value=''}
+var G=window.__hmwG;function lock(){$('m').hidden=$('hum').hidden=$('capS').hidden=true;$('dev').hidden=false;$('pw').value=$('pw2').value=''}
 G.on(function(v){if(v)lock();else location.reload()});
-var API='__API__',KEY='__KEY__',VER='__VER__',$=function(i){return document.getElementById(i)},mode='in',busy=false,ses=null;
-var E={id_bad:'아이디는 영어 소문자·숫자·_ 로 4~20자여야 해요.',pw_short:'비밀번호는 8자 이상이어야 해요.',pw_long:'비밀번호가 너무 길어요.',pw_weak:'비밀번호에 글자와 숫자를 함께 넣어 주세요.',pw_id:'비밀번호에 아이디를 넣을 수 없어요.',id_taken:'이미 쓰고 있는 아이디예요. 다른 아이디를 넣어 주세요.',bad:'아이디 또는 비밀번호가 맞지 않아요.',bad_code:'아이디 또는 복구 코드가 맞지 않아요.',slow:'시도가 너무 많아요. 10분쯤 뒤에 다시 해 주세요.',net:'서버에 연결할 수 없어요. 인터넷 연결을 확인하고 다시 눌러 주세요.',out:'로그인 시간이 끝났어요. 다시 로그인해 주세요.',app:'화면을 여는 데 실패했어요. 새로고침해 주세요. 계속 안 되면 브라우저를 업데이트해 주세요.'};
+var HASH=location.hash;if(HASH.indexOf('#hmg')===0)try{history.replaceState(null,'',location.pathname)}catch(e){}
+var API='__API__',KEY='__KEY__',VER='__VER__',TS='__TS__',PASS=null,ALT='',ALTOK=false,$=function(i){return document.getElementById(i)},mode='in',busy=false,ses=null;
+var E={taken:'이미 다른 통합계정에 연결된 계정이에요.',kind:'해피톡용 패스키예요. 통합계정으로 전환하면 웹에서도 쓸 수 있어요.',unknown:'서버에서 지운 패스키예요. 비밀번호로 로그인해 주세요.',old:'시간이 지났어요. 다시 눌러 주세요.',alt:'확인하지 못했어요. [사람이에요] 칸을 다시 눌러 주세요.',id_bad:'아이디는 영어 소문자·숫자·_ 로 4~20자여야 해요.',pw_short:'비밀번호는 8자 이상이어야 해요.',pw_long:'비밀번호가 너무 길어요.',pw_weak:'비밀번호에 글자와 숫자를 함께 넣어 주세요.',pw_id:'비밀번호에 아이디를 넣을 수 없어요.',id_taken:'이미 쓰고 있는 아이디예요. 다른 아이디를 넣어 주세요.',bad:'아이디 또는 비밀번호가 맞지 않아요.',bad_code:'아이디 또는 복구 코드가 맞지 않아요.',slow:'시도가 너무 많아요. 10분쯤 뒤에 다시 해 주세요.',net:'서버에 연결할 수 없어요. 인터넷 연결을 확인하고 다시 눌러 주세요.',out:'로그인 시간이 끝났어요. 다시 로그인해 주세요.',app:'화면을 여는 데 실패했어요. 새로고침해 주세요. 계속 안 되면 브라우저를 업데이트해 주세요.'};
 function store(k){try{return k==='l'?localStorage:sessionStorage}catch(e){return null}}
 function getS(){var a=[store('s'),store('l')];for(var i=0;i<2;i++)try{var v=JSON.parse(a[i].getItem('hmw_s')||'null');if(v&&v.token&&v.exp*1000>Date.now())return v}catch(e){}return null}
 function setS(v){try{store(v.keep?'l':'s').setItem('hmw_s',JSON.stringify(v))}catch(e){}}
 function clearS(){try{store('l').removeItem('hmw_s')}catch(e){}try{store('s').removeItem('hmw_s')}catch(e){}}
-function rpc(fn,b,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||15000);return fetch(API+'/rest/v1/rpc/webacc_'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b),signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){if(!r.ok)throw 0;return r.json()}).finally(function(){clearTimeout(t)})}
+function rpc(fn,b,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||15000);return fetch(API+'/rest/v1/rpc/'+(fn.slice(0,3)==='../'?fn.slice(3):'webacc_'+fn),{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b),signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){if(!r.ok)throw 0;return r.json()}).finally(function(){clearTimeout(t)})}
+/* 로그인·가입 칸의 확인(ALTCHA). 문제는 우리 서버가 내고 이 기기가 풀어요 */
+try{$altcha.i18n.set('ko',Object.assign({},$altcha.i18n.get('ko')||$altcha.i18n.get('en'),{label:'사람이에요',verifying:'확인하고 있어요…',verified:'확인했어요',error:'확인하지 못했어요. 다시 눌러 주세요.',expired:'시간이 지났어요. 다시 눌러 주세요.',waitAlert:'확인하고 있어요. 잠시만 기다려 주세요.',verificationRequired:'먼저 사람인지 확인해 주세요.',verify:'확인',loading:'불러오는 중…',cancel:'취소',ariaLinkLabel:'ALTCHA 공식 사이트 (새 탭)',footer:'보호: <a href="https://altcha.org/" target="_blank" rel="noopener noreferrer" aria-label="ALTCHA 공식 사이트 (새 탭)">ALTCHA</a>'}))}catch(e){}
+$('alt').addEventListener('statechange',function(e){var d=e.detail||{};ALT=d.state==='verified'&&d.payload||'';if(d.state!=='verified')ALTOK=false;else if(mode)msg('')});
+function altReset(){ALT='';ALTOK=false;try{$('alt').reset()}catch(e){}}
+function altSend(){if(ALTOK)return Promise.resolve({ok:true});var c=new AbortController(),t=setTimeout(function(){c.abort()},12000);return fetch(API+'/functions/v1/web-altcha',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({payload:ALT,pass:PASS}),signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok){ALTOK=true;PASS=r.pass||PASS}return r}).finally(function(){clearTimeout(t)})}
 function msg(x,ok){$('msg').textContent=x||'';$('msg').className='msg'+(ok?' ok':'')}
 function show(){$('m').hidden=G.isOpen()}
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+/* 들어올 때마다 사람인지 확인. 서버가 다시 검사해서 통과증을 줌. offline: 인터넷이 없거나 확인 창을 못 불러왔을 때 할 일 */
+function human(offline){var wid=null,end=false,tm=0,T=window;
+  function view(t,s,re){$('humT').textContent=t;$('humS').textContent=s;$('humR').hidden=!re;$('hum').hidden=G.isOpen();$('m').hidden=true}
+  function drop(){clearTimeout(tm);if(wid!==null){try{T.turnstile.remove(wid)}catch(e){}wid=null}$('ts').textContent=''}
+  function ask(t){var c=new AbortController(),x=setTimeout(function(){c.abort()},12000);return fetch(API+'/functions/v1/web-human',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:t}),signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).finally(function(){clearTimeout(x)})}
+  return new Promise(function(done){
+    function pass(p){if(end)return;end=true;PASS=p||null;drop();$('hum').hidden=true;done()}
+    function fail(x){if(end)return;drop();view('확인하지 못했어요',x,true)}
+    /* 확인 창이 안 뜨면: 꺼 둔 상태면 통과, 인터넷이 없으면 이미 로그인한 기기만 통과 */
+    function none(){drop();ask('').then(function(r){if(r&&r.off)pass();else fail('확인 창을 불러오지 못했어요. 광고 차단 앱이 있으면 잠시 끄고 다시 눌러 주세요.')},function(){if(offline){end=true;$('hum').hidden=true;done()}else fail('인터넷 연결을 확인하고 다시 눌러 주세요.')})}
+    function go(){drop();view('사람인지 확인하고 있어요','잠깐이면 돼요. 네모 칸이 보이면 한 번 눌러 주세요.',false);if(navigator.onLine===false)return none();var n=0;
+      (function wait(){if(end)return;if(!T.turnstile){if(++n>50)return none();tm=setTimeout(wait,200);return}
+        try{wid=T.turnstile.render('#ts',{sitekey:TS,action:'enter',language:'ko',theme:'auto',retry:'auto','refresh-expired':'auto',
+          callback:function(t){ask(t).then(function(r){if(r&&r.ok)pass(r.pass);else fail(r&&(r.err==='nokey'||r.err==='badkey')?'서버의 확인 열쇠가 아직 준비되지 않았어요.':'다시 한 번 확인해 주세요.')},function(){fail('서버에 연결할 수 없어요. 잠시 뒤에 다시 눌러 주세요.')})},
+          'error-callback':function(c){fail('확인 중에 문제가 생겼어요. (번호 '+c+')');return true},'unsupported-callback':function(){fail('이 브라우저에서는 확인할 수 없어요. 브라우저를 업데이트해 주세요.')}})}catch(e){none()}})()}
+    $('humR').onclick=go;go()})}
 // 잠긴 앱 화면을 받아 로그인으로 얻은 열쇠로 풀기
-function open_(s){return G.ready.then(function(v){if(v){lock();return new Promise(function(){})}return fetch('app.enc?v='+VER).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(buf){return crypto.subtle.importKey('raw',b64(s.key),'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(buf,0,12)},k,new Uint8Array(buf,12))})}).then(function(z){return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()})}).then(function(h){
-  if(G.isOpen())return lock();G.stop();window.__HMW={uid:s.uid,name:s.name,token:s.token,keep:!!s.keep,rpc:rpc,clear:clearS,save:function(x){s.exp=x.exp;s.key=x.key;setS(s)},err:E};document.open();document.write(h);document.close()})}
-function start(s){return open_(s).catch(function(){show();msg(E.app);$('go').disabled=false;busy=false})}
-function set(m){mode=m;var up=m==='up',rc=m==='rec';$('tIn').setAttribute('aria-selected',m==='in');$('tUp').setAttribute('aria-selected',up);$('tabs').hidden=rc;$('codeL').hidden=!rc;$('pw2L').hidden=m==='in';$('keepL').hidden=rc;$('idH').hidden=m==='in';$('pwH').hidden=m==='in';
-  $('pw').autocomplete=m==='in'?'current-password':'new-password';$('pwT').textContent=rc?'새 비밀번호':'비밀번호';$('go').textContent=up?'가입하기':rc?'비밀번호 바꾸기':'로그인';$('lost').textContent=rc?'로그인으로 돌아가기':'비밀번호를 잊으셨나요?';$('lost').hidden=up;$('sub').textContent=up?'아이디와 비밀번호만 있으면 돼요':rc?'가입할 때 받은 복구 코드로 바꿔요':'로그인하고 내 음악을 들으세요';msg('')}
+/* 예전 화면이 남아 있으면 한 번만 새로 받아서 다시 연다 */
+function heal(){try{if(sessionStorage.getItem('hmw_heal'))return false;sessionStorage.setItem('hmw_heal','1')}catch(e){return false}fetch('./',{cache:'reload'}).catch(function(){}).then(function(){location.reload()});return true}
+function open_(s){return G.ready.then(function(v){if(v){lock();return new Promise(function(){})}return fetch('app-'+VER+'.enc').then(function(r){if(r.status===404&&heal())return new Promise(function(){});if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(buf){return crypto.subtle.importKey('raw',b64(s.key),'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(buf,0,12)},k,new Uint8Array(buf,12))})}).then(function(z){return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()})}).then(function(h){
+  if(G.isOpen())return lock();G.stop();window.__HMW={pk:window.__hmwPk,uid:s.uid,name:s.name,token:s.token,keep:!!s.keep,rpc:rpc,clear:clearS,save:function(x){s.exp=x.exp;s.key=x.key;setS(s)},err:E};window.__HMW.hash=HASH;document.open();document.write(h);document.close()})}
+/* 로그인·가입 뒤 마지막 확인(Cap). 통과해야 서버가 앱 여는 열쇠를 줌 */
+function cap(s){window.__capSes=s.token;$('m').hidden=$('hum').hidden=true;$('capS').hidden=G.isOpen();var w=$('capW');
+  return new Promise(function(done){var wait=false;
+    function get(){if(wait)return;wait=true;$('capP').textContent='해피뮤직을 열고 있어요…';rpc('check',{p_token:s.token},12000).then(function(r){wait=false;if(r&&r.ok&&r.key){s.key=r.key;s.exp=r.exp;s.name=r.name;setS(s);$('capS').hidden=true;done();return}if(r&&r.err==='out'){clearS();location.reload();return}bad('확인하지 못했어요. 칸을 다시 눌러 주세요.')},function(){wait=false;bad('서버에 연결할 수 없어요. 인터넷을 확인하고 칸을 다시 눌러 주세요.')})}
+    function bad(x){$('capP').textContent=x;try{w.reset()}catch(e){}}
+    w.addEventListener('solve',get);w.addEventListener('error',function(){$('capP').textContent='확인하지 못했어요. 칸을 다시 눌러 주세요.'})})}
+$('capX').onclick=function(){var s=getS();clearS();var go=function(){location.reload()};if(s&&s.token)rpc('logout',{p_token:s.token},4000).then(go,go);else go()};
+function start(s){return (s.key?Promise.resolve():cap(s)).then(function(){return open_(s)}).catch(function(){show();msg(E.app);$('go').disabled=false;busy=false})}
+/* 패스키 로그인: 지문·얼굴·화면 잠금으로 확인한 뒤, 사람 확인(ALTCHA)과 마지막 확인(Cap)은 똑같이 거침 */
+var PKOK=!!(window.PublicKeyCredential&&navigator.credentials);
+function un(s){return b64(s.replace(/-/g,'+').replace(/_/g,'/'))}function en(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function pkc(b){var c=new AbortController(),t=setTimeout(function(){c.abort()},15000);return fetch(API+'/functions/v1/hm-passkey',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){return r.json()}).finally(function(){clearTimeout(t)})}
+window.__hmwPk={ok:PKOK,call:pkc,un:un,en:en};
+function altWait(){if(ALT||ALTOK)return Promise.resolve();msg('사람인지 확인하고 있어요…',true);return new Promise(function(ok,no){var n=0;try{Promise.resolve($('alt').verify()).catch(function(){})}catch(e){}(function w(){if(ALT)return ok();if(++n>300)return no({err:'alt'});setTimeout(w,100)})()})}
+$('pk').onclick=function(){if(busy)return;busy=true;$('go').disabled=$('pk').disabled=true;msg('잠시만요…',true);var keep=$('keep').checked,res;
+  function end(x){busy=false;$('go').disabled=$('pk').disabled=false;msg(x)}
+  pkc({a:'login'}).then(function(r){if(!r||!r.ok)throw r||{err:'net'};var o=r.opt;return navigator.credentials.get({publicKey:{challenge:un(o.challenge),rpId:o.rpId,timeout:o.timeout,userVerification:o.userVerification}})})
+  .then(function(c){var a=c.response;res={id:c.id,rawId:en(c.rawId),type:c.type,clientExtensionResults:{},response:{clientDataJSON:en(a.clientDataJSON),authenticatorData:en(a.authenticatorData),signature:en(a.signature),userHandle:a.userHandle?en(a.userHandle):undefined}};return altWait()})
+  .then(altSend).then(function(a){if(!a||!a.ok)throw a&&a.err==='human'?a:{err:'alt'};msg('로그인하고 있어요…',true);return pkc({a:'web',res:res,keep:keep,pass:PASS})})
+  .then(function(r){if(!r||!r.ok)throw r||{err:'net'};ses={token:r.token,uid:r.uid,name:r.name,exp:r.exp,key:r.key,keep:keep};setS(ses);$('pk').disabled=false;return start(ses)})
+  .catch(function(e){var n=e&&e.name,k=e&&e.err;if(k==='human'){end('');altReset();return human(false).then(function(){show();msg('시간이 지나 다시 확인했어요. [패스키로 로그인]을 한 번 더 눌러 주세요.',true)})}
+    if(k==='alt')altReset();if(k==='unknown'&&PublicKeyCredential.signalUnknownCredential)PublicKeyCredential.signalUnknownCredential({rpId:location.hostname,credentialId:res.id}).catch(function(){});
+    end(n==='NotAllowedError'||n==='AbortError'?'확인하지 않았거나 이 기기에 패스키가 없어요. 비밀번호로 로그인할 수 있어요.':k==='bad'?'확인하지 못했어요. 다시 눌러 주세요.':E[k]||E.net)})};
+/* 구글·카카오: 따로 있는 google/, social/ 화면에서 확인하고 교환권을 받아 옴. 비밀 값은 이 탭에만 있음 */
+function hex(n){return Array.from(crypto.getRandomValues(new Uint8Array(n)),function(x){return x.toString(16).padStart(2,'0')}).join('')}
+$('gg').onclick=function(){out('google')};$('kk').onclick=function(){out('social')};$('nv').onclick=function(){out('social','naver')};
+function out(pg,p){if(busy)return;var v=hex(32),s=hex(16);crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(h){try{sessionStorage.setItem('hmw_g',JSON.stringify({v:v,s:s,keep:$('keep').checked,x:Date.now()+6e5}))}catch(e){return msg('브라우저의 저장 기능이 꺼져 있어 로그인할 수 없어요.')}location.href=pg+'/#'+(p?'p='+p+'&':'')+'x=web&s='+s+'&c='+Array.from(new Uint8Array(h),function(x){return x.toString(16).padStart(2,'0')}).join('')})}
+function gBack(){var m=/^#hmg\?k=([0-9a-f]{48})&s=([0-9a-f]{32})$/.exec(HASH),g=null;try{g=JSON.parse(sessionStorage.getItem('hmw_g')||'null');sessionStorage.removeItem('hmw_g')}catch(e){}if(!m||!g||g.s!==m[2]||g.x<Date.now())return;
+  busy=true;$('go').disabled=$('gg').disabled=$('kk').disabled=$('nv').disabled=$('pk').disabled=true;$('keep').checked=g.keep;finish(m[1],g.v,g.keep).then(function(){busy=false;if($('gg'))$('go').disabled=$('gg').disabled=$('kk').disabled=$('nv').disabled=$('pk').disabled=false})}
+/* 다른 곳에서 확인한 사람을 웹에 로그인. 처음이면 통합계정 전환을 물어봄 */
+function finish(code,v,keep,act,id,pw){var say=act?function(x,k){$('uM').textContent=x;$('uM').className='msg'+(k?' ok':'')}:msg;say('잠시만요…',true);
+  return altWait().then(altSend).then(function(a){if(!a||!a.ok)throw a&&a.err==='human'?a:{err:'alt'};return rpc('../uni_web',{p_code:code,p_v:v,p_keep:keep,p_pass:PASS,p_act:act||null,p_id:id||null,p_pw:pw||null})})
+  .then(function(r){if(r&&r.need==='unify'){say('');return unify(r,code,v,keep)}if(!r||!r.ok)throw r||{err:'net'};ses={token:r.token,uid:r.uid,name:r.name,exp:r.exp,key:r.key,keep:keep};setS(ses);$('uni').hidden=true;$('forms').hidden=false;say('');return start(ses)})
+  .catch(function(e){var k=e&&e.err;if(k==='human'){altReset();return human(false).then(function(){show();say('시간이 지나 다시 확인했어요. 버튼을 한 번 더 눌러 주세요.',true)})}if(k==='alt')altReset();if(k==='old'){$('uni').hidden=true;$('forms').hidden=false;say=msg}say(E[k]||E.net)})}
+function unify(r,code,v,keep){var g={google:'구글',kakao:'카카오',naver:'네이버'}[r.from];$('forms').hidden=true;$('uni').hidden=false;$('uA').hidden=false;$('uF').hidden=true;$('uM').textContent='';$('sub').textContent=r.name;
+  $('uT').textContent=g?g+'로 처음 오셨네요':'통합계정으로 전환할까요?';
+  $('uP').textContent=g?'바로 시작하면 이 '+g+' 계정으로 웹 계정이 만들어져요. 쓰던 웹 계정이 있으면 합칠 수 있어요.':'전환하면 해피톡 계정 '+r.name+'님으로 해피뮤직 웹에도 로그인할 수 있어요. 원래 로그인 방법도 그대로 쓸 수 있어요.';
+  $('uN').textContent=g?'바로 시작하기':'통합계정으로 전환';
+  function run(b,a,i,p){if(busy)return;busy=true;b.disabled=true;finish(code,v,keep,a,i,p).then(function(){busy=false;b.disabled=false})}
+  $('uN').onclick=function(){run(this,'new')};$('uJ').onclick=function(){$('uA').hidden=true;$('uF').hidden=false;$('uI').focus()};
+  $('uni').onsubmit=function(e){e.preventDefault();var i=$('uI').value.trim().toLowerCase(),p=$('uW').value;if(!i||!p){$('uM').className='msg';$('uM').textContent='아이디와 비밀번호를 넣어 주세요.';return}run($('uG'),'join',i,p)};
+  $('uX').onclick=function(){if(busy)return;if(!$('uF').hidden){$('uF').hidden=true;$('uA').hidden=false;$('uM').textContent='';return}$('uni').hidden=true;$('forms').hidden=false;$('uW').value='';set('in')}}
+function set(m){mode=m;var up=m==='up',rc=m==='rec';$('tIn').setAttribute('aria-selected',m==='in');$('tUp').setAttribute('aria-selected',up);$('tabs').hidden=rc;$('codeL').hidden=!rc;$('pw2L').hidden=m==='in';$('keepL').hidden=rc;$('idH').hidden=m==='in';$('idT').textContent=m==='in'?'아이디 또는 해피톡 이메일':'아이디';$('gg').hidden=$('kk').hidden=$('nv').hidden=rc;$('pwH').hidden=m==='in';
+  $('pw').autocomplete=m==='in'?'current-password':'new-password';$('pwT').textContent=rc?'새 비밀번호':'비밀번호';$('go').textContent=up?'가입하기':rc?'비밀번호 바꾸기':'로그인';$('lost').textContent=rc?'로그인으로 돌아가기':'비밀번호를 잊으셨나요?';$('lost').hidden=up;$('pk').hidden=m!=='in'||!PKOK;$('sub').textContent=up?'아이디와 비밀번호만 있으면 돼요':rc?'가입할 때 받은 복구 코드로 바꿔요':'로그인하고 내 음악을 들으세요';msg('')}
 $('tIn').onclick=function(){set('in')};$('tUp').onclick=function(){set('up')};$('lost').onclick=function(){set(mode==='rec'?'in':'rec')};
+$('ml').onclick=function(){var o=(navigator.userAgent.match(/Android [\d.]+|Windows NT [\d.]+|iPhone OS [\d_]+|CPU OS [\d_]+|Mac OS X [\d_]+|CrOS|Linux/)||['-'])[0].replace(/_/g,'.');
+  this.href='mailto:dev.happymusic.app@outlook.kr?subject='+encodeURIComponent('[해피뮤직 고객지원] ')+'&body='+encodeURIComponent('안녕하세요, 해피뮤직 고객지원에 문의드려요.\n\n■ 문의 종류 (하나만 남겨 주세요)\n로그인 문제 / 오류 신고 / 계정 문의 / 기타\n\n■ 어떤 일이 있었나요?\n\n\n■ 웹 아이디 (있으면)\n\n\n※ 비밀번호와 복구 코드는 적지 마세요.\n--------------------\n사용 기기 (자동으로 적혔어요)\n해피뮤직: 웹 로그인 화면 '+VER.split('-')[0]+'\n기기: '+o+'\n').replace(/%0A/g,'%0D%0A')};
 $('eye').onclick=function(){var s=$('pw').type==='password';$('pw').type=$('pw2').type=s?'text':'password';$('eye').textContent=s?'숨기기':'보기';$('eye').setAttribute('aria-label',s?'비밀번호 숨기기':'비밀번호 보기')};
 $('f').onsubmit=function(e){e.preventDefault();if(busy)return;var id=$('id').value.trim().toLowerCase(),pw=$('pw').value,keep=$('keep').checked;
   if(!id||!pw)return msg(id?'비밀번호를 넣어 주세요.':'아이디를 넣어 주세요.');
   if(mode!=='in'){if(!/^[a-z0-9_]{4,20}$/.test(id))return msg(E.id_bad);if(pw.length<8)return msg(E.pw_short);if(!/[0-9]/.test(pw)||!/[^0-9\s]/.test(pw))return msg(E.pw_weak);if(pw.toLowerCase().indexOf(id)>=0)return msg(E.pw_id);if(pw!==$('pw2').value)return msg('두 비밀번호가 서로 달라요.')}
+  if(!ALT&&!ALTOK)return msg('먼저 [사람이에요] 칸을 눌러 확인해 주세요.');
   busy=true;$('go').disabled=true;msg('잠시만요…',true);
-  var p=mode==='in'?rpc('login',{p_id:id,p_pw:pw,p_keep:keep}):mode==='up'?rpc('signup',{p_id:id,p_pw:pw,p_keep:keep}):rpc('recover',{p_id:id,p_code:$('code').value,p_new:pw});
-  p.then(function(r){if(!r||!r.ok){busy=false;$('go').disabled=false;return msg(E[r&&r.err]||E.net)}
-    $('pw').value=$('pw2').value=$('code').value='';ses={token:r.token,uid:r.uid,name:r.name,exp:r.exp,key:r.key,keep:mode!=='rec'&&keep};setS(ses);
+  var p=altSend().then(function(a){if(!a||!a.ok)return a&&a.err==='human'?a:{ok:false,err:'alt'};return mode==='in'?rpc('login',{p_id:id,p_pw:pw,p_keep:keep,p_pass:PASS}):mode==='up'?rpc('signup',{p_id:id,p_pw:pw,p_keep:keep,p_pass:PASS}):rpc('recover',{p_id:id,p_code:$('code').value,p_new:pw,p_pass:PASS})});
+  p.then(function(r){if(r&&r.err==='human'){busy=false;$('go').disabled=false;altReset();return human(false).then(function(){show();msg('시간이 지나 다시 확인했어요. [사람이에요]를 한 번 더 눌러 주세요.',true)})}if(r&&r.err==='alt')altReset();if(r&&r.need==='unify'){busy=false;$('go').disabled=false;$('pw').value='';return unify(r,r.code,r.v,keep)}if(!r||!r.ok){busy=false;$('go').disabled=false;return msg(E[r&&r.err]||E.net)}
+    $('pw').value=$('pw2').value=$('code').value='';ses={token:r.token,uid:r.uid,name:r.name,exp:r.exp,key:r.key,keep:mode!=='rec'&&keep};setS(ses);try{sessionStorage.setItem('hmw_pk','1')}catch(e){}
     if(r.recovery){$('forms').hidden=true;$('rec').hidden=false;$('sub').textContent=r.name+'님, 반가워요';$('recC').textContent=r.recovery}else start(ses)
   },function(){busy=false;$('go').disabled=false;msg(E.net)})};
 $('recOk').onchange=function(){$('recGo').disabled=!this.checked};
 $('recGo').onclick=function(){$('recC').textContent='';this.disabled=true;start(ses)};
 $('recCopy').onclick=function(){var b=this;navigator.clipboard.writeText($('recC').textContent).then(function(){b.textContent='복사했어요'},function(){b.textContent='코드를 길게 눌러 복사해 주세요'})};
 set('in');var s=getS(),why='';try{why=sessionStorage.getItem('hmw_why')||'';sessionStorage.removeItem('hmw_why')}catch(e){}
-if(!s){clearS();show();if(why&&E[why])msg(E[why])}
-else rpc('check',{p_token:s.token},7000).then(function(r){if(r&&r.ok){s.exp=r.exp;s.key=r.key;s.name=r.name;setS(s);return start(s)}clearS();show();msg(E.out)},function(){return start(s)/* 오프라인: 기한이 남은 로그인만 그대로 */});
+G.ready.then(function(v){if(v){lock();return new Promise(function(){})}return human(!!s)}).then(function(){
+if(!s){clearS();show();if(why&&E[why])msg(E[why]);gBack()}
+else rpc('check',{p_token:s.token},7000).then(function(r){if(r&&r.ok){s.exp=r.exp;s.key=r.key;s.name=r.name;setS(s);return start(s)}clearS();show();msg(E.out)},function(){return start(s)/* 오프라인: 기한이 남은 로그인만 그대로 */})});
 })();
 </script>
 </body>
