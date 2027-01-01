@@ -3,7 +3,7 @@
 <head><script>window.__pangGuest=1;try{parent!==window&&parent.__hmwWrap(window)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="hm-version" content="hm-game-v17">
+<meta name="hm-version" content="hm-game-v18">
 <title>도파민 팡팡</title>
 <meta name="claude:search" content="도파민 팡팡: 동글동글한 동물 블록 3개를 맞춰 터뜨리는 10,000 스테이지 퍼즐. 아이템, 상점, 계절·귀신·할로윈·크리스마스 테마. 귀여운 동물 블록 3개를 맞춰 터뜨리는 매치-3 퍼즐 게임. 스테이지마다 다른 곡을 자동 작곡해 들려주는 신나는 배경음악과 콤보마다 음이 올라가는 효과음이 있다. 1000개의 스테이지를 지도에서 골라 플레이하며, 점수·동물 모으기·얼음 깨기·나무상자 부수기 목표를 제한된 이동 횟수 안에 달성한다. 하늘색 바탕에 파란 보드와 귀여운 토끼, 고양이, 곰, 병아리, 개구리, 펭귄 블록. 애니팡, 캔디크러시 같은 퍼즐 게임 장르.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -632,7 +632,7 @@ window.SND=(()=>{
       return ac.decodeAudioData(ab.slice(0)).then(buf=>{
         try{vSrc&&vSrc.stop()}catch(e){}
         if(!vG){vG=ac.createGain();vG.gain.value=1.15;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=90;vG.connect(hp);hp.connect(out)}
-        const VR=.9,src=ac.createBufferSource();src.buffer=buf;src.playbackRate.value=VR;src.connect(vG);vSrc=src;const t=ac.currentTime;
+        const VR=1,src=ac.createBufferSource();src.buffer=buf;src.playbackRate.value=VR;src.connect(vG);vSrc=src;const t=ac.currentTime;
         if(mel){mus.gain.cancelScheduledValues(t);mus.gain.setTargetAtTime(opt.music?.17:0,t,.06);mus.gain.setTargetAtTime(opt.music?.32:0,t+buf.duration/VR,.35)}
         src.onended=()=>{if(vSrc===src)vSrc=null};src.start();return buf.duration});
     },
@@ -656,7 +656,7 @@ addEventListener('pointerdown',()=>{SND.unlock();try{window.VOX&&VOX.preload()}c
 window.appPause=()=>SND.pause();window.appResume=()=>SND.resume();
 window.__pangPause=()=>{try{SND.pause();VOX.stop()}catch(e){}};window.__pangResume=()=>{try{if(!document.hidden)SND.resume();window.__pangRecheck&&window.__pangRecheck()}catch(e){}};
 document.addEventListener('visibilitychange',()=>document.hidden?SND.pause():SND.resume());
-/* ================= VOICE: 감정 실린 여성 MC 목소리 (높고 빠른 감탄 → 따뜻한 한마디) ================= */
+/* ================= VOICE: 고를 수 있는 응원 목소리 4명 (상황에 맞는 연기) ================= */
 window.VOX=(()=>{
   const KEY='pangpang-voice';let on=true;try{const v=localStorage.getItem(KEY);if(v!=null)on=v==='1'}catch(e){}
   const nat=()=>{try{const b=parent!==window&&parent.__prtBridge&&parent.__prtBridge();return b&&(typeof b.cheerX==='function'||typeof b.cheer==='function')?b:null}catch(e){return null}};
@@ -716,18 +716,22 @@ window.VOX=(()=>{
     if(!(man&&man.lines)&&head(C.l[i])===lastLine&&C.l.length>1){i=(i+1)%C.l.length}
     lastLine=head(C.l[i]);return C.l[i]}
   /* 사람처럼 들리는 녹음 목소리 (AI 목소리 VoxCPM2 로 상황마다 감정을 넣어 미리 만든 파일). 없거나 못 받으면 폰 음성으로 */
-  const VB=window.__pangGuest?'vox3/':'https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/games/vox3/',VV='3';
-  let man=null,manP=null;const ab={},abP={};
+  const VB=window.__pangGuest?'vox4/':'https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/games/vox4/',VV='4';
+  /* 고를 수 있는 목소리. 기본은 예능MC */
+  const WHO={mc:['🎙️','예능MC','재치 있고 리액션이 커요'],friend:['😄','친한친구','옆에서 같이 놀아주는 느낌이에요'],fairy:['🧚','장난꾸러기 요정','귀엽고 애교가 많아요'],guy:['🎮','남자 스트리머','유쾌하고 웃음이 많아요']};
+  let who='mc';try{const w=localStorage.getItem(KEY+'-who');if(WHO[w])who=w}catch(e){}
+  let man=null,manP=null,ab={},abP={};
   const clean=t=>t.replace(/@clap/g,'').split('|').map(x=>x.trim()).filter(Boolean).join(' ');
   const cacheGet=async u=>{try{if(!window.caches)return null;const c=await caches.open('pang-vox-'+VV);const r=await c.match(u);return r?await r.arrayBuffer():null}catch(e){return null}};
   const cachePut=async(u,b)=>{try{if(!window.caches)return;const c=await caches.open('pang-vox-'+VV);await c.put(u,new Response(b))}catch(e){}};
-  function loadMan(){if(manP)return manP;manP=(async()=>{const u=VB+'index.json?v='+VV;let b=await cacheGet(u);
+  function loadMan(){if(manP)return manP;manP=(async()=>{const me=who,u=VB+who+'/index.json?v='+VV;let b=await cacheGet(u);
       if(!b){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw 0;b=await r.arrayBuffer();cachePut(u,b.slice(0))}
-      man=JSON.parse(new TextDecoder().decode(b));return man})().catch(()=>{manP=null;return null});return manP}
+      const j=JSON.parse(new TextDecoder().decode(b));if(me!==who)return null;man=j;return man})().catch(()=>{manP=null;return null});return manP}
   function getClip(key){if(ab[key])return Promise.resolve(ab[key]);if(abP[key])return abP[key];
-    const u=VB+key+'.ogg?v='+VV;abP[key]=(async()=>{let b=await cacheGet(u);if(!b){const r=await fetch(u);if(!r.ok)throw 0;b=await r.arrayBuffer();cachePut(u,b.slice(0))}ab[key]=b;return b})().catch(()=>{delete abP[key];return null});return abP[key]}
-  let pre=false;function preload(){if(pre||!on)return;pre=true;loadMan().then(m=>{if(!m)return;const ks=Object.keys(m.lines||{});let i=0;
-      const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:3000}):setTimeout(f,120);const next=()=>{if(i>=ks.length)return;let bz=false;try{bz=G&&G.busy}catch(e){}if(bz){setTimeout(next,400);return}const k=ks[i++];getClip(k).finally(()=>setTimeout(()=>idle(next),150))};idle(next)})}
+    const A=ab,P=abP,u=VB+who+'/'+key+'.ogg?v='+VV;abP[key]=(async()=>{let b=await cacheGet(u);if(!b){const r=await fetch(u);if(!r.ok)throw 0;b=await r.arrayBuffer();cachePut(u,b.slice(0))}A[key]=b;return b})().catch(()=>{delete P[key];return null});return abP[key]}
+  try{window.caches&&['2','3'].forEach(v=>caches.delete('pang-vox-'+v))}catch(e){}
+  let pre=false;function preload(){if(pre||!on)return;pre=true;loadMan().then(m=>{if(!m)return;const ks=Object.keys(m.lines||{}),me=who;let i=0;
+      const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:3000}):setTimeout(f,120);const next=()=>{if(i>=ks.length||me!==who)return;let bz=false;try{bz=G&&G.busy}catch(e){}if(bz){setTimeout(next,400);return}const k=ks[i++];getClip(k).finally(()=>setTimeout(()=>idle(next),150))};idle(next)})}
   function line(k){const t=draw(k);if(!t)return false;if(!on)return false;
     const idx=L[k].l.indexOf(t),key=k+'_'+idx,txt=clean(t),clap=/@clap/.test(t);
     if(man&&man.lines&&man.lines[key]===txt){
@@ -749,6 +753,10 @@ window.VOX=(()=>{
     combo(n){const k=n>=12?'c12':n>=8?'c8':n>=5?'c5':null;if(!k)return;const now=Date.now();if(now-comboT<1500||now-lastSaid<1200)return;comboT=now;line(k)},
     special(){const now=Date.now();if(now-spT<7000||now-lastSaid<2500||now-comboT<1500)return;spT=now;line('sp')},
     battle(k){mark();return line(k)},
+    WHO,get who(){return who},
+    pick(w){if(!WHO[w])return;if(w!==who){who=w;man=null;manP=null;ab={};abP={};pre=false;for(const k in bag)delete bag[k];try{localStorage.setItem(KEY+'-who',w)}catch(e){}}if(!on)this.toggle();preload();return this.test(w)},
+    /* 미리듣기: 고르지 않아도 그 목소리로 한마디 */
+    test(w){const k=['s3_1','c8_1','hello_0'][Math.random()*3|0],u=VB+w+'/'+k+'.ogg?v='+VV;this.stop();return(async()=>{let b=await cacheGet(u);if(!b){const r=await fetch(u);if(!r.ok)throw 0;b=await r.arrayBuffer();cachePut(u,b.slice(0))}return SND.voice(b)})().catch(()=>{toast('목소리를 못 받았어요. 인터넷을 확인해 주세요')})},
     line,say,_lines:L,
     preload,stop(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}try{SND.voiceStop()}catch(e){}}
   };
@@ -1184,6 +1192,7 @@ function closeModal(){$('#modal').hidden=true}
 $('#card').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;
   if(bt.dataset.buy){buy(bt.dataset.buy);return}
   if(bt.dataset.th){setTheme(bt.dataset.th);return}
+  if(bt.dataset.vt){VOX.test(bt.dataset.vt);return}if(bt.dataset.vp){VOX.pick(bt.dataset.vp);syncSnd();openVoices();return}if(bt.dataset.vo){VOX.toggle();syncSnd();openVoices();return}
   if(bt.dataset.rt){rkTab=bt.dataset.rt;renderRank();return}
   if(bt.dataset.ae){admEdit(bt.dataset.ae);return}if(bt.dataset.ad){admAskDel(bt.dataset.ad);return}
   if(bt.dataset.gi){gbInvite(bt.dataset.gi,bt);return}if(bt.dataset.ge){gbEvent(bt.dataset.ge);return}if(bt.dataset.gj){const id=bt.dataset.gj;gbGo(()=>net().gb.go(id));return}if(bt.dataset.gv!=null&&bt.dataset.gv!==''){gbVote(+bt.dataset.gv);return}
@@ -1218,7 +1227,8 @@ function showMap(p){
   $('#chips .on')?.scrollIntoView({inline:'center',block:'nearest'});
   snap();
 }
-document.addEventListener('click',e=>{const v=e.target.closest('[data-vox]');if(v){VOX.toggle();syncSnd();return}const b=e.target.closest('[data-snd]');if(b){SND.toggle(b.dataset.snd);syncSnd();return}if(e.target.closest('button'))SND.fx('click')});
+function openVoices(){modal(`<h2>목소리</h2><p>응원해 줄 목소리를 골라 주세요</p><div class="shop">${Object.entries(VOX.WHO).map(([k,[e,n,d]])=>{const on=VOX.on&&VOX.who===k;return `<div><span style="flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:26px;background:#e7f1ff">${e}</span><span>${n}${on?' <small>(사용 중)</small>':''}<br><small>${d}</small></span><button data-vt="${k}" aria-label="${n} 미리듣기" style="flex:none">▶</button><button data-vp="${k}" ${on?'disabled style="opacity:.5"':''}>${on?'선택됨':'고르기'}</button></div>`}).join('')}</div><div class="row"><button class="alt" data-vo="1">${VOX.on?'목소리 끄기':'목소리 켜기'}</button><button class="go" data-a="close">닫기</button></div><p><small>AI로 만든 목소리예요</small></p>`)}
+document.addEventListener('click',e=>{const v=e.target.closest('[data-vox]');if(v){openVoices();return}const b=e.target.closest('[data-snd]');if(b){SND.toggle(b.dataset.snd);syncSnd();return}if(e.target.closest('button'))SND.fx('click')});
 function syncSnd(){document.querySelectorAll('[data-snd]').forEach(b=>{const on=SND[b.dataset.snd];b.classList.toggle('off',!on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('[data-vox]').forEach(b=>{b.classList.toggle('off',!VOX.on);b.setAttribute('aria-pressed',VOX.on)})}
 $('#chips').addEventListener('click',e=>{const p=e.target.closest('button')?.dataset.p;if(p!=null)showMap(+p)});
 $('#groups').addEventListener('click',e=>{const g=e.target.closest('button')?.dataset.g;if(g!=null)showMap(Math.min(+g*GRP/PER+((Math.floor((prog.max-1)/GRP)==+g)?Math.floor(((prog.max-1)%GRP)/PER):0),TOTAL/PER-1))});
