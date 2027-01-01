@@ -9,4 +9,4 @@
 
 - 지우기: `sudo apt remove happymusic` 또는 `./install.sh --remove`
 - 업데이트: 해피뮤직 안에서 바로 돼요. 다시 받을 필요 없어요.
-- `happymusic-1.0-x86_64`는 업데이트할 때 앱이 쓰는 파일이에요.
+- `happymusic-1.1-x86_64`는 업데이트할 때 앱이 쓰는 파일이에요.

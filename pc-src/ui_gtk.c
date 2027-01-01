@@ -9,7 +9,8 @@ static GtkWidget *win, *over, *mainv, *brv;
 static WebKitWebContext *ctx;
 static WebKitUserContentFilter *filter;
 static WebKitUserContentManager *mainm, *brm;
-static GtkWidget *dlg;
+static GtkWidget *dlg, *askw;
+static int quitting;
 static char *home_url;
 static GdkRectangle brb = {0, 0, 10, 10};
 
@@ -62,14 +63,16 @@ static GtkWidget *main_create(WebKitWebView *v, WebKitNavigationAction *a, gpoin
 static gboolean ask(const char *t) {
   GtkWidget *m = gtk_message_dialog_new(GTK_WINDOW(win), GTK_DIALOG_MODAL, GTK_MESSAGE_QUESTION, GTK_BUTTONS_NONE, "%s", t);
   gtk_dialog_add_buttons(GTK_DIALOG(m), "아니요", GTK_RESPONSE_NO, "허용", GTK_RESPONSE_YES, NULL);
+  askw = m;
   int r = gtk_dialog_run(GTK_DIALOG(m));
+  askw = NULL;
   gtk_widget_destroy(m);
   return r == GTK_RESPONSE_YES;
 }
 /* 해피뮤직 화면의 권한은 한 번만 묻고 기억한다 */
 static gboolean ask_once(const char *key, const char *t) {
   int v = goPerm((char *)key, -1);
-  if (v < 0) { v = ask(t); goPerm((char *)key, v); }
+  if (v < 0) { v = ask(t); if (!quitting) goPerm((char *)key, v); }
   return v;
 }
 static gboolean main_perm(WebKitWebView *v, WebKitPermissionRequest *r, gpointer x) {
@@ -193,7 +196,13 @@ int hm_open(const char *url, const char *data, const char *cache, const char *ti
   return 1;
 }
 void hm_loop(void) { gtk_main(); win = mainv = brv = NULL; }
-void hm_quit(void) { if (dlg) gtk_dialog_response(GTK_DIALOG(dlg), GTK_RESPONSE_CANCEL); if (win) gtk_widget_destroy(win); }
+static gboolean quit_cb(gpointer p) {
+  if (askw) { gtk_dialog_response(GTK_DIALOG(askw), GTK_RESPONSE_CANCEL); return G_SOURCE_CONTINUE; }
+  if (win) gtk_widget_destroy(win);
+  return G_SOURCE_REMOVE;
+}
+/* 묻는 창이 떠 있으면 먼저 닫고 끝낸다 */
+void hm_quit(void) { if (dlg) gtk_dialog_response(GTK_DIALOG(dlg), GTK_RESPONSE_CANCEL); quitting = 1; g_timeout_add(30, quit_cb, NULL); }
 void hm_dark(int dark) { g_object_set(gtk_settings_get_default(), "gtk-application-prefer-dark-theme", dark ? TRUE : FALSE, NULL); }
 void hm_title(const char *t) { if (win) gtk_window_set_title(GTK_WINDOW(win), t); }
 void hm_present(void) { GtkWidget *w = dlg ? dlg : win; if (w) gtk_window_present_with_time(GTK_WINDOW(w), GDK_CURRENT_TIME); }
