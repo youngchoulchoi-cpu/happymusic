@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="hm-version" content="hm-game-v13">
+<meta name="hm-version" content="hm-game-v14">
 <title>도파민 팡팡</title>
 <meta name="claude:search" content="도파민 팡팡: 동글동글한 동물 블록 3개를 맞춰 터뜨리는 10,000 스테이지 퍼즐. 아이템, 상점, 계절·귀신·할로윈·크리스마스 테마. 귀여운 동물 블록 3개를 맞춰 터뜨리는 매치-3 퍼즐 게임. 스테이지마다 다른 곡을 자동 작곡해 들려주는 신나는 배경음악과 콤보마다 음이 올라가는 효과음이 있다. 1000개의 스테이지를 지도에서 골라 플레이하며, 점수·동물 모으기·얼음 깨기·나무상자 부수기 목표를 제한된 이동 횟수 안에 달성한다. 하늘색 바탕에 파란 보드와 귀여운 토끼, 고양이, 곰, 병아리, 개구리, 펭귄 블록. 애니팡, 캔디크러시 같은 퍼즐 게임 장르.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1315,12 +1315,16 @@ const DECO={petal:'<svg viewBox="0 0 20 20" width="18"><ellipse cx="10" cy="10" 
   bubble:'<svg viewBox="0 0 20 20" width="20"><circle cx="10" cy="10" r="8" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="1.5"/><circle cx="7" cy="7" r="2" fill="#fff"/></svg>',
   bat:'<svg viewBox="0 0 40 20" width="38"><path d="M20 6 Q17 2 15 6 Q10 0 0 6 Q6 8 6 14 Q12 10 16 14 Q18 10 20 12 Q22 10 24 14 Q28 10 34 14 Q34 8 40 6 Q30 0 25 6 Q23 2 20 6Z" fill="#0d0518"/></svg>',
   ghost:'<svg viewBox="0 0 30 32" width="28"><path d="M3 14 A12 12 0 0 1 27 14 V28 Q24 32 21 28 Q18 32 15 28 Q12 32 9 28 Q6 32 3 28Z" fill="#f2ecff" opacity=".8"/><circle cx="11" cy="14" r="2" fill="#2a1633"/><circle cx="19" cy="14" r="2" fill="#2a1633"/></svg>'};
+/* 자동: 해피뮤직과 같은 날짜 규칙 (할로윈 10/20~31, 크리스마스 12/10~25, 나머지는 계절) */
+const autoTh=(d=new Date())=>{const m=d.getMonth()+1,a=d.getDate();return m===12&&a>=10&&a<=25?'christmas':m===10&&a>=20?'halloween':m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter'};
+const thTick=()=>{if(prog.theme==='auto'&&!document.hidden&&autoTh()!==TH)setTheme('auto')};
+document.addEventListener('visibilitychange',thTick);setInterval(thTick,60000);
 function setTheme(id,init){
-  if(!THEMES[id])id='basic';prog.theme=id;save();TH=id;buildArt();
+  const au=id==='auto';if(!au&&!THEMES[id])id='basic';prog.theme=id;prog.thA=1;save();if(au)id=autoTh();TH=id;buildArt();
   const T=THEMES[id],root=document.documentElement.style;
   for(const[k,v]of[['--bg',T.bg],['--board',T.board],['--c1',T.c1],['--c2',T.c2],['--edge',T.edge],['--onbg',T.onbg],['--acc',T.acc]])v?root.setProperty(k,v):root.removeProperty(k);
   $('#parade').innerHTML=ART.map(a=>`<span>${a}</span>`).join('');
-  $('#thBtn').textContent='테마 · '+T.name;
+  $('#thBtn').textContent='테마 · '+(au?'자동('+T.name+')':T.name);
   if(G)G.board.flat().forEach(t=>t&&paint(t));
   const dz=$('#deco');dz.innerHTML='';
   if(T.deco&&!RM){const up=T.deco==='bubble'||T.deco==='ghost';for(let i=0;i<14;i++){const e=document.createElement('i');e.innerHTML=DECO[T.deco];if(up)e.className='up';
@@ -1330,7 +1334,7 @@ function setTheme(id,init){
   if(!init){if(G){$('#trk').textContent='♪ '+SND.song(G.n)}if(!$('#modal').hidden)openThemes()}
 }
 function openThemes(){
-  modal(`<h2>테마</h2><p>캐릭터 옷, 배경, 음악 분위기가 바뀌어요</p><div class="shop">${Object.entries(THEMES).map(([k,T])=>`<div><span style="flex:none;width:44px;height:44px;border-radius:12px;background:${T.bg||'#36b4ff'};box-shadow:inset 0 0 0 6px ${T.board||'#1b3f9e'}"></span><span>${T.name}${k===TH?' <small>(사용 중)</small>':''}</span><button data-th="${k}" ${k===TH?'disabled style="opacity:.5"':''}>${k===TH?'선택됨':'바꾸기'}</button></div>`).join('')}</div><div class="row"><button class="go" data-a="close">닫기</button></div>`);
+  modal(`<h2>테마</h2><p>캐릭터 옷, 배경, 음악 분위기가 바뀌어요</p><div class="shop"><div><span style="flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:26px;background:#e7f1ff">🗓️</span><span>계절에 맞춰 자동${prog.theme==='auto'?' <small>(사용 중)</small>':''}<br><small>지금은 ${THEMES[autoTh()].name}</small></span><button data-th="auto" ${prog.theme==='auto'?'disabled style="opacity:.5"':''}>${prog.theme==='auto'?'선택됨':'바꾸기'}</button></div>${Object.entries(THEMES).map(([k,T])=>`<div><span style="flex:none;width:44px;height:44px;border-radius:12px;background:${T.bg||'#36b4ff'};box-shadow:inset 0 0 0 6px ${T.board||'#1b3f9e'}"></span><span>${T.name}${k===prog.theme?' <small>(사용 중)</small>':''}</span><button data-th="${k}" ${k===prog.theme?'disabled style="opacity:.5"':''}>${k===prog.theme?'선택됨':'바꾸기'}</button></div>`).join('')}</div><div class="row"><button class="go" data-a="close">닫기</button></div>`);
 }
 
 /* ---------- 보스전: 10스테이지마다 보스가 HP를 갖고 몇 번마다 방해 공격 ---------- */
@@ -1695,7 +1699,7 @@ window.__pangDbg={bomb:async(s1,s2)=>{if(!G||G.busy)return false;const n=G.size,
   moves:n=>{if(G&&!G.battle){G.moves=n;hud();dangerCheck()}},win:()=>{if(G&&!G.over&&!G.battle){if(G.boss)G.goals.forEach(g=>g.have=g.need);else G.goals=[];G.busy=true;return win()}},bt:()=>BT&&{phase:BT.phase,room:BT.room},score:v=>{if(G){G.score=v;hud()}},bossAtk:k=>G&&G.boss&&bossAttack(k),boss:()=>G&&G.boss&&{...G.boss,hp:G.goals[0]?G.goals[0].need-G.goals[0].have:0},dmg:v=>{if(G&&G.boss){bossHit(v);hud()}}};
 
 function snap(){window.claude?.hot?.snapshot?.(()=>({view:G?'game':'map',n:G?.n,page}))}
-const start=d=>{d=d||{};setTheme(prog.theme,true);showMap(d.page);showGate('확인 중…');
+const start=d=>{d=d||{};setTheme(!prog.thA&&(!prog.theme||prog.theme==='basic')?'auto':prog.theme,true);showMap(d.page);showGate('확인 중…');
   auth().then(ok=>{if(!ok)return;netSubmit();if(d.view==='game'&&d.n&&d.n<=topStage())startLevel(d.n);else if(!prog.tips.help){prog.tips.help=1;save();openHelp(true)}})};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
