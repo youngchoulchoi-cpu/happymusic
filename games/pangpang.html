@@ -908,7 +908,7 @@ function startLevel(n,bt){
   G.thr=sMult.map(m=>Math.round(cfg.target*m/100)*100);
   cellsEl.style.gridTemplateColumns=`repeat(${N},1fr)`;
   drawCells();
-  $('#vs').hidden=!bt;$('#hudBox').hidden=!!bt;$('#items').hidden=!!bt;$('#mvL').textContent=bt?'남은 시간':'남은 이동';
+  $('#vs').hidden=!bt;$('#hudBox').hidden=!!bt;$('#items').hidden=false;$('#mvL').textContent=bt?'남은 시간':'남은 이동';
   show('game');hud();layout();syncSnd();
   if(!bt)toast(`스테이지 ${n}${cfg.boss?' · 보스':''} — ${goalText()}`);
   const trk=SND.song(n);$('#trk').textContent='♪ '+trk;
@@ -1215,12 +1215,12 @@ const ITEMS={
   moves:{name:'+5 이동',price:60,desc:'이동 횟수를 5번 늘려요. 졌을 때 이어하기에도 써요',icon:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#ff4f7b" stroke="#8a1c3c" stroke-width="5"/><ellipse cx="38" cy="30" rx="13" ry="7" fill="#fff" opacity=".45" transform="rotate(-25 38 30)"/><text x="50" y="65" text-anchor="middle" font-size="40" fill="#fff" font-family="Jua,sans-serif">+5</text></svg>'}
 };
 function renderItems(){
-  $('#items').innerHTML=Object.entries(ITEMS).map(([k,it])=>`<button data-it="${k}" class="${G&&G.aim===k?'on':''}" aria-label="${it.name} ${isAdm()?'무제한':itN(k)+'개'}">${it.icon}<b class="${hasIt(k)?'':'z'}">${itN(k)||'+'}</b></button>`).join('');
+  $('#items').innerHTML=Object.entries(ITEMS).filter(([k])=>!(G&&G.battle&&k==='moves')).map(([k,it])=>`<button data-it="${k}" class="${G&&G.aim===k?'on':''}" aria-label="${it.name} ${isAdm()?'무제한':itN(k)+'개'}">${it.icon}<b class="${hasIt(k)?'':'z'}">${itN(k)||'+'}</b></button>`).join('');
   boardEl.classList.toggle('aiming',!!(G&&G.aim));
 }
 async function useItem(id){
-  if(!G||G.busy||G.over)return;
-  if(!hasIt(id)){openShop();return}
+  if(!G||G.busy||G.over||(G.battle&&id==='moves'))return;
+  if(!hasIt(id)){if(G.battle)toast(ITEMS[id].name+' 아이템이 없어요. 대결이 끝난 뒤 상점에서 살 수 있어요');else openShop();return}
   if(id==='hammer'||id==='cross'){G.aim=G.aim===id?null:id;renderItems();toast(G.aim?(id==='hammer'?'깨뜨릴 블록을 누르세요':'터뜨릴 칸을 누르세요'):'취소했어요');return}
   useOne(id);save();renderItems();clearHint();
   if(id==='shuffle'){G.busy=true;await shuffle(true);G.busy=false;armHint()}
@@ -1527,7 +1527,7 @@ function btLeave(){
 function openLobby(msg){
   if(!ME)return showGate();
   if(BT&&BT.phase!=='result')btLeave();BT=null;
-  modal(`<h2>⚔️ 1:1 대결</h2><p>60초 동안 <b>똑같은 보드</b>에서 누가 더 많이 터뜨릴까?<br>이기면 대결 랭킹이 쑥쑥 올라가요!</p><div class="lobby"><button class="go" data-a="bq">⚡ 빠른 대결</button><button data-a="bc">🏠 방 만들기</button><div class="join"><input id="bcode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="코드 4자리" aria-label="방 코드" autocomplete="off"><button data-a="bj">참가</button></div></div><p class="err" id="berr">${esc(msg||'')}</p><div class="row"><button data-a="close">닫기</button></div>`);
+  modal(`<h2>⚔️ 1:1 대결</h2><p>60초 동안 <b>똑같은 보드</b>에서 누가 더 많이 터뜨릴까?<br>가진 <b>아이템</b>도 쓸 수 있어요!<br>이기면 대결 랭킹이 쑥쑥 올라가요!</p><div class="lobby"><button class="go" data-a="bq">⚡ 빠른 대결</button><button data-a="bc">🏠 방 만들기</button><div class="join"><input id="bcode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="코드 4자리" aria-label="방 코드" autocomplete="off"><button data-a="bj">참가</button></div></div><p class="err" id="berr">${esc(msg||'')}</p><div class="row"><button data-a="close">닫기</button></div>`);
   const inp=$('#bcode');inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,4)});inp.addEventListener('keydown',e=>{if(e.key==='Enter')btGo('join')});
 }
 async function btGo(kind){
@@ -1612,7 +1612,7 @@ async function btTimeUp(serverEnded){
   if(!BT||BT.phase==='end'||BT.phase==='result')return;const my=BT;
   clearInterval(my.tick);clearInterval(my.push);my.tick=my.push=0;my.phase='end';my.endT=Date.now();
   $('#cd').hidden=true;
-  if(G){G.over=true;clearHint();setSel(null)}setDanger(false);$('#moves').textContent='0';
+  if(G){G.over=true;G.aim=null;renderItems();clearHint();setSel(null)}setDanger(false);$('#moves').textContent='0';
   callout(serverEnded?'⏱️ 대결 종료!':'⏱️ 타임 업!',true);SND.fx('warn');
   for(let i=0;i<60&&G&&G.busy;i++)await wait(100);
   if(BT!==my)return;
