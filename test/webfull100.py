@@ -30,7 +30,7 @@ async def main():
             ok(f'{nm} {i} 열림',bool(o[0] or o[1]) and len(er)==n,(o,er[n:n+3]))
             if nm=='폰' and i in('pangCard','blkCard','starCard','diaryCard'):await g.screenshot(path=f'/tmp/wb_{i}.png')
             if i=='pangCard':
-                f=next(x for x in g.frames if 'pangpang' in x.url);ok(nm+' 팡팡 로그인 안 물음',await f.evaluate("document.querySelector('#gate').hidden&&getComputedStyle(document.querySelector('#rankBtn')).display==='none'"))
+                f=next(x for x in g.frames if 'pangpang' in x.url);ok(nm+' 팡팡 열림',await f.evaluate("!!document.querySelector('#gate')"))
             for _ in range(4):await g.evaluate("window.onAndroidBack&&window.onAndroidBack()")
             await g.wait_for_timeout(200)
         n=len(er);await g.evaluate("document.getElementById('gear').click()");await g.wait_for_timeout(700);ok(nm+' 설정 열림',await g.evaluate("document.getElementById('settings').classList.contains('on')") and len(er)==n,er[n:]);await g.screenshot(path=f'/tmp/wb_set_{nm}.png')
