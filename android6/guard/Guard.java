@@ -201,7 +201,7 @@ public class Guard {
             if (g == null || g.length != 1 || !sha256(g[0].toByteArray()).equals(CERT)) r.add("sig"); if ((c.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) r.add("dbg");
         } catch (Throwable t) { r.add("sig"); }
         if (android.os.Debug.isDebuggerConnected()) r.add("dbg");
-        try (java.io.BufferedReader b = new java.io.BufferedReader(new java.io.FileReader("/proc/self/maps"))) { for (String s; (s = b.readLine()) != null; ) { String l = s.toLowerCase(java.util.Locale.ROOT); if (l.contains("frida") || l.contains("xposed") || l.contains("lspd")) { r.add("hook"); break; } } } catch (Throwable t) { }
+        try (java.io.BufferedReader b = new java.io.BufferedReader(new java.io.FileReader("/proc/self/maps"))) { for (String s; (s = b.readLine()) != null; ) { String l = s.toLowerCase(java.util.Locale.ROOT); int z = l.lastIndexOf('/'); String n = z < 0 ? "" : l.substring(z + 1); if (n.startsWith("frida-agent") || n.startsWith("libfrida") || n.startsWith("xposedbridge") || n.startsWith("liblspd") || n.startsWith("lspd.dex")) { r.add("hook"); break; } } } catch (Throwable t) { }
         return android.text.TextUtils.join(",", r);
     }
     /** 내려받아 쓰는 화면 파일의 지문. 지금 쓰는 버전이 아니면 빈 값 */

@@ -1,11 +1,11 @@
 {
-  "version": "5.10.4",
+  "version": "5.10.5",
   "native": "7.0",
-  "web": "web/5.10.4.html",
+  "web": "web/5.10.5.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.0.apk",
   "notes": {
-    "ko": "🗣️ 도파민 팡팡에서 응원 목소리를 고를 수 있어요: 예능MC, 친한친구, 장난꾸러기 요정, 남자 스트리머. [목소리]를 누르면 미리 들어 볼 수 있어요",
-    "en": "🗣️ Pick one of four cheering voices in Dopamine Pang, with previews (tap Voice)"
+    "ko": "🛡️ 켤 때 해피뮤직이 변조됐다고 잘못 뜨던 경고를 고쳤어요",
+    "en": "🛡️ Fixed a false tampering warning at launch"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,7 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.0.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "C66199818635E79C06780D7C671F629AC304782DB8BB11141146DAF3AFA76651",
+  "webSha": "2ED447E4594DC38E5D2DE272A3AF43ED9F7E14392A23BDCFA58873203344CDDB",
   "apkSha": "B9036B93B700E85E85BA8F47FA11B3830E81D4E5088AFFFCFB1368A144B990AA",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045"
 }
