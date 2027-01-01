@@ -12,14 +12,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [a, b, c, d]
+        k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install -q 'torch==2.8.0' 'torchaudio==2.8.0' --index-url https://download.pytorch.org/whl/cpu && pip install -q voxcpm soundfile 'torch==2.8.0' 'torchaudio==2.8.0' --extra-index-url https://download.pytorch.org/whl/cpu
-      - run: python tools-src/vox_ref.py ${{ matrix.k }}
-      - run: for f in out/*.wav; do ffmpeg -v error -y -i $f -c:a libopus -b:a 64k ${f%.wav}.ogg || (sudo apt-get install -qy ffmpeg && ffmpeg -v error -y -i $f -c:a libopus -b:a 64k ${f%.wav}.ogg); done; rm out/*.wav
+      - run: sudo apt-get update -qq && sudo apt-get install -qqy ffmpeg
+      - run: pip install -q 'torch==2.8.0' 'torchaudio==2.8.0' --index-url https://download.pytorch.org/whl/cpu && pip install -q voxcpm soundfile librosa faster-whisper 'av<15' 'torch==2.8.0' 'torchaudio==2.8.0' --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python tools-src/vox_gen.py ${{ matrix.k }} 18
       - uses: actions/upload-artifact@v4
         with: {name: 'v-${{ matrix.k }}', path: out}
   put:
