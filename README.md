@@ -1,4 +1,4 @@
-# 해피뮤직 웹 버전 5.9.95
+# 해피뮤직 웹 버전 5.9.96
 
 https://youngchoulchoi-cpu.github.io/happymusic/
 
