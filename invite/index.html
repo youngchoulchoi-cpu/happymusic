@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Fk+zg4iBfrZRto7lrZJBgGLXm2mvlADY48QyCxygN1Y='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AYMaHMyg3Hnida4Hbz8MJ6qfKk6Cy1V+WfmDMUmUvks='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
 <title>해피톡 초대</title>
 <meta property="og:title" content="해피톡에 초대받았어요"><meta property="og:description" content="눌러서 해피뮤직 앱의 해피톡으로 들어오세요"><meta property="og:image" content="https://youngchoulchoi-cpu.github.io/happymusic/icon-512.png">
@@ -47,9 +47,11 @@ if(and){
   if(none){warn(L('해피뮤직 앱을 찾지 못했어요. 앱을 먼저 받아 주세요.','HappyMusic isn’t installed yet. Get the app first.'));$('get').className='b';$('open').className='b g';$('open').before($('get'))}
   steps=[L('[해피뮤직 앱 받기]를 눌러 설치해요','Install HappyMusic with the button above'),L('이 화면으로 돌아와 [해피톡 열기]를 눌러요','Come back here and tap Open HappyTalk'),L('이메일, 비밀번호, 별명을 적고 가입해요. 초대 코드는 저절로 들어가요','Sign up with your email, password and nickname. The code is filled in for you')];
 }else if(ios){
-  warn(L('아이폰과 아이패드용 앱은 없어요. 안드로이드 폰이나 윈도우 PC에서 열어 주세요.','There’s no iPhone or iPad app. Use an Android phone or a Windows PC.'));
+  warn(L('아이폰과 아이패드용 앱은 없어요. 안드로이드 폰이나 컴퓨터에서 열어 주세요.','There’s no iPhone or iPad app. Use an Android phone or a computer.'));
 }else{
-  $('get').href=raw+'pc/HappyMusic-Setup.exe';$('get').textContent=L('윈도우 PC용 해피뮤직 받기','Get HappyMusic for Windows');$('get').className='b';$('get').hidden=false;
+  if(/Linux/.test(ua)&&!/CrOS/.test(ua)){$('get').href=raw+'linux/happymusic_amd64.deb';$('get').textContent=L('리눅스용 해피뮤직 받기 (.deb)','Get HappyMusic for Linux (.deb)');$('get').className='b';$('get').hidden=false;
+    $('open').href=raw+'linux/HappyMusic-Linux-x86_64.tar.gz';$('open').textContent=L('다른 리눅스용 (.tar.gz)','Other Linux (.tar.gz)');$('open').className='b g';$('open').hidden=false;$('open').before($('get'))}
+  else{$('get').href=raw+'pc/HappyMusic-Setup.exe';$('get').textContent=L('윈도우 PC용 해피뮤직 받기','Get HappyMusic for Windows');$('get').className='b';$('get').hidden=false}
 }
 if(!steps)steps=[L('해피뮤직을 설치하고 열어요','Install and open HappyMusic'),L('홈에서 해피톡을 누르고 [가입]을 골라요','On Home, open HappyTalk and choose Sign up'),L('위의 초대 코드를 넣고 가입해요','Enter the invite code above')];
 $('sh').textContent=L('처음이라면','New here?');for(const x of steps){const li=document.createElement('li');li.textContent=x;$('s').append(li)}
