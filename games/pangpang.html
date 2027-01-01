@@ -3,7 +3,7 @@
 <head><script>window.__pangGuest=1;try{parent!==window&&parent.__hmwWrap(window)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="hm-version" content="hm-game-v16">
+<meta name="hm-version" content="hm-game-v17">
 <title>도파민 팡팡</title>
 <meta name="claude:search" content="도파민 팡팡: 동글동글한 동물 블록 3개를 맞춰 터뜨리는 10,000 스테이지 퍼즐. 아이템, 상점, 계절·귀신·할로윈·크리스마스 테마. 귀여운 동물 블록 3개를 맞춰 터뜨리는 매치-3 퍼즐 게임. 스테이지마다 다른 곡을 자동 작곡해 들려주는 신나는 배경음악과 콤보마다 음이 올라가는 효과음이 있다. 1000개의 스테이지를 지도에서 골라 플레이하며, 점수·동물 모으기·얼음 깨기·나무상자 부수기 목표를 제한된 이동 횟수 안에 달성한다. 하늘색 바탕에 파란 보드와 귀여운 토끼, 고양이, 곰, 병아리, 개구리, 펭귄 블록. 애니팡, 캔디크러시 같은 퍼즐 게임 장르.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -632,8 +632,8 @@ window.SND=(()=>{
       return ac.decodeAudioData(ab.slice(0)).then(buf=>{
         try{vSrc&&vSrc.stop()}catch(e){}
         if(!vG){vG=ac.createGain();vG.gain.value=1.15;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=90;vG.connect(hp);hp.connect(out)}
-        const src=ac.createBufferSource();src.buffer=buf;src.connect(vG);vSrc=src;const t=ac.currentTime;
-        if(mel){mus.gain.cancelScheduledValues(t);mus.gain.setTargetAtTime(opt.music?.17:0,t,.06);mus.gain.setTargetAtTime(opt.music?.32:0,t+buf.duration,.35)}
+        const VR=.9,src=ac.createBufferSource();src.buffer=buf;src.playbackRate.value=VR;src.connect(vG);vSrc=src;const t=ac.currentTime;
+        if(mel){mus.gain.cancelScheduledValues(t);mus.gain.setTargetAtTime(opt.music?.17:0,t,.06);mus.gain.setTargetAtTime(opt.music?.32:0,t+buf.duration/VR,.35)}
         src.onended=()=>{if(vSrc===src)vSrc=null};src.start();return buf.duration});
     },
     voiceStop(){try{vSrc&&vSrc.stop()}catch(e){}vSrc=null},
