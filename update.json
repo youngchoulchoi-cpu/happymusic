@@ -1,11 +1,11 @@
 {
-  "version": "5.10.19",
+  "version": "5.10.20",
   "native": "7.3",
-  "web": "web/5.10.19.html",
+  "web": "web/5.10.20.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.3.apk",
   "notes": {
-    "ko": "🤖 해피 AI가 일을 대신 해 줘요: 장보기·약 알림·디데이·주차·더치페이·집중 타이머를 말로 시키고, 오늘 브리핑과 글 번역·다듬기도 돼요\n🌈 컬러풀 테마: 설정 → 테마에서 고르는 반투명 유리 화면이에요. 밤에는 오로라로 바뀌어요",
-    "en": "🤖 Happy AI can now do things for you, plus a daily brief and writing help\n🌈 New Colorful glass theme"
+    "ko": "🌈 컬러풀은 이제 디자인에서 골라요. 라이트·다크 테마와 같이 쓸 수 있어요",
+    "en": "🌈 Colorful is now under Design and works with light and dark themes"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,7 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.3.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "821596D4639D056933C3C07B514E5F5AB887BD441B4B6495577EC11CD7277F64",
+  "webSha": "E4055EDF27644A6E02E2BFE1535D05226E579CB3D3AF8AB994703AF869B7A539",
   "apkSha": "B5C00AC3E4D0089D6FB98CD4F4613079C1A45490C6F4E4DF0AC9890664F83850",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045",
   "linux": "1.1",
