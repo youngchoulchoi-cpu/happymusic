@@ -1,11 +1,11 @@
 {
-  "version": "5.10.16",
+  "version": "5.10.17",
   "native": "7.2",
-  "web": "web/5.10.16.html",
+  "web": "web/5.10.17.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
   "notes": {
-    "ko": "✨ 해피 AI에게 \"운동할 때 들을 노래 모아줘\"라고 하면 내 노래로 플레이리스트를 만들어요\n🔊 해피 AI가 대답한 뒤 아래 [듣기] 아이콘을 누르면 소리 내어 읽어 줘요",
-    "en": "✨ Ask Happy AI to make a playlist from your songs\n🔊 Tap Listen under an AI answer to hear it"
+    "ko": "👫 해피톡 대화방 위의 🎧를 누르면 친구와 같은 노래를 같이 들을 수 있어요. 노래 파일은 보내지 않아서 둘 다 그 노래가 있어야 해요",
+    "en": "👫 Tap 🎧 in a HappyTalk chat to listen together. Both of you need the song"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,7 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "75AFADDB11759128EB7C0078A4D7C282D2D917C967AAC2130764ABC5453D7EA8",
+  "webSha": "E85A4C06D0B469CE9A4594A25CB26656507CF85D5878F2EFAF660C30178FAA6E",
   "apkSha": "DCF340D03F2BCEDC90A72AAD5F57AA115A7661D361535813AFB8AA44534BEADE",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045",
   "linux": "1.1",
