@@ -1,11 +1,11 @@
 {
-  "version": "5.10.18",
+  "version": "5.10.19",
   "native": "7.3",
-  "web": "web/5.10.18.html",
+  "web": "web/5.10.19.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.3.apk",
   "notes": {
-    "ko": "🏠 생활 폴더가 생겼어요: 장보기 목록(가족과 같이), 약 먹을 시간, 더치페이 계산기, 디데이, 집중 타이머, 주차 위치\n❓ 노래 맞히기: 잠깐 듣고 제목과 가수를 맞혀요\n🌊 곡 사이를 겹쳐서 부드럽게 넘겨요. 사운드 설정에서 1~12초로 정해요\n🌦️ 날씨 맞춤 노래: 날씨와 시간에 어울리는 내 노래를 틀어요",
-    "en": "🏠 New Daily life folder: shopping list, medicine, bill split, D-Day, focus timer, parking\n❓ Song quiz\n🌊 Crossfade between songs, 1–12 seconds\n🌦️ Weather mix"
+    "ko": "🤖 해피 AI가 일을 대신 해 줘요: 장보기·약 알림·디데이·주차·더치페이·집중 타이머를 말로 시키고, 오늘 브리핑과 글 번역·다듬기도 돼요\n🌈 컬러풀 테마: 설정 → 테마에서 고르는 반투명 유리 화면이에요. 밤에는 오로라로 바뀌어요",
+    "en": "🤖 Happy AI can now do things for you, plus a daily brief and writing help\n🌈 New Colorful glass theme"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,7 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.3.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "F3AC9FDCAC8B1D9D7B7CFEFCB00EB56650596886248D3AD7D1B39E34E764F3C9",
+  "webSha": "821596D4639D056933C3C07B514E5F5AB887BD441B4B6495577EC11CD7277F64",
   "apkSha": "B5C00AC3E4D0089D6FB98CD4F4613079C1A45490C6F4E4DF0AC9890664F83850",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045",
   "linux": "1.1",
