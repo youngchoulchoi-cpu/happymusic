@@ -1,11 +1,11 @@
 {
-  "version": "5.10.11",
+  "version": "5.10.12",
   "native": "7.2",
-  "web": "web/5.10.11.html",
+  "web": "web/5.10.12.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
   "notes": {
-    "ko": "⌨️ 해피톡에 글을 쓸 때 띄어쓰기를 누르면 노래가 켜지거나 멈추던 문제를 고쳤어요\n📜 해피톡을 스크롤할 때 뒤에 있는 홈 화면이 같이 움직이던 문제를 고쳤어요",
-    "en": "⌨️ Fixed the space key starting or stopping music while typing in HappyTalk\n📜 Fixed the home screen behind scrolling along with HappyTalk"
+    "ko": "🧪 안드로이드 앱 설정의 업데이트 칸에 [베타 앱 설치하기]를 넣었어요. 새 기능과 안드로이드 18을 먼저 써 보는 앱이고, 정식 앱과 따로 깔려요",
+    "en": "🧪 Added [Install the beta app] under Update in the Android app settings. It installs next to the regular app"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,10 +21,13 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "4F3ADCE7E553443324E39AD37B6E6A1EFEC1931E7D4A87CEA4B2B6B4B1ED8DA3",
+  "webSha": "C804F7E3069DCAAE0E5D2682E75C3A602078E5EBD42F7990BDEEF1CE43AFFC73",
   "apkSha": "DCF340D03F2BCEDC90A72AAD5F57AA115A7661D361535813AFB8AA44534BEADE",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045",
   "linux": "1.1",
   "linuxUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/linux/happymusic-1.1-x86_64",
-  "linuxSha": "6C323F67390E2881306F61C8EBAA5CFDEE1C7257F6B685A59442754421F8A8AA"
+  "linuxSha": "6C323F67390E2881306F61C8EBAA5CFDEE1C7257F6B685A59442754421F8A8AA",
+  "beta": "8.0",
+  "betaUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-Beta-v8.0.apk",
+  "betaSha": "7848EEEB0ED56DF0B9041F43B77E79E84F7042C1F79ADE03AD38B74F01EB8E23"
 }
