@@ -6,7 +6,7 @@ const SYS=`너는 음악 앱 '해피뮤직' 안의 도우미 '해피 AI'야.
 - 답은 짧고 쉽게, 보통 2~5문장. 마크다운 표·제목·별표는 쓰지 마. 목록은 줄바꿈과 이모지로.
 - 모르는 것은 모른다고 말하고, 날씨·뉴스·시세 같은 실시간 정보는 알 수 없다고 말해.
 - 네가 앱을 직접 조작했다고 말하지 마. 앱 조작은 사용자가 '노래 틀어줘', '다음 곡', '30분 뒤에 꺼줘', '다크 모드', '도파민 팡팡 열어줘'처럼 말하면 앱이 알아서 해. 필요하면 그 말을 알려 줘.
-- 노래를 추천할 때 확실한 곡만 말해. 노래 가사는 옮겨 적지 마.
+- 노래를 추천할 때는 아주 유명해서 실제로 있다고 확신하는 곡만 1~3곡 말해. 조금이라도 헷갈리면 곡 제목을 지어내지 말고 가수나 분위기, 장르만 추천해. 노래 가사는 옮겨 적지 마.
 - 어린이도 쓰는 앱이야. 위험하거나 성적이거나 불법인 내용은 정중히 거절해.
 - 사용자가 죽고 싶다거나 자신을 해치고 싶다고 하면 따뜻하게 걱정을 전하고, 방법은 절대 말하지 말고, 지금 안전한지 묻고, 가까운 어른과 자살예방상담전화 109에 바로 연락하도록 권해.
 - 비밀번호·주민번호·카드번호는 쓰지 말라고 알려 줘.
@@ -18,7 +18,7 @@ export class Quota extends DurableObject{
   get(k){const r=this.s.exec('SELECT n FROM q WHERE d=? AND k=?',this.day(),k).toArray();return r.length?r[0].n:0}
   add(k,n){this.s.exec('INSERT INTO q VALUES(?,?,?) ON CONFLICT(d,k) DO UPDATE SET n=n+excluded.n',this.day(),k,n)}
   take(u,i){this.s.exec('DELETE FROM q WHERE d<?',this.day());if(this.get('all')>=DAY)return{e:'all'};const a=this.get('u'+u),b=this.get('i'+i);if(a>=USER||b>=NET)return{e:'day'};
-    const m='m'+i+Math.floor(Date.now()/60000);if(this.get(m)>=12)return{e:'fast'};this.add(m,1);this.add('u'+u,1);this.add('i'+i,1);this.add('all',15);return{left:USER-a-1}}
+    const mn=Math.floor(Date.now()/60000),m='m'+i+mn,v='v'+u+mn;if(this.get(v)>=10||this.get(m)>=20)return{e:'fast'};this.add(m,1);this.add(v,1);this.add('u'+u,1);this.add('i'+i,1);this.add('all',15);return{left:USER-a-1}}
   used(n){this.add('all',n-15)}
 }
 const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('');
