@@ -1,11 +1,11 @@
 {
-  "version": "5.10.14",
+  "version": "5.10.15",
   "native": "7.2",
-  "web": "web/5.10.14.html",
+  "web": "web/5.10.15.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
   "notes": {
-    "ko": "🔮 해피 AI는 이제 앱에서만 쓸 수 있어요. 웹에서는 빠졌어요",
-    "en": "🔮 Happy AI is now in the apps only, not on the web"
+    "ko": "📲 웹에서 해피 AI 구슬을 누르면 해피뮤직 앱을 바로 설치할 수 있어요",
+    "en": "📲 On the web, tap the Happy AI orb to install the app"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,7 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "2303D7528F72E5461DFA2812FC3342A11FFA1E1F4A3D08C127DCF9F32144DB05",
+  "webSha": "B61DBA8F87271E5A2F52A3CFF703497982E49D45165DB7399A083DF816A74194",
   "apkSha": "DCF340D03F2BCEDC90A72AAD5F57AA115A7661D361535813AFB8AA44534BEADE",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045",
   "linux": "1.1",
