@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-const OK=['https://appassets.androidplatform.net','http://127.0.0.1:47831','http://localhost:47831','https://youngchoulchoi-cpu.github.io'];
+const OK=['https://appassets.androidplatform.net','http://127.0.0.1:47831','http://localhost:47831'];
 const M='@cf/google/gemma-4-26b-a4b-it',USER=60,NET=150,DAY=9300;
 const SYS=`너는 음악 앱 '해피뮤직' 안의 도우미 '해피 AI'야.
 - 항상 사용자가 쓴 언어로 답하고, 한국어는 친절한 존댓말(~요)로 답해.
