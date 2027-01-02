@@ -1,11 +1,11 @@
 {
-  "version": "5.10.10",
+  "version": "5.10.11",
   "native": "7.2",
-  "web": "web/5.10.10.html",
+  "web": "web/5.10.11.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
   "notes": {
-    "ko": "🔐 웹에서도 해피톡을 쓸 수 있어요. 웹에 로그인한 다음, 49초 안에 앱으로 QR을 찍고 숫자를 넣어야 열려요\n🔒 해피톡 1:1과 단톡방 대화가 암호화돼요. 모두 업데이트한 방부터 켜지고, 위에 자물쇠가 보여요\n💻 내 정보에서 열려 있는 웹을 보고 바로 끊을 수 있어요\n🚫 화면의 글자와 그림을 복사하지 못하게 막았어요. 입력칸과 복사 버튼은 그대로 쓸 수 있어요",
-    "en": "🔐 HappyTalk now works on the web. After signing in, scan a 49-second QR in the app and enter the number\n🔒 1:1 and group chats are now encrypted once everyone in the room has updated. Look for the lock\n💻 See and disconnect open web sessions in My info\n🚫 Text and images on screen can no longer be copied. Input boxes and copy buttons still work"
+    "ko": "⌨️ 해피톡에 글을 쓸 때 띄어쓰기를 누르면 노래가 켜지거나 멈추던 문제를 고쳤어요\n📜 해피톡을 스크롤할 때 뒤에 있는 홈 화면이 같이 움직이던 문제를 고쳤어요",
+    "en": "⌨️ Fixed the space key starting or stopping music while typing in HappyTalk\n📜 Fixed the home screen behind scrolling along with HappyTalk"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,7 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "E576B99CF6C2266A9F17C5BFB46206C49BCEA34850ADF408139C20D8BB5B8CF7",
+  "webSha": "4F3ADCE7E553443324E39AD37B6E6A1EFEC1931E7D4A87CEA4B2B6B4B1ED8DA3",
   "apkSha": "DCF340D03F2BCEDC90A72AAD5F57AA115A7661D361535813AFB8AA44534BEADE",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045",
   "linux": "1.1",
