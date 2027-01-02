@@ -1,11 +1,11 @@
 {
-  "version": "5.10.22",
+  "version": "5.10.23",
   "native": "7.3",
-  "web": "web/5.10.22.html",
+  "web": "web/5.10.23.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.3.apk",
   "notes": {
-    "ko": "♾️ 디자인을 원하는 만큼 섞을 수 있어요. 계절끼리, 심플·원래·자동까지 모두 섞여요",
-    "en": "♾️ Mix as many designs as you like"
+    "ko": "🤖 해피 AI가 무엇이든 도와줘요: 번역·글 다듬기·요약·글쓰기, 아무 알림, 이번 주 날씨, 문자·전화·메일·지도 열기, 인터넷 검색, 디자인 바꾸기\n🐞 버그 20개 넘게 고쳤어요: 마지막 곡 뒤에 소리가 안 나던 것, 복원하면 듣기 기록이 사라지던 것, 장보기 체크가 저절로 풀리던 것 등\n💾 백업에 장보기·약·디데이·주차·디자인·알림도 들어가요",
+    "en": "🤖 Happy AI can now translate, write, remind, check the week’s weather, open messages, calls, mail and maps, search and more\n🐞 Fixed more than 20 bugs\n💾 Backups now include the new features"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,7 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.3.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "43D12D547B76B4FDF7014DB02922B884D030A744700729C2E872F357AF80B070",
+  "webSha": "569313C471D7BFD5DE1891D9763071021BB46A6EAE6CAE73C4A63A1733143DDB",
   "apkSha": "B5C00AC3E4D0089D6FB98CD4F4613079C1A45490C6F4E4DF0AC9890664F83850",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045",
   "linux": "1.1",
