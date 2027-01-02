@@ -22,7 +22,7 @@ async def main():
         await c.route('**/*',lambda r:r.continue_() if '127.0.0.1' in r.request.url or r.request.url.startswith(('blob:','data:')) else r.abort())
         await g.add_init_script("if(parent===window){localStorage.setItem('w.12345678.tt2_onboarded','true');window.__HMW={uid:'12345678-aaaa',name:'t',token:'x',E:{},err:{},rpc:()=>new Promise(()=>{}),clear(){},hash:'',pk:{}}}")
         await g.goto(U+'app.html');await g.wait_for_timeout(2500)
-        ids=await g.evaluate(VIS);print(nm,ids);ok(nm+' 해피톡 없음','talkCard' not in ids and not await g.locator('#talkCard:visible').count())
+        ids=await g.evaluate(VIS);print(nm,ids);ok(nm+' 해피톡 있음','talkCard' in ids,ids);ids=[i for i in ids if i!='talkCard']
         fd=await g.evaluate("[...document.querySelectorAll('[data-apf]')].filter(e=>e.offsetWidth).map(e=>e.innerText.trim().replace(/\\n/g,' '))");print(' 폴더',fd);await g.screenshot(path=f'/tmp/wb_{nm}.png',full_page=False)
         for i in [x for x in ids if x not in('plCard',)]:
             n=len(er);await g.evaluate("i=>document.getElementById(i).click()",i);await g.wait_for_timeout(2600 if i in('blkCard','ethCard','tghCard','pangCard','pengCard') else 1100)
