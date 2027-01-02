@@ -1,11 +1,11 @@
 {
-  "version": "5.10.17",
-  "native": "7.2",
-  "web": "web/5.10.17.html",
-  "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
+  "version": "5.10.18",
+  "native": "7.3",
+  "web": "web/5.10.18.html",
+  "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.3.apk",
   "notes": {
-    "ko": "👫 해피톡 대화방 위의 🎧를 누르면 친구와 같은 노래를 같이 들을 수 있어요. 노래 파일은 보내지 않아서 둘 다 그 노래가 있어야 해요",
-    "en": "👫 Tap 🎧 in a HappyTalk chat to listen together. Both of you need the song"
+    "ko": "🏠 생활 폴더가 생겼어요: 장보기 목록(가족과 같이), 약 먹을 시간, 더치페이 계산기, 디데이, 집중 타이머, 주차 위치\n❓ 노래 맞히기: 잠깐 듣고 제목과 가수를 맞혀요\n🌊 곡 사이를 겹쳐서 부드럽게 넘겨요. 사운드 설정에서 1~12초로 정해요\n🌦️ 날씨 맞춤 노래: 날씨와 시간에 어울리는 내 노래를 틀어요",
+    "en": "🏠 New Daily life folder: shopping list, medicine, bill split, D-Day, focus timer, parking\n❓ Song quiz\n🌊 Crossfade between songs, 1–12 seconds\n🌦️ Weather mix"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -17,17 +17,17 @@
   "talkApkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyTalk-v1.0.apk",
   "cleaner": "1.0",
   "cleanerApkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyCleaner-v1.0.apk",
-  "app6": "7.2",
-  "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
+  "app6": "7.3",
+  "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.3.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "E85A4C06D0B469CE9A4594A25CB26656507CF85D5878F2EFAF660C30178FAA6E",
-  "apkSha": "DCF340D03F2BCEDC90A72AAD5F57AA115A7661D361535813AFB8AA44534BEADE",
+  "webSha": "F3AC9FDCAC8B1D9D7B7CFEFCB00EB56650596886248D3AD7D1B39E34E764F3C9",
+  "apkSha": "B5C00AC3E4D0089D6FB98CD4F4613079C1A45490C6F4E4DF0AC9890664F83850",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045",
   "linux": "1.1",
   "linuxUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/linux/happymusic-1.1-x86_64",
   "linuxSha": "6C323F67390E2881306F61C8EBAA5CFDEE1C7257F6B685A59442754421F8A8AA",
-  "beta": "8.0",
-  "betaUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-Beta-v8.0.apk",
-  "betaSha": "7848EEEB0ED56DF0B9041F43B77E79E84F7042C1F79ADE03AD38B74F01EB8E23"
+  "beta": "8.1",
+  "betaUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-Beta-v8.1.apk",
+  "betaSha": "A1500EBEC71DBFCD0951231531DC0395FB844AF809C6EA358D8B4C0DEE37DFD0"
 }
