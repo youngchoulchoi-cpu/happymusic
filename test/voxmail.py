@@ -25,7 +25,7 @@ async def main():
                 else:await r.abort()
             await c.route('**/*',r2);await g.add_init_script("localStorage.tt2_onboarded='true';localStorage.tt2_nick='\"영철\"';window.__o=[];HTMLAnchorElement.prototype.click=function(){__o.push(this.href)};"+("window.Android=new Proxy({openExternal:u=>__o.push(u),platform:()=>'android',pkg:()=>'com.happymusic.app',appVersion:()=>'7.0',scan:()=>'[]',hasPerm:()=>true,hasAllFiles:()=>true},{get:(o,k)=>k in o?o[k]:undefined});" if nat else ''))
             await g.goto('https://x.test/');await g.wait_for_timeout(1500);await g.evaluate("__sup.openSup();__sup.supAsk('노래가 안 나와요 도와주세요')");await g.wait_for_timeout(300);await g.locator('[data-sa=admin]').last.click();await g.wait_for_timeout(300)
-            u=(await g.evaluate("__o"))[-1];t=urllib.parse.unquote(u);ok(nm+' 메일 양식',u.startswith('mailto:dev.happymusic.app@outlook.kr') and '노래가 안 나와요 도와주세요' in t.split('body=')[1] and '영철' in t and '5.10.21' in t and await g.is_hidden('#talk'),t);
+            u=(await g.evaluate("__o"))[-1];t=urllib.parse.unquote(u);ok(nm+' 메일 양식',u.startswith('mailto:dev.happymusic.app@outlook.kr') and '노래가 안 나와요 도와주세요' in t.split('body=')[1] and '영철' in t and '5.10.22' in t and await g.is_hidden('#talk'),t);
             if nat:print(t.split('body=')[1][:420])
             ok(nm+' 오류 없음',not er,er[:2])
         await b.close()
