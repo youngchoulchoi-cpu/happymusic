@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ecj1m5VmCJfJMoA6+DvQ/QEEBQoL25obxkeZiSNRUZo=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src https://rcntvjtlmrircjcynuiv.supabase.co https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GLvOI+43uOxIz7uEmzW15A/ABTIhv4aqxltIDjhOILI=' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://*.googleusercontent.com; frame-src https://accounts.google.com/gsi/; connect-src https://rcntvjtlmrircjcynuiv.supabase.co https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="color-scheme" content="light dark">
 <title>구글로 계속하기</title><link rel="icon" href="../icon-192.png">
 <style>
@@ -18,10 +18,10 @@ button{width:100%;min-height:52px;border-radius:15px;border:0;background:var(--a
 if(window.top!==window.self){document.body.textContent='';return}
 const API='https://rcntvjtlmrircjcynuiv.supabase.co/functions/v1/hm-passkey',GID='1009444822068-ehdnm5na43n4vbaqj8cmkqme1is5bjjj.apps.googleusercontent.com',$=i=>document.getElementById(i),ko=/^ko/i.test(navigator.language||'ko'),L=(a,b)=>ko?a:b;
 document.documentElement.lang=ko?'ko':'en';
-const q=new URLSearchParams(location.hash.slice(1)),CC=/^[0-9a-f]{64}$/.test(q.get('c')||'')?q.get('c'):'',S=/^[0-9a-f]{32}$/.test(q.get('s')||'')?q.get('s'):'',X=['web','app','pc'].includes(q.get('x'))?q.get('x'):'';
+const q=new URLSearchParams(location.hash.slice(1)),CC=/^[0-9a-f]{64}$/.test(q.get('c')||'')?q.get('c'):'',S=/^[0-9a-f]{32}$/.test(q.get('s')||'')?q.get('s'):'',X=['web','app','appb','pc'].includes(q.get('x'))?q.get('x'):'';
 try{history.replaceState(null,'',location.pathname)}catch(e){}addEventListener('hashchange',()=>location.reload());
 const say=(x,e)=>{$('m').textContent=x||'';$('m').className=e?'e':''};
-const url=k=>{const p=k?'k='+k+'&s='+S:'x=1';return X==='app'?'happymusic://google?'+p:X==='pc'?'http://127.0.0.1:47831/#hmret?'+p:'../'+(k?'#hmg?'+p:'')};
+const url=k=>{const p=k?'k='+k+'&s='+S:'x=1';return X==='app'?'happymusic://google?'+p:X==='appb'?'happymusicbeta://google?'+p:X==='pc'?'http://127.0.0.1:47831/#hmret?'+p:'../'+(k?'#hmg?'+p:'')};
 $('h').textContent=L('구글로 계속하기','Continue with Google');$('d').textContent=L('해피뮤직은 구글에서 이름과 이메일만 확인해요','HappyMusic only sees your name and email');$('no').textContent=L('취소','Cancel');$('no').onclick=()=>{location.href=url('')};
 if(!CC||!S||!X){$('no').hidden=true;say(L('시간이 지났어요. 해피뮤직에서 다시 눌러 주세요.','This expired. Start again from HappyMusic.'),true);return}
 const done=async r=>{$('g').hidden=true;say(L('확인하고 있어요…','Checking…'));const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);let j;

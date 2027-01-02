@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r3x9raitx/Smp1oNcIdtvYbCTvnP3UyHGfujeGn+6hg='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://rcntvjtlmrircjcynuiv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4dzJuUmhCstDqdySU6QCMqvbIMJHFLa8aqVRbqP/qdM='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://rcntvjtlmrircjcynuiv.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
 <title>해피뮤직 로그인</title><link rel="icon" href="../icon-192.png">
 <style>
@@ -20,13 +20,13 @@ const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(locati
 try{history.replaceState(null,'',location.pathname)}catch(e){}addEventListener('hashchange',()=>location.reload());
 const say=(x,e)=>{$('m').textContent=x||'';$('m').className=e?'e':''};
 let N='';const who=k=>{const n=k==='naver';N=n?L('네이버','Naver'):L('카카오','Kakao');document.title=$('h').textContent=L(N+'로 계속하기','Continue with '+N);$('d').textContent=n?L('해피뮤직은 네이버 회원 식별값만 확인해요','HappyMusic only uses your Naver member ID'):L('해피뮤직은 카카오 회원번호만 확인해요','HappyMusic only sees your Kakao member number')};
-const url=(p,k)=>{const a=k?'k='+k+'&s='+p.s:'x=1';return p.x==='app'?'happymusic://google?'+a:p.x==='pc'?'http://127.0.0.1:47831/#hmret?'+a:'../'+(k?'#hmg?'+a:'')};
+const url=(p,k)=>{const a=k?'k='+k+'&s='+p.s:'x=1';return p.x==='app'?'happymusic://google?'+a:p.x==='appb'?'happymusicbeta://google?'+a:p.x==='pc'?'http://127.0.0.1:47831/#hmret?'+a:'../'+(k?'#hmg?'+a:'')};
 const fail=(x,p)=>{say(x,true);if(p){$('no').hidden=false;$('no').textContent=L('해피뮤직으로 돌아가기','Back to HappyMusic');$('no').onclick=()=>{location.href=url(p,'')}}};
 const old=L('시간이 지났어요. 해피뮤직에서 다시 눌러 주세요.','This expired. Start again from HappyMusic.');
 if(h.has('c')){ // 1. 해피뮤직에서 옴 → 카카오·네이버로
   const k=h.get('p')==='naver'?'naver':'kakao';who(k);
   const c=h.get('c'),s=h.get('s'),x=h.get('x');
-  if(!/^[0-9a-f]{64}$/.test(c)||!/^[0-9a-f]{32}$/.test(s||'')||!['web','app','pc'].includes(x)){fail(old);return}
+  if(!/^[0-9a-f]{64}$/.test(c)||!/^[0-9a-f]{32}$/.test(s||'')||!['web','app','appb','pc'].includes(x)){fail(old);return}
   const st=[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');
   try{ss.set('hm_soc',{c,s,x,st,k,t:Date.now()+6e5})}catch(e){fail(L('브라우저의 저장 기능이 꺼져 있어요. 시크릿 창이 아닌 창에서 다시 해 주세요.','Browser storage is off. Try again outside private mode.'),{s,x});return}
   const u=(k==='naver'?'https://nid.naver.com/oauth2.0/authorize?':'https://kauth.kakao.com/oauth/authorize?')+new URLSearchParams({response_type:'code',client_id:ID[k],redirect_uri:ME,state:st,...(k==='naver'?{}:{nonce:c,scope:'openid'})});

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ilP/aWH8IKMCvN7RSPoeMFk/xFhqmq9jTLKNPBFjxgE='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://rcntvjtlmrircjcynuiv.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xXKXVzC/SFDKWutL1LXcvW8OI9kSsNP/v7n9ngwYxKk='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://rcntvjtlmrircjcynuiv.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
 <title>해피톡 패스키</title><link rel="icon" href="../icon-192.png">
 <style>
@@ -36,7 +36,7 @@ const get=async o=>{const c=await navigator.credentials.get({publicKey:{...o,cha
 const ua=navigator.userAgent,label=/iPhone/.test(ua)?'아이폰':/iPad/.test(ua)?'아이패드':/Android/.test(ua)?'안드로이드 폰':/Windows/.test(ua)?'윈도우 PC':/Mac/.test(ua)?'맥':'이 기기';
 let back='';
 const home=o=>{if(framed){for(const p of PC)parent.postMessage({hmPk:1,...o},p);return}
-  back='happymusic://passkey?'+new URLSearchParams(o);$('go').textContent=L('해피뮤직으로 돌아가기','Back to HappyMusic');$('go').disabled=false;$('no').hidden=true;location.href=back};
+  back=(q.get('b')==='1'?'happymusicbeta':'happymusic')+'://passkey?'+new URLSearchParams(o);$('go').textContent=L('해피뮤직으로 돌아가기','Back to HappyMusic');$('go').disabled=false;$('no').hidden=true;location.href=back};
 const okWA=!!(window.PublicKeyCredential&&navigator.credentials),ready=okWA&&(mk||(CC&&S));
 $('h').textContent=mk?L('패스키를 만들까요?','Create a passkey?'):L('패스키로 해피톡 로그인','Sign in to HappyTalk with a passkey');
 $('d').textContent=mk?L('다음부터 비밀번호 대신 지문, 얼굴, 화면 잠금으로 로그인해요','Next time, sign in with your fingerprint, face or screen lock instead of a password'):L('이 기기의 지문, 얼굴, 화면 잠금으로 확인해요','Confirm with this device’s fingerprint, face or screen lock');
