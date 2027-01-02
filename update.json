@@ -1,11 +1,11 @@
 {
-  "version": "5.10.15",
+  "version": "5.10.16",
   "native": "7.2",
-  "web": "web/5.10.15.html",
+  "web": "web/5.10.16.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
   "notes": {
-    "ko": "📲 웹에서 해피 AI 구슬을 누르면 해피뮤직 앱을 바로 설치할 수 있어요",
-    "en": "📲 On the web, tap the Happy AI orb to install the app"
+    "ko": "✨ 해피 AI에게 \"운동할 때 들을 노래 모아줘\"라고 하면 내 노래로 플레이리스트를 만들어요\n🔊 해피 AI가 대답한 뒤 아래 [듣기] 아이콘을 누르면 소리 내어 읽어 줘요",
+    "en": "✨ Ask Happy AI to make a playlist from your songs\n🔊 Tap Listen under an AI answer to hear it"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,7 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "B61DBA8F87271E5A2F52A3CFF703497982E49D45165DB7399A083DF816A74194",
+  "webSha": "75AFADDB11759128EB7C0078A4D7C282D2D917C967AAC2130764ABC5453D7EA8",
   "apkSha": "DCF340D03F2BCEDC90A72AAD5F57AA115A7661D361535813AFB8AA44534BEADE",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045",
   "linux": "1.1",
