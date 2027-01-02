@@ -1,11 +1,11 @@
 {
-  "version": "5.10.12",
+  "version": "5.10.13",
   "native": "7.2",
-  "web": "web/5.10.12.html",
+  "web": "web/5.10.13.html",
   "apkUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
   "notes": {
-    "ko": "🧪 안드로이드 앱 설정의 업데이트 칸에 [베타 앱 설치하기]를 넣었어요. 새 기능과 안드로이드 18을 먼저 써 보는 앱이고, 정식 앱과 따로 깔려요",
-    "en": "🧪 Added [Install the beta app] under Update in the Android app settings. It installs next to the regular app"
+    "ko": "🔮 하단바 음악 플레이어 오른쪽에 해피 AI를 넣었어요. 노래 틀기·취침 타이머·다크 모드를 말로 시키고 궁금한 것도 물어볼 수 있어요",
+    "en": "🔮 Added Happy AI to the right of the mini player: control music and ask anything"
   },
   "pc": "2.5",
   "pcUrl": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/pc/HappyMusic-Setup-2.5.exe",
@@ -21,7 +21,7 @@
   "app6Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v7.2.apk",
   "native5": "5.35",
   "apk5Url": "https://raw.githubusercontent.com/youngchoulchoi-cpu/happymusic/main/apk/HappyMusic-v5.35.apk",
-  "webSha": "C804F7E3069DCAAE0E5D2682E75C3A602078E5EBD42F7990BDEEF1CE43AFFC73",
+  "webSha": "7F5674730135456356ECF0EDD7C5AD3F60C3D02D06CD9011948AA2D1738C8B80",
   "apkSha": "DCF340D03F2BCEDC90A72AAD5F57AA115A7661D361535813AFB8AA44534BEADE",
   "pcSha": "23DB8E819CC6758FCFDBA32D3D3B6DD0253A5CF64744A5D89BFD7C0FE362E045",
   "linux": "1.1",
